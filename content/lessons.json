@@ -15,32 +15,11 @@
   ],
   "lessons": [
     {
-      "id": "photons",
-      "file": "day01.tex",
+      "id": "gravity",
+      "file": "gravity.tex",
       "unit": "physics",
-      "short": "Photons & Quantum Light",
-      "pdf": "BSB_Day01_Photons.pdf"
-    },
-    {
-      "id": "atoms",
-      "file": "atoms.tex",
-      "unit": "physics",
-      "short": "Atoms & Quantum",
-      "isNew": true
-    },
-    {
-      "id": "relativity",
-      "file": "relativity.tex",
-      "unit": "physics",
-      "short": "Relativity",
-      "isNew": true
-    },
-    {
-      "id": "nuclear",
-      "file": "nuclear.tex",
-      "unit": "physics",
-      "short": "Nuclear & Particle",
-      "isNew": true
+      "short": "Gravitation & Orbits",
+      "pdf": "BSB_Gravitation_Orbits.pdf"
     },
     {
       "id": "estat",
@@ -71,11 +50,32 @@
       "pdf": "BSB_Optics.pdf"
     },
     {
-      "id": "gravity",
-      "file": "gravity.tex",
+      "id": "photons",
+      "file": "day01.tex",
       "unit": "physics",
-      "short": "Gravitation & Orbits",
-      "pdf": "BSB_Gravitation_Orbits.pdf"
+      "short": "Photons & Quantum Light",
+      "pdf": "BSB_Day01_Photons.pdf"
+    },
+    {
+      "id": "atoms",
+      "file": "atoms.tex",
+      "unit": "physics",
+      "short": "Atoms & Quantum",
+      "isNew": true
+    },
+    {
+      "id": "relativity",
+      "file": "relativity.tex",
+      "unit": "physics",
+      "short": "Relativity",
+      "isNew": true
+    },
+    {
+      "id": "nuclear",
+      "file": "nuclear.tex",
+      "unit": "physics",
+      "short": "Nuclear & Particle",
+      "isNew": true
     },
     {
       "id": "solarsystem",
@@ -109,6 +109,13 @@
       "file": "geology.tex",
       "unit": "space",
       "short": "Minerals, Rocks & Plates",
+      "isNew": true
+    },
+    {
+      "id": "meteorology",
+      "file": "meteorology.tex",
+      "unit": "space",
+      "short": "Meteorology & Oceans",
       "isNew": true
     }
   ]

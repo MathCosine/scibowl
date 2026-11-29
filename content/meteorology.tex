@@ -1,0 +1,509 @@
+\newcommand{\dayheader}{Meteorology \& Oceans}
+\input{sbstyle}
+
+\begin{document}
+
+\begin{tcolorbox}[colback=accent,colframe=accent,arc=2pt,left=10pt,top=8pt,bottom=8pt]
+\color{white}
+{\small EARTH \& SPACE \textperiodcentered{} ATMOSPHERE \& OCEANS}\\[2pt]
+{\LARGE\bfseries Meteorology \& Oceans}\\[3pt]
+{\small The atmosphere \textperiodcentered{} Moisture \& clouds \textperiodcentered{} Wind \& global circulation \textperiodcentered{} Fronts \& storms \textperiodcentered{} Oceans \& climate}
+\end{tcolorbox}
+
+\textbf{How to use this handout.}
+\begin{enumerate}[nosep]
+\item Read each section with the purple \textbf{Read to answer} questions in mind.
+\item Do the \textbf{Close and recall} box out loud, then the \textbf{Check yourself} questions.
+\item Work the \textbf{problems} before looking at the solutions. Star anything you miss.
+\end{enumerate}
+
+\textbf{Why this matters.} Meteorology toss-ups test the layers of the atmosphere, cloud names, the Coriolis effect, fronts, storm scales, and ocean circulation. Most answers are one word, and the physics behind them (lapse rates, pressure, latent heat) connects directly to what you know from mechanics and thermodynamics.
+
+%==========================================================
+\section{The atmosphere}
+
+\begin{readfor}
+\begin{itemize}[nosep]
+\item What is air made of?
+\item What are the layers of the atmosphere, and how does temperature change in each?
+\item How is air pressure measured, and how does it change with height?
+\end{itemize}
+\end{readfor}
+
+\subsection{Composition}
+Dry air is \textbf{78\% nitrogen}, \textbf{21\% oxygen}, \textbf{0.93\% argon}, and about \textbf{0.04\% carbon dioxide} (about 420 parts per million, rising). Water vapor varies from nearly 0 to about 4\%. Argon is the third most abundant gas, far ahead of CO$_2$.
+
+\subsection{Layers}
+The atmosphere is divided by how temperature changes with height:
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{5.2cm}}
+\toprule
+Layer & Height & Temperature & Notes\\
+\midrule
+\textbf{Troposphere} & 0--12 km & falls, $\sim$6.5$^\circ$C/km & all weather; 75\% of the air's mass; top is the tropopause\\
+\textbf{Stratosphere} & 12--50 km & \textbf{rises} & \textbf{ozone layer} absorbs UV and heats it; stable, so jets cruise near its base\\
+\textbf{Mesosphere} & 50--85 km & falls & \textbf{coldest} layer ($\sim -90^\circ$C); meteors burn up here\\
+\textbf{Thermosphere} & 85--600 km & rises (to 1000$^\circ$C+) & so thin it wouldn't feel hot; aurora; the ISS orbits here\\
+Exosphere & beyond & --- & fades into space\\
+\bottomrule
+\end{tabular}
+\end{center}
+Mnemonic, bottom up: ``\textbf{T}he \textbf{S}trong \textbf{M}an's \textbf{T}riceps \textbf{E}xplode.'' The \term{ionosphere}, a region of the mesosphere and thermosphere ionized by solar radiation, reflects AM radio waves, letting them travel beyond the horizon at night.
+
+\subsection{Air pressure}
+Air pressure is the weight of the air above you. At sea level it averages \textbf{1013 millibars} (hPa) $=$ 1 atmosphere $=$ 101.3 kPa $=$ \textbf{29.92 inches (760 mm) of mercury}. \term{Evangelista Torricelli} invented the mercury \term{barometer} in 1643; an \term{aneroid barometer} uses a sealed flexible box instead. Pressure falls roughly exponentially with height, halving about every 5.5 km: at the top of Everest it is about a third of sea-level pressure.
+
+\begin{recallbox}
+\begin{enumerate}[nosep]
+\item Give the composition of dry air. Which gas is third?
+\item List the layers in order with their temperature trends. Why does the stratosphere warm with height?
+\item Which layer is coldest? Where do meteors burn up? Where is the ionosphere, and what does it do?
+\item Give standard sea-level pressure in three units. Who invented the barometer? How does pressure change with height?
+\end{enumerate}
+\end{recallbox}
+
+\begin{quizbox}
+\q{In which layer of the atmosphere does nearly all weather occur?}
+\mc{Stratosphere}{Troposphere}{Mesosphere}{Thermosphere}
+\key{X}{It holds 75\% of the air and almost all the water vapor.}
+\q{What is the third most abundant gas in dry air?}\sa
+\key{Argon}{About 0.93\%, more than 20 times the CO$_2$.}
+\accept{Ar}
+\q{Temperature increases with height in the stratosphere because:}
+\mc{It is closer to the Sun}{Ozone absorbs ultraviolet light}{Hot air rises into it}{Meteors heat it}
+\key{X}{Absorbed UV warms the layer.}
+\q{Which is the coldest layer of the atmosphere?}
+\mc{Troposphere}{Stratosphere}{Mesosphere}{Thermosphere}
+\key{Y}{About $-90^\circ$C near its top.}
+\q{Standard sea-level pressure is how many millibars, to the nearest whole number?}\sa
+\key{1013 mb}{1013.25 hPa.}
+\accept{1013; 1013.25; 1013 hPa}
+\end{quizbox}
+
+\probpage{Problems 1--2: Pressure and temperature}
+
+\begin{example}{Example 1 \textperiodcentered{} Calculation}
+The surface temperature is 20$^\circ$C and the air cools at the average rate of 6.5$^\circ$C per kilometer. What is the temperature 3.0 km up?
+\level{1}
+\hint{$T = 20 - 6.5\times3.0$.}
+\numans[temperature]{0.5}{$^\circ$C}
+\end{example}
+\vfill
+\begin{example}{Example 2 \textperiodcentered{} Calculation}
+A mercury barometer reads 760 mm. How tall would a barometer filled with water need to be? (Mercury is 13.6 times as dense as water.)
+\level{2}
+\hint{The same pressure $\rho gh$ supports both columns, so $h \propto 1/\rho$.}
+\numans[height]{10.3}{m}
+\end{example}
+\vfill
+
+\solpage{Solutions 1--2}
+\begin{solbox}{Solution 1}
+$T = 20 - 6.5(3.0) = 0.5^\circ$C. Freezing level is just above 3 km.
+\ans{0.5$^\circ$C}
+\end{solbox}
+\begin{solbox}{Solution 2}
+$h = 0.760\times13.6 = 10.3$ m. That's why suction pumps can't lift water more than about 10 m.
+\ans{about 10.3 m}
+\end{solbox}
+\vfill
+
+%==========================================================
+\newpage
+\section{Moisture, clouds, and stability}
+
+\begin{readfor}
+\begin{itemize}[nosep]
+\item What are relative humidity and dew point?
+\item Why does rising air cool, and how fast?
+\item How are clouds named?
+\end{itemize}
+\end{readfor}
+
+\subsection{Humidity}
+\begin{itemize}
+\item \term{Relative humidity} (RH) is the amount of water vapor in the air compared with the most it could hold at that temperature (\term{saturation}), as a percentage. Warm air can hold much more vapor than cold air, so RH rises at night as air cools even if no water is added.
+\item The \term{dew point} is the temperature to which air must cool to become saturated (RH = 100\%). When temperature and dew point are close, expect fog or clouds. The dew point measures actual moisture better than RH does.
+\item Instruments: a \term{hygrometer} or \term{psychrometer} (wet- and dry-bulb thermometers) measures humidity; an \term{anemometer} measures wind speed; a wind vane, direction.
+\end{itemize}
+
+\subsection{Rising air}
+Rising air expands as pressure drops and so cools, without exchanging heat with its surroundings (\term{adiabatic cooling}).
+\begin{keybox}[Lapse rates]
+\begin{tabular}{@{}ll}
+\term{dry adiabatic lapse rate} & $\approx 10^\circ$C per km (9.8) for unsaturated air\\
+\term{moist adiabatic lapse rate} & $\approx 6^\circ$C per km for saturated air (varies)\\
+average environmental lapse rate & $6.5^\circ$C per km in the troposphere
+\end{tabular}
+\end{keybox}
+\textbf{What it says.} Saturated air cools more slowly because condensation releases \term{latent heat}, partly offsetting the cooling. If a rising parcel stays warmer than the air around it, it keeps rising: the atmosphere is \term{unstable}, and tall clouds and storms grow. If it becomes colder, it sinks back: \term{stable} air, flat layered clouds. A \term{temperature inversion} (warm air above cool) is very stable and traps smog. Cloud bases form where rising air reaches its dew point, roughly 125 m higher for every degree Celsius the surface temperature exceeds the dew point.
+
+\subsection{Clouds}
+Luke Howard (1803) named clouds with Latin roots: \textbf{cirrus} (``curl of hair,'' high wispy ice clouds), \textbf{cumulus} (``heap,'' puffy), \textbf{stratus} (``layer,'' flat gray sheets), and \textbf{nimbus} (``rain''). Prefixes give height: \textbf{cirro-} high (above 6 km), \textbf{alto-} middle. So: cirrostratus (high thin veil, causes halos around the Sun or Moon), altocumulus, nimbostratus (steady rain), and \textbf{cumulonimbus}, the towering thunderstorm cloud with an anvil top. \textbf{Fog} is a stratus cloud at ground level.
+
+\begin{recallbox}
+\begin{enumerate}[nosep]
+\item Define relative humidity and dew point. Why does RH rise overnight?
+\item Why does rising air cool? Give the dry and moist lapse rates and explain why they differ.
+\item What makes air stable or unstable? What is an inversion?
+\item Give the four basic cloud names and the height prefixes. Which cloud produces thunderstorms? What causes halos?
+\end{enumerate}
+\end{recallbox}
+
+\begin{quizbox}
+\q{The temperature at which air becomes saturated is called the:}\sa
+\key{Dew point}{Cool air to its dew point and water condenses.}
+\accept{dewpoint; dew point temperature}
+\q{Which cloud type produces thunderstorms?}
+\mc{Cirrostratus}{Altocumulus}{Cumulonimbus}{Stratus}
+\key{Y}{Towering, with an anvil top.}
+\q{The dry adiabatic lapse rate is about:}
+\mc{2$^\circ$C per km}{6$^\circ$C per km}{10$^\circ$C per km}{20$^\circ$C per km}
+\key{Y}{9.8$^\circ$C per km.}
+\q{High, thin, wispy clouds made of ice crystals are called:}\sa
+\key{Cirrus}{Latin for ``curl of hair.''}
+\q{An instrument that measures wind speed is a(n):}
+\mc{Hygrometer}{Barometer}{Anemometer}{Psychrometer}
+\key{Y}{Usually spinning cups.}
+\q{A layer of warm air above cooler air, which traps pollution near the ground, is called a:}\sa
+\key{Temperature inversion}{Very stable air.}
+\accept{inversion; thermal inversion}
+\end{quizbox}
+
+\probpage{Problems 3--5: Moisture}
+
+\begin{example}{Example 3 \textperiodcentered{} Calculation}
+Air holds 7.5 g of water vapor per kg of air, and at its temperature it could hold 15 g/kg. What is the relative humidity?
+\level{1}
+\hint{RH $= $ actual/saturation $\times100\%$.}
+\numans[relative humidity]{50}{\%}
+\end{example}
+\vfill
+\begin{example}{Example 4 \textperiodcentered{} Calculation}
+An unsaturated parcel of air at 25$^\circ$C rises 1.5 km. What is its temperature?
+\level{1}
+\hint{Use the dry adiabatic rate, 9.8$^\circ$C/km.}
+\numans[temperature]{10.3}{$^\circ$C}
+\end{example}
+\vfill
+\begin{example}{Example 5 \textperiodcentered{} Calculation}
+The surface temperature is 28$^\circ$C and the dew point is 16$^\circ$C. Estimate the height of the cloud base.
+\level{2}
+\hint{About 125 m per degree of spread between temperature and dew point.}
+\numans[cloud base]{1500}{m}
+\end{example}
+\vfill
+
+\solpage{Solutions 3--5}
+\begin{solbox}{Solution 3}
+$7.5/15 = 0.50$, so RH $= 50\%$.
+\ans{50\%}
+\end{solbox}
+\begin{solbox}{Solution 4}
+$25 - 9.8(1.5) = 10.3^\circ$C.
+\ans{about 10$^\circ$C}
+\end{solbox}
+\begin{solbox}{Solution 5}
+Spread $= 12^\circ$C, so the base is about $12\times125 = 1500$ m. (A rising parcel cools at about 10$^\circ$C/km while its dew point falls about 2$^\circ$C/km, so the gap closes at 8$^\circ$C/km, which is 125 m per degree.)
+\ans{about 1.5 km}
+\end{solbox}
+\vfill
+
+%==========================================================
+\newpage
+\section{Wind and global circulation}
+
+\begin{readfor}
+\begin{itemize}[nosep]
+\item What forces drive and steer the wind?
+\item Which way does air circulate around highs and lows?
+\item What are the three circulation cells and the global wind belts?
+\end{itemize}
+\end{readfor}
+
+\subsection{Forces on the wind}
+\begin{itemize}
+\item The \term{pressure gradient force} pushes air from high to low pressure. Closely spaced \term{isobars} (lines of equal pressure) on a weather map mean a strong gradient and strong wind.
+\item The \term{Coriolis effect}: because Earth rotates, moving air (and water) is deflected to the \textbf{right in the Northern Hemisphere} and to the left in the Southern. It is zero at the equator and strongest at the poles, and it affects only large-scale motions (not your bathtub drain).
+\item \term{Friction} near the ground slows the wind. High above the surface, the pressure gradient and Coriolis forces balance, and the wind blows parallel to the isobars (the \term{geostrophic wind}).
+\end{itemize}
+
+\textbf{Highs and lows.} In the Northern Hemisphere, air spirals \textbf{counterclockwise into a low} (\term{cyclone}) and \textbf{clockwise out of a high} (\term{anticyclone}); the directions reverse south of the equator. Air converging into a low rises, cools, and forms clouds, so lows bring stormy weather. Air sinking out of a high warms and dries, so highs bring clear skies. \term{Buys Ballot's law}: in the Northern Hemisphere, stand with your back to the wind and low pressure is on your left.
+
+\textbf{Local winds.} A \term{sea breeze} blows from sea to land on sunny afternoons (land heats faster, so air rises over it); a \term{land breeze} reverses at night. Mountain and valley breezes work the same way. \term{Monsoons} are seasonal versions on a continental scale (South Asia's summer rains).
+
+\subsection{Global circulation}
+Uneven solar heating drives three circulation cells in each hemisphere:
+\begin{itemize}
+\item \term{Hadley cell} (0--30$^\circ$): air rises at the equator, in the \term{Intertropical Convergence Zone} (ITCZ, the \term{doldrums}, calm and rainy), flows poleward aloft, and sinks near 30$^\circ$ (the \term{horse latitudes}, dry high pressure where most great deserts lie). The surface return flow, bent by Coriolis, makes the \term{trade winds}, blowing from the northeast in the Northern Hemisphere.
+\item \term{Ferrel cell} (30--60$^\circ$): surface winds are the \term{prevailing westerlies}, which carry US weather from west to east.
+\item \term{Polar cell} (60--90$^\circ$): cold air sinks at the poles and flows out as the \term{polar easterlies}, meeting the westerlies at the \term{polar front} near 60$^\circ$.
+\end{itemize}
+\term{Jet streams} are fast rivers of wind (often over 150 km/h) near the tropopause, along the boundaries between cells. The polar jet steers mid-latitude storms.
+
+\begin{recallbox}
+\begin{enumerate}[nosep]
+\item Name the three forces that act on wind. Which way does Coriolis deflect in each hemisphere, and where is it zero?
+\item Which way does air circulate around highs and lows in the Northern Hemisphere? Which brings storms, and why?
+\item Explain sea and land breezes and monsoons.
+\item Describe the Hadley, Ferrel, and polar cells and the wind belts between them. What are the doldrums and horse latitudes?
+\end{enumerate}
+\end{recallbox}
+
+\begin{quizbox}
+\q{In the Northern Hemisphere, the Coriolis effect deflects moving air:}
+\mc{To the left}{To the right}{Upward}{Not at all}
+\key{X}{To the left in the Southern Hemisphere.}
+\q{In the Northern Hemisphere, surface winds around a low-pressure center blow:}
+\mc{Clockwise and outward}{Clockwise and inward}{Counterclockwise and inward}{Counterclockwise and outward}
+\key{Y}{Air converges into lows and rises.}
+\q{The trade winds are part of which circulation cell?}\sa
+\key{Hadley cell}{Named for George Hadley (1735).}
+\accept{Hadley}
+\q{The calm, rainy region near the equator where the trade winds meet is called the:}
+\mc{Horse latitudes}{Doldrums}{Polar front}{Jet stream}
+\key{X}{The Intertropical Convergence Zone.}
+\q{The prevailing winds over most of the continental United States blow from the:}
+\mc{East}{West}{North}{South}
+\key{X}{The westerlies.}
+\q{A breeze blowing from the ocean onto land during a sunny afternoon is called a:}\sa
+\key{Sea breeze}{Land warms faster than water.}
+\accept{onshore breeze; sea-breeze}
+\end{quizbox}
+
+%==========================================================
+\newpage
+\section{Air masses, fronts, and storms}
+
+\begin{readfor}
+\begin{itemize}[nosep]
+\item How are air masses classified, and what happens where they meet?
+\item How do cold and warm fronts differ?
+\item How do thunderstorms, tornadoes, and hurricanes form, and how are they rated?
+\end{itemize}
+\end{readfor}
+
+\subsection{Air masses and fronts}
+An \term{air mass} takes on the temperature and moisture of its source region. Codes: \textbf{c} (continental, dry) or \textbf{m} (maritime, moist), then \textbf{T} (tropical, warm), \textbf{P} (polar, cold), or \textbf{A} (arctic). Example: cP air from Canada is cold and dry; mT air from the Gulf of Mexico is warm and humid.
+
+A \term{front} is the boundary between two air masses.
+\begin{itemize}
+\item \term{Cold front}: cold air plows under warm air, lifting it steeply. Fast-moving; brings a narrow band of cumulonimbus, heavy showers and thunderstorms, then a temperature drop, rising pressure, and a wind shift. Map symbol: blue triangles.
+\item \term{Warm front}: warm air glides up over retreating cold air along a gentle slope. Slow; brings a long sequence of clouds (cirrus first, then stratus and nimbostratus) and steady, prolonged rain. Map symbol: red semicircles.
+\item \term{Stationary front}: neither side advances. \term{Occluded front}: a fast cold front catches a warm front and lifts the warm air off the ground.
+\end{itemize}
+
+\subsection{Thunderstorms and tornadoes}
+Thunderstorms need moisture, unstable air, and a lifting trigger. They go through \textbf{cumulus} (updrafts only), \textbf{mature} (updrafts and downdrafts, heavy rain, lightning, hail), and \textbf{dissipating} stages. \textbf{Lightning} heats air to about 30{,}000$^\circ$C, five times hotter than the Sun's surface; the explosive expansion is \textbf{thunder}. Light arrives almost instantly and sound travels about 340 m/s, so every 3 seconds between flash and thunder is about 1 km.
+
+\term{Tornadoes} usually come from rotating \term{supercell} thunderstorms whose rotating updraft is a \term{mesocyclone}. The US has more than any other country, especially in ``Tornado Alley'' on the Great Plains. They are rated on the \term{Enhanced Fujita scale}, \textbf{EF0 to EF5}, estimated from the damage.
+
+\subsection{Hurricanes}
+A \term{hurricane} (called a \term{typhoon} in the western Pacific and a \term{cyclone} in the Indian Ocean) is a tropical cyclone fueled by the \textbf{latent heat} of water vapor condensing.
+\begin{itemize}
+\item It needs ocean water warmer than about \textbf{26.5$^\circ$C} and enough Coriolis effect to spin, so it never forms right at the equator (within about 5$^\circ$).
+\item Winds spiral counterclockwise (Northern Hemisphere) around a calm, clear \term{eye}, surrounded by the \term{eyewall}, where winds are strongest.
+\item Storms are named once sustained winds reach 39 mph (tropical storm) and become hurricanes at \textbf{74 mph}. The \term{Saffir--Simpson scale} rates them Category 1 to 5 by sustained wind speed (Category 5: 157 mph or more).
+\item The deadliest hazard is usually the \term{storm surge}, ocean water pushed ashore. Hurricanes weaken quickly over land or cool water, cut off from their fuel.
+\end{itemize}
+
+\begin{recallbox}
+\begin{enumerate}[nosep]
+\item Decode cP, mT, and cT air masses.
+\item Contrast cold and warm fronts: slope, speed, clouds, precipitation, map symbols. What is an occluded front?
+\item Give the three stages of a thunderstorm. How do you estimate lightning distance?
+\item What is a supercell? What scale rates tornadoes?
+\item What do hurricanes need, and why don't they form at the equator? Give the hurricane wind threshold, the scale, and the deadliest hazard.
+\end{enumerate}
+\end{recallbox}
+
+\begin{quizbox}
+\q{An air mass labeled mT is:}
+\mc{Cold and dry}{Warm and humid}{Cold and humid}{Warm and dry}
+\key{X}{Maritime tropical.}
+\q{Which front typically brings a narrow band of thunderstorms followed by cooler air?}
+\mc{Warm front}{Cold front}{Stationary front}{Occluded front}
+\key{X}{Steep lifting of warm, moist air.}
+\q{What scale rates tornadoes by the damage they cause?}\sa
+\key{Enhanced Fujita scale}{EF0 to EF5, adopted in the US in 2007.}
+\accept{Fujita; EF scale; Enhanced Fujita; Fujita scale}
+\q{Hurricanes don't form at the equator mainly because:}
+\mc{The water is too cold}{The Coriolis effect is too weak}{There is too much wind shear}{The air is too dry}
+\key{X}{No spin without Coriolis.}
+\q{What is the minimum sustained wind speed, in miles per hour, for a storm to be called a hurricane?}\sa
+\key{74 mph}{Below that it is a tropical storm (39--73 mph).}
+\accept{74}
+\q{In the western Pacific, a hurricane is called a:}\sa
+\key{Typhoon}{A cyclone in the Indian Ocean.}
+\end{quizbox}
+
+\probpage{Problem 6: Lightning}
+
+\begin{example}{Example 6 \textperiodcentered{} Calculation}
+You hear thunder 6.0 s after seeing a lightning flash. Taking the speed of sound as 343 m/s, how far away was the strike?
+\level{1}
+\hint{Light arrives essentially instantly; the delay is the sound's travel time.}
+\numans[distance]{2.06}{km}
+\end{example}
+\vfill
+
+\solpage{Solution 6}
+\begin{solbox}{Solution 6}
+$d = (343)(6.0) = 2060$ m $\approx 2.1$ km. (The ``3 seconds per kilometer'' rule gives 2 km.)
+\ans{about 2.1 km}
+\end{solbox}
+\vfill
+
+%==========================================================
+\newpage
+\section{Oceans and climate}
+
+\begin{readfor}
+\begin{itemize}[nosep]
+\item What drives surface currents and deep ocean circulation?
+\item What happens during El Ni\~no?
+\item What controls Earth's climate over long and short time scales?
+\end{itemize}
+\end{readfor}
+
+\subsection{Seawater}
+Average \term{salinity} is about \textbf{35 parts per thousand} (3.5\%), mostly dissolved sodium chloride. Below the sunlit surface layer, temperature drops sharply through the \term{thermocline}; the deep ocean is a near-freezing 2--4$^\circ$C everywhere. Water is densest when cold and salty.
+
+\subsection{Currents}
+\begin{itemize}
+\item \textbf{Surface currents} are driven by the \textbf{wind} and bent by the Coriolis effect into huge circular \term{gyres}, clockwise in the Northern Hemisphere. The \term{Gulf Stream} carries warm water from the Gulf of Mexico up the US East Coast and toward Europe, keeping western Europe mild.
+\item \term{Ekman transport}: because of Coriolis, the net water movement in the wind-driven layer is 90$^\circ$ to the right of the wind (Northern Hemisphere). When winds push surface water away from a coast, cold, nutrient-rich water rises to replace it: \term{upwelling}, which supports rich fisheries (Peru, California).
+\item \textbf{Deep currents} are driven by differences in density (temperature and salt): the \term{thermohaline circulation}, or ``global conveyor belt.'' Cold, salty water sinks in the North Atlantic (North Atlantic Deep Water) and near Antarctica, and a round trip takes about 1000 years.
+\end{itemize}
+
+\subsection{El Ni\~no and La Ni\~na}
+Normally the trade winds push warm surface water west across the Pacific toward Indonesia, and cold water upwells off Peru. In an \term{El Ni\~no}, the trades weaken, warm water sloshes back east, upwelling off Peru shuts down (hurting fisheries), and weather shifts worldwide (wetter in the southern US and Peru, drought in Australia and Indonesia). \term{La Ni\~na} is the opposite: stronger trades and colder water off South America. Together with the pressure seesaw called the Southern Oscillation, this cycle is \term{ENSO}, recurring every 2--7 years. The name means ``the boy child'' (the Christ child), because the warming arrives near Christmas.
+
+\subsection{Climate}
+\begin{itemize}
+\item \term{Milankovitch cycles}, slow changes in Earth's orbit, pace the ice ages: \textbf{eccentricity} (about 100{,}000 years), axial tilt or \textbf{obliquity} (41{,}000 years), and \textbf{precession} (about 26{,}000 years).
+\item The \term{greenhouse effect}: sunlight passes through the atmosphere and warms the surface, which emits infrared that greenhouse gases (water vapor, CO$_2$, methane, nitrous oxide) absorb and re-emit, warming the lower atmosphere. Without it Earth would average about $-18^\circ$C instead of $+15^\circ$C.
+\item The \term{Keeling curve}, CO$_2$ measured at Mauna Loa Observatory since 1958, shows a yearly sawtooth (Northern Hemisphere plants absorb CO$_2$ in summer) on a steady rise, from 315 ppm to over 420 ppm.
+\item \term{Albedo} is the fraction of sunlight reflected: about 0.3 for Earth overall, up to 0.9 for fresh snow, about 0.06 for open ocean. Melting ice lowers albedo, which causes more warming (a positive feedback).
+\item The \term{ozone hole} over Antarctica, discovered in 1985, is caused by chlorofluorocarbons (CFCs). The \term{Montreal Protocol} (1987) phased them out, and the ozone layer is slowly recovering.
+\end{itemize}
+
+\begin{recallbox}
+\begin{enumerate}[nosep]
+\item What is average ocean salinity? What is the thermocline?
+\item What drives surface currents and deep currents? Describe gyres, the Gulf Stream, Ekman transport, and upwelling.
+\item Describe normal Pacific conditions, El Ni\~no, and La Ni\~na. What is ENSO?
+\item Give the three Milankovitch cycles and their periods.
+\item Explain the greenhouse effect, the Keeling curve, albedo feedback, and the ozone hole and its fix.
+\end{enumerate}
+\end{recallbox}
+
+\begin{quizbox}
+\q{The average salinity of seawater is about:}
+\mc{3.5 parts per thousand}{35 parts per thousand}{350 parts per thousand}{35 parts per million}
+\key{X}{About 3.5\% by mass.}
+\q{Deep ocean circulation driven by differences in temperature and salinity is called:}\sa
+\key{Thermohaline circulation}{The ``global conveyor belt.''}
+\accept{thermohaline; global conveyor belt; conveyor belt}
+\q{During an El Ni\~no event:}
+\mc{The trade winds strengthen}{Warm water spreads east across the Pacific}{Upwelling off Peru increases}{Australia gets heavier rain}
+\key{X}{The trades weaken and warm water sloshes east.}
+\q{The record of atmospheric CO$_2$ measured at Mauna Loa since 1958 is called the:}\sa
+\key{Keeling curve}{After Charles David Keeling.}
+\accept{Keeling}
+\q{Which international agreement phased out CFCs to protect the ozone layer?}
+\mc{Kyoto Protocol}{Paris Agreement}{Montreal Protocol}{Geneva Convention}
+\key{Y}{Signed in 1987.}
+\q{Which Milankovitch cycle has a period of about 41,000 years?}
+\mc{Eccentricity}{Obliquity}{Precession}{The sunspot cycle}
+\key{X}{The tilt of Earth's axis varies between about 22.1$^\circ$ and 24.5$^\circ$.}
+\end{quizbox}
+
+%==========================================================
+\newpage
+\section{Summary sheet}
+This page is your notes. Reread it and your starred items before the competition.
+
+\begin{summarybox}[Meteorology \& oceans summary]
+\small
+\textbf{Atmosphere}
+\begin{itemize}[nosep]
+\item N$_2$ 78\%, O$_2$ 21\%, Ar 0.93\%, CO$_2$ $\sim$0.04\% (420 ppm); water vapor 0--4\%.
+\item Troposphere (weather, $-6.5^\circ$C/km, to $\sim$12 km) / stratosphere (ozone, warms) / mesosphere (coldest, meteors) / thermosphere (hot but thin, aurora, ISS) / exosphere. Ionosphere reflects AM radio.
+\item 1013 mb = 1 atm = 29.92 inHg = 760 mmHg. Torricelli 1643. Pressure halves every $\sim$5.5 km.
+\end{itemize}
+\textbf{Moisture \& clouds}
+\begin{itemize}[nosep]
+\item RH = actual/saturation; dew point = saturation temperature. Hygrometer/psychrometer; anemometer.
+\item Dry lapse $\approx 10^\circ$C/km, moist $\approx 6$ (latent heat). Unstable vs.\ stable; inversion traps smog. Cloud base $\approx$ 125 m per $^\circ$C of spread.
+\item Howard (1803): cirrus, cumulus, stratus, nimbus; cirro- high, alto- middle. Cumulonimbus = thunderstorm; cirrostratus halos; fog = ground stratus.
+\end{itemize}
+\textbf{Wind}
+\begin{itemize}[nosep]
+\item Pressure gradient, Coriolis (right in NH; zero at equator), friction; geostrophic aloft. NH: counterclockwise into lows (stormy), clockwise out of highs (fair). Buys Ballot: back to wind, low on left.
+\item Sea breeze by day, land breeze at night; monsoons. Hadley (trades, ITCZ/doldrums, horse latitudes 30$^\circ$, deserts), Ferrel (westerlies), polar (easterlies, polar front). Jet streams.
+\end{itemize}
+\textbf{Fronts \& storms}
+\begin{itemize}[nosep]
+\item cP, mP, cT, mT, A. Cold front: steep, fast, cumulonimbus, showers (blue triangles). Warm front: gentle, slow, cirrus $\to$ stratus, steady rain (red semicircles). Stationary; occluded.
+\item Thunderstorm: cumulus, mature, dissipating. Lightning $\sim$30,000$^\circ$C; 3 s per km. Supercells, mesocyclones; Enhanced Fujita EF0--EF5.
+\item Hurricanes: water $>26.5^\circ$C, not within 5$^\circ$ of the equator; eye, eyewall; 74 mph; Saffir--Simpson 1--5 (Cat 5 $\ge$ 157 mph); storm surge. Typhoon (W Pacific), cyclone (Indian Ocean).
+\end{itemize}
+\textbf{Oceans \& climate}
+\begin{itemize}[nosep]
+\item Salinity 35 ppt; thermocline; deep water 2--4$^\circ$C. Wind-driven gyres (clockwise NH); Gulf Stream; Ekman transport, upwelling. Thermohaline conveyor ($\sim$1000 yr).
+\item El Ni\~no: weak trades, warm east Pacific, no Peru upwelling; La Ni\~na opposite; ENSO 2--7 yr.
+\item Milankovitch: eccentricity 100k, obliquity 41k, precession 26k yr. Greenhouse ($-18 \to +15^\circ$C). Keeling curve (1958, 315 $\to$ 420+ ppm). Albedo $\sim$0.3. Ozone hole 1985, CFCs, Montreal Protocol 1987.
+\end{itemize}
+\end{summarybox}
+
+\newpage
+\section{Final quiz}
+Mixed and timed: aim for 7 minutes. Short-answer questions need an exact term or number.
+
+\begin{quizbox}[Final quiz]
+\setcounter{qn}{0}
+\q{Which layer of the atmosphere contains the ozone layer?}\sa
+\key{Stratosphere}{Ozone absorbs UV and warms it.}
+\q{In the Northern Hemisphere, surface winds around a high-pressure system blow:}
+\mc{Clockwise and outward}{Counterclockwise and inward}{Clockwise and inward}{Counterclockwise and outward}
+\key{W}{Sinking air spreads out and turns right.}
+\q{Who invented the mercury barometer in 1643?}\sa
+\key{Evangelista Torricelli}{A student of Galileo.}
+\accept{Torricelli}
+\q{A cloud whose name begins with ``alto-'' is found:}
+\mc{At ground level}{At middle altitudes}{Above 6 km}{Only over oceans}
+\key{X}{Cirro- is high.}
+\q{The latitudes near 30 degrees with sinking dry air, where many deserts lie, are called the:}\sa
+\key{Horse latitudes}{Subtropical high pressure.}
+\q{What is the map symbol for a cold front?}
+\mc{Red semicircles}{Blue triangles}{Alternating red and blue}{Purple triangles and semicircles}
+\key{X}{Red semicircles mark a warm front; purple, an occluded front.}
+\q{The Saffir--Simpson scale categorizes hurricanes by:}
+\mc{Central pressure}{Sustained wind speed}{Rainfall}{Diameter}
+\key{X}{Category 1 to 5.}
+\q{What is the term for the fraction of incoming sunlight that a surface reflects?}\sa
+\key{Albedo}{About 0.3 for Earth.}
+\q{Warm water carried up the US East Coast toward Europe flows in the:}
+\mc{California Current}{Gulf Stream}{Humboldt Current}{Kuroshio Current}
+\key{X}{It keeps western Europe mild.}
+\q{When cold, nutrient-rich deep water rises to the surface along a coast, it is called:}\sa
+\key{Upwelling}{It supports rich fisheries.}
+\q{Which gas is the most abundant greenhouse gas in Earth's atmosphere?}
+\mc{Carbon dioxide}{Methane}{Water vapor}{Ozone}
+\key{Y}{CO$_2$ is the most important long-lived one.}
+\q{An air mass forming over northern Canada in winter would be classified as:}
+\mc{mT}{cT}{cP}{mP}
+\key{Y}{Continental polar: cold and dry.}
+\q{About how many seconds pass between a lightning flash and its thunder for every kilometer of distance?}\sa
+\key{3 seconds}{Sound travels about 340 m/s.}
+\accept{3}
+\q{The region of rapid temperature change between the warm surface ocean and the cold deep ocean is the:}\sa
+\key{Thermocline}{Usually a few hundred meters down.}
+\q{The weakening of the Pacific trade winds and warming of the eastern Pacific is called:}
+\mc{La Ni\~na}{El Ni\~no}{The Walker circulation}{The Gulf Stream}
+\key{X}{It means ``the boy child.''}
+\end{quizbox}
+
+\end{document}
