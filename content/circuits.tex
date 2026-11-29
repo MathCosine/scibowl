@@ -97,9 +97,9 @@ $P$ = power, in watts (1 W = 1 J/s). The last two forms substitute $V = IR$ and 
 \begin{recallbox}
 \begin{enumerate}[nosep]
 \item Define current and give its unit. Which way does conventional current flow, and which way do electrons move?
-\ck{In a metal wire, conventional current flows from $+$ to $-$ through the circuit. The electrons actually move:}\cmc{In the same direction}{In the opposite direction}{Back and forth with no net motion}{Perpendicular to the wire}\key{X}{Franklin chose the sign convention before electrons were known.}
+\ck{In a metal wire, conventional current flows from $+$ to $-$ through the circuit. The electrons actually move:}\cmc{In the opposite direction}{In the same direction}{Back and forth with no net motion}{Perpendicular to the wire}\key{W}{Franklin chose the sign convention before electrons were known.}
 \item Why is drift speed so slow, yet a lamp turns on instantly?
-\ck{Electrons drift at well under 1 mm/s, yet a lamp lights instantly because:}\cmc{Electrons near the lamp start moving at once, pushed by an electric field that spreads at nearly the speed of light}{Electricity travels on the wire's surface at light speed}{The lamp stores charge}{Drift speed increases when the switch closes}\key{W}{Like water in a hose that is already full.}
+\ck{Electrons drift at well under 1 mm/s, yet a lamp lights instantly because:}\cmc{Electricity travels on the wire's surface at light speed}{Electrons near the lamp start moving at once, pushed by an electric field that spreads at nearly the speed of light}{The lamp stores charge}{Drift speed increases when the switch closes}\key{X}{Like water in a hose that is already full.}
 \item Write $R = \rho L/A$ and explain each dependence. What happens to $R$ if a wire is stretched to twice its length?
 \ck{A wire is stretched to three times its length at constant volume. Its resistance is multiplied by:}\numans[factor]{9}{}\key{}{$L$ triples and $A$ drops to a third: $R \propto L/A$ goes up by 9.}
 \item Write the three forms of power. When is $I^2R$ the right one, and when is $V^2/R$?
@@ -111,14 +111,14 @@ $P$ = power, in watts (1 W = 1 J/s). The last two forms substitute $V = IR$ and 
 
 \begin{quizbox}
 \q{What is the SI unit of resistivity?}
-\mc{Ohm}{Ohm-meter}{Ohm per meter}{Siemens per meter}
-\key{X}{From $\rho = RA/L$: $\Omega\cdot\text{m}^2/\text{m} = \Omega\cdot$m.}
+\mc{Ohm}{Ohm per meter}{Siemens per meter}{Ohm-meter}
+\key{Z}{From $\rho = RA/L$: $\Omega\cdot\text{m}^2/\text{m} = \Omega\cdot$m.}
 \q{A copper wire is stretched to twice its original length while its volume stays the same. Its resistance becomes:}
-\mc{Twice as large}{Half as large}{Unchanged}{Four times as large}
-\key{Z}{$L$ doubles and $A$ halves, so $R \propto L/A$ grows by 4.}
+\mc{Twice as large}{Half as large}{Four times as large}{Unchanged}
+\key{Y}{$L$ doubles and $A$ halves, so $R \propto L/A$ grows by 4.}
 \q{A 100 W bulb and a 60 W bulb, both rated for 120 V, are compared. Which has the greater resistance?}
-\mc{The 100 W bulb}{They are equal}{The 60 W bulb}{It depends on the current}
-\key{Y}{$R = V^2/P$: the lower-power bulb has the higher resistance.}
+\mc{The 100 W bulb}{They are equal}{It depends on the current}{The 60 W bulb}
+\key{Z}{$R = V^2/P$: the lower-power bulb has the higher resistance.}
 \q{One kilowatt-hour is equal to how many megajoules?}\sa
 \key{3.6 MJ}{$(1000\text{ W})(3600\text{ s}) = 3.6\times10^6$ J.}
 \accept{3.6}
@@ -242,7 +242,7 @@ Signs for the loop rule, walking around the loop in whatever direction you choos
 \item State Kirchhoff's rules and the conservation law behind each. Give the sign rules for resistors and batteries.
 \ck{Match each of Kirchhoff's rules to the conservation law behind it.}\cmatch{Junction rule :: conservation of charge; Loop rule :: conservation of energy}\key{}{Crossing a resistor along the current: $-IR$. Crossing a battery from $-$ to $+$: $+\varepsilon$.}
 \item What does a negative current in your answer mean?
-\ck{Solving a circuit with Kirchhoff's rules, you get $I_3 = -0.6$ A. This means:}\cmc{You made an algebra mistake}{0.6 A flows opposite to the direction you guessed}{No current flows}{The battery is broken}\key{X}{The sign just reports direction.}
+\ck{Solving a circuit with Kirchhoff's rules, you get $I_3 = -0.6$ A. This means:}\cmc{0.6 A flows opposite to the direction you guessed}{You made an algebra mistake}{No current flows}{The battery is broken}\key{W}{The sign just reports direction.}
 \end{enumerate}
 \end{recallbox}
 
@@ -251,8 +251,8 @@ Signs for the loop rule, walking around the loop in whatever direction you choos
 \mc{2 $\Omega$}{3 $\Omega$}{6 $\Omega$}{18 $\Omega$}
 \key{W}{$R/n = 6/3 = 2\ \Omega$.}
 \q{Kirchhoff's junction rule is a consequence of the conservation of:}
-\mc{Charge}{Energy}{Momentum}{Mass}
-\key{W}{Charge can't pile up at a junction, so what flows in must flow out.}
+\mc{Energy}{Momentum}{Charge}{Mass}
+\key{Y}{Charge can't pile up at a junction, so what flows in must flow out.}
 \q{Identical bulbs B and C are in parallel, and the pair is in series with identical bulb A. Which bulb is brightest?}
 \mc{B}{C}{A}{All are equally bright}
 \key{Y}{A carries the full current, twice that of B or C, so it has 4 times their power.}
@@ -360,7 +360,7 @@ $r$ & internal resistance; $R$ = external load
 \item What is emf, and why isn't it a force? Write the terminal voltage formula. When does it equal the emf?
 \ck{A battery with emf 12.0 V and internal resistance 0.50 $\Omega$ delivers 4.0 A. What is its terminal voltage?}\numans[terminal voltage]{10.0}{V}\key{}{$\varepsilon - Ir = 12 - 2$. It equals the emf only when no current flows.}
 \item What happens in a short circuit?
-\ck{In a short circuit across a battery, the current is limited only by:}\cmc{The wires' length}{The battery's internal resistance}{The battery's emf alone}{Nothing; it is infinite}\key{X}{$I = \varepsilon/r$, and the power is all dumped inside the battery.}
+\ck{In a short circuit across a battery, the current is limited only by:}\cmc{The wires' length}{The battery's emf alone}{Nothing; it is infinite}{The battery's internal resistance}\key{Z}{$I = \varepsilon/r$, and the power is all dumped inside the battery.}
 \item State the maximum power transfer condition and the efficiency there. How do you prove it?
 \ck{When the load resistance equals the internal resistance (maximum power transfer), the efficiency is:}\numans[efficiency]{50}{\%}\key{}{Half the power is wasted inside the source.}
 \item How is each meter connected, and what is its ideal resistance? How is a galvanometer converted to each?
@@ -483,7 +483,7 @@ Most capacitor-in-a-circuit questions need only two snapshots: \textbf{just afte
 \item How does an uncharged capacitor act just after a switch closes? A fully charged one?
 \ck{Match each moment to how a capacitor behaves.}\cmatch{Just after the switch closes (uncharged) :: like a plain wire; Long after (fully charged) :: like an open switch}\key{}{An inductor behaves the opposite way.}
 \item Where does half of the battery's energy go during charging?
-\ck{When a battery charges a capacitor through a resistor, half of the battery's energy is stored in the capacitor. The other half:}\cmc{Stays in the battery}{Is turned into heat in the resistor}{Is radiated as light}{Is lost to the magnetic field}\key{X}{Whatever the value of $R$.}
+\ck{When a battery charges a capacitor through a resistor, half of the battery's energy is stored in the capacitor. The other half:}\cmc{Stays in the battery}{Is radiated as light}{Is turned into heat in the resistor}{Is lost to the magnetic field}\key{Y}{Whatever the value of $R$.}
 \end{enumerate}
 \end{recallbox}
 
@@ -578,7 +578,7 @@ So a US outlet actually peaks at about $120\sqrt2 \approx 170$ V. AC won the ``W
 \item What are US household voltage and frequency? What is the peak voltage, and why?
 \ck{US outlets supply 120 V rms. What is the peak voltage?}\numans[peak voltage@3]{170}{V}\key{}{$V_{\text{peak}} = \sqrt2\,V_{\text{rms}}$. US frequency: 60 Hz.}
 \item Why did AC win the War of the Currents?
-\ck{AC won the ``War of the Currents'' mainly because:}\cmc{AC is safer than DC}{Transformers can step AC voltage up for transmission and down for homes}{AC motors were invented first}{DC can't power lights}\key{X}{Transformers need a changing current.}
+\ck{AC won the ``War of the Currents'' mainly because:}\cmc{AC is safer than DC}{AC motors were invented first}{Transformers can step AC voltage up for transmission and down for homes}{DC can't power lights}\key{Y}{Transformers need a changing current.}
 \item What do a fuse, a breaker, and a GFCI each do? What actually makes a shock dangerous?
 \ck{Match each device to what it does.}\cmatch{Fuse :: melts when the current is too high; Circuit breaker :: trips and can be reset; GFCI :: cuts power when current leaks to ground}\key{}{It's the current through the body, not the voltage alone, that makes a shock dangerous.}
 \item Match Volta, Galvani, Ohm, Kirchhoff, Onnes, and Bardeen--Brattain--Shockley to their work.
@@ -662,24 +662,24 @@ Mixed and timed: aim for 7 minutes. Short-answer questions need an exact term or
 \mc{Current}{Power}{Resistance}{Voltage}
 \key{Z}{They all connect across the same two points.}
 \q{Kirchhoff's loop rule expresses conservation of:}
-\mc{Charge}{Momentum}{Current}{Energy}
-\key{Z}{The potential returns to its starting value around a loop.}
+\mc{Energy}{Charge}{Momentum}{Current}
+\key{W}{The potential returns to its starting value around a loop.}
 \q{A wire's diameter is doubled while its length stays the same. Its resistance is multiplied by:}
 \mc{1/4}{1/2}{2}{4}
 \key{W}{Area goes up by 4.}
 \q{What is the time constant, in seconds, of a 1.0 M$\Omega$ resistor in series with a 2.0 $\mu$F capacitor?}\sa
 \key{2 s}{$(10^6)(2\times10^{-6}) = 2.0$ s.}
 \q{Long after a switch is closed in a DC circuit, a fully charged capacitor behaves like:}
-\mc{A wire}{A resistor equal to $R$}{An open circuit}{A battery of emf zero}
-\key{Y}{No current flows into a full capacitor.}
+\mc{A wire}{A resistor equal to $R$}{A battery of emf zero}{An open circuit}
+\key{Z}{No current flows into a full capacitor.}
 \q{A battery has emf 1.5 V and internal resistance 0.20 $\Omega$. What is the short-circuit current, in amperes?}\sa
 \key{7.5 A}{$\varepsilon/r = 1.5/0.20 = 7.5$ A.}
 \q{Two resistors, 3 $\Omega$ and 6 $\Omega$, are in series with a battery. Which dissipates more power?}
 \mc{The 3 $\Omega$ resistor}{The 6 $\Omega$ resistor}{Both the same}{Neither dissipates power}
 \key{X}{Same current, so $P = I^2R$ is larger for the larger $R$.}
 \q{An ideal ammeter has a resistance of:}
-\mc{Infinity}{One ohm}{One megohm}{Zero}
-\key{Z}{It must not reduce the current it measures.}
+\mc{Infinity}{Zero}{One ohm}{One megohm}
+\key{X}{It must not reduce the current it measures.}
 \q{Who formulated the junction and loop rules for circuits in 1845?}\sa
 \key{Gustav Kirchhoff}{He was a student when he published them.}
 \accept{Kirchhoff}
@@ -690,8 +690,8 @@ Mixed and timed: aim for 7 minutes. Short-answer questions need an exact term or
 \key{63\%}{$1 - e^{-1} = 0.632$.}
 \accept{63; 63 percent; 0.63}
 \q{Transformers are used in power distribution because they:}
-\mc{Change AC voltages up or down}{Convert AC to DC}{Store energy for peak demand}{Eliminate resistance in wires}
-\key{W}{High voltage for transmission, low voltage for homes.}
+\mc{Convert AC to DC}{Store energy for peak demand}{Eliminate resistance in wires}{Change AC voltages up or down}
+\key{Z}{High voltage for transmission, low voltage for homes.}
 \end{quizbox}
 
 \end{document}

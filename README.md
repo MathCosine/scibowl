@@ -4,7 +4,7 @@ An interactive study site built from the Berkeley Science Bowl LaTeX handouts. E
 
 1. **Read to answer**: target questions shown before the section.
 2. **Theory**, with the key-equation, tip and worked-example boxes. Worked examples hide their solutions until you tap.
-3. **Close and recall**: hide the reading, answer the prompts out loud, mark each one *Got it* or *Shaky*.
+3. **Close and recall**: hide the reading, answer each prompt out loud, then answer the auto-graded check under it (multiple choice, short answer, put in order, matching, fill in the blanks, or numeric).
 4. **Check yourself**: W/X/Y/Z multiple choice and short answer with instant feedback. Misses are starred.
 5. **Problems**: calculation problems with hints, auto-checked numeric answers and full solutions.
 
@@ -29,7 +29,7 @@ Other pages: a **problem bank** (filter by lesson, type and status), **review** 
 | Earth & Space | Minerals, Rocks & Plates | `content/geology.tex` |
 | Earth & Space | Meteorology & Oceans | `content/meteorology.tex` |
 
-486 check-in and final-quiz questions and 180 worked problems in total. The new handouts use the same macros as the originals, so they also compile to PDF with `sbstyle.tex` (not tested here: no TeX installation was available). Interactive figures (RC charging, charged particle in a field, hydrogen transitions, Lorentz factor, radioactive decay, blackbody spectrum, photoelectric effect, Snell's law, lens and mirror ray tracing, double slit, Kepler's second law) live in `docs/assets/widgets.js`.
+895 auto-graded questions (332 recall checks, 563 check-in and final-quiz questions) and 180 worked problems in total. The new handouts use the same macros as the originals, so they also compile to PDF with `sbstyle.tex` (not tested here: no TeX installation was available). Interactive figures (RC charging, charged particle in a field, hydrogen transitions, Lorentz factor, radioactive decay, blackbody spectrum, photoelectric effect, Snell's law, lens and mirror ray tracing, double slit, Kepler's second law) live in `docs/assets/widgets.js`.
 
 ## Layout
 
@@ -67,7 +67,21 @@ The converter understands `\section`, `\subsection`, `readfor`, `recallbox`, `ke
 | `\level{1\|2\|3}` | in an `example` | Toss-up / Bonus / AP C tag |
 | `\key{Y}{why}` | after `\mc` or `\sa` | inline answer and explanation (no separate answer key needed) |
 | `\accept{alt; alt}` | after `\sa` | other accepted short answers |
+| `\choice[label]{a; b; c}{b}` | in an `example` | clickable choice part (e.g. real/virtual), checked with the numbers |
 | `\sitefig{name}`, `\widget{name}` | anywhere | hand-drawn or interactive figure from `docs/assets/widgets.js` |
+
+Each `\item` in a `recallbox` can be followed by an auto-graded check:
+
+| Check | Syntax |
+|---|---|
+| Multiple choice | `\ck{question}\cmc{W}{X}{Y}{Z}\key{X}{why}` |
+| Short answer | `\ck{question}\csa\key{answer}{why}\accept{alt; alt}` |
+| Put in order | `\ck{question}\corder{first; second; third}\key{}{why}` |
+| Matching | `\ck{question}\cmatch{left :: right; left :: right}\key{}{why}` |
+| Fill in the blanks | `\cblank{text with [[answer\|alternative]] blanks}\key{}{why}` |
+| Numeric | `\ck{question}\numans[label]{value}{unit}\key{}{why}` |
+
+`tools/insert_checks.py` and `tools/insert_quizzes.py` add checks and quiz boxes to a handout in bulk.
 
 TikZ figures can't be compiled here, so each `tikzpicture` is matched by position to an image in `docs/fig/` (cropped from the PDF with `tools/figures.py` and `tools/figspec.json`) or to a widget set in `lessons.json`.
 

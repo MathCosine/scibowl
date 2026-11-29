@@ -247,9 +247,8 @@
       return `<ol class="olist">${st.a.map((ix, k) => `<li class="${ix === k ? 'ok' : 'bad'}"><span class="n">${k + 1}</span><span>${q.items[ix]}</span>${icon(ix === k ? 'check' : 'x')}</li>`).join('')}</ol>`;
     }
     const d = drafts[q.id] || [];
-    let h = `<div class="ohint">Tap the items in order.</div><ol class="olist slots">`;
-    for (let k = 0; k < n; k++) h += d[k] != null ? `<li><button class="ochip on" data-act="ord-del" data-q="${q.id}" data-k="${k}"><span class="n">${k + 1}</span><span>${q.items[d[k]]}</span></button></li>` : `<li class="empty"><span class="n">${k + 1}</span></li>`;
-    h += `</ol><div class="opool">${perm.filter((ix) => !d.includes(ix)).map((ix) => `<button class="ochip" data-act="ord-add" data-q="${q.id}" data-i="${ix}">${q.items[ix]}</button>`).join('')}</div>`;
+    let h = d.length < n ? `<div class="ohint">Tap the items in order (${d.length + 1} of ${n} next). Tap a placed item to take it back.</div><div class="opool">${perm.filter((ix) => !d.includes(ix)).map((ix) => `<button class="ochip" data-act="ord-add" data-q="${q.id}" data-i="${ix}">${q.items[ix]}</button>`).join('')}</div>` : `<div class="ohint">All placed. Check, or tap an item to take it back.</div>`;
+    if (d.length) h += `<ol class="olist slots">${d.map((ix, k) => `<li><button class="ochip on" data-act="ord-del" data-q="${q.id}" data-k="${k}"><span class="n">${k + 1}</span><span>${q.items[ix]}</span></button></li>`).join('')}</ol>`;
     h += `<div class="pbtns"><button class="btn primary sm" data-act="qcheck" data-q="${q.id}" ${d.length === n ? '' : 'disabled'}>Check</button>${d.length ? `<button class="btn ghost sm" data-act="ord-reset" data-q="${q.id}">Start over</button>` : ''}</div>`;
     return h;
   }
