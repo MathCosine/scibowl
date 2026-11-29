@@ -203,6 +203,132 @@
     readout(); requestAnimationFrame(frameDraw);
   };
 
+  // ---------------------------------------------------------------- color of a wavelength (nm) for display
+  function nmColor(nm) {
+    let r = 0, g = 0, b = 0;
+    if (nm >= 380 && nm < 440) { r = (440 - nm) / 60; b = 1; } else if (nm < 490) { g = (nm - 440) / 50; b = 1; } else if (nm < 510) { g = 1; b = (510 - nm) / 20; }
+    else if (nm < 580) { r = (nm - 510) / 70; g = 1; } else if (nm < 645) { r = 1; g = (645 - nm) / 65; } else if (nm <= 750) { r = 1; }
+    let f = 1; if (nm < 420) f = 0.35 + 0.65 * (nm - 380) / 40; else if (nm > 700) f = 0.35 + 0.65 * (750 - nm) / 50;
+    if (nm < 380 || nm > 750) return null;
+    const c = (v) => Math.round(255 * Math.pow(v * f, 0.8));
+    return `rgb(${c(r)},${c(g)},${c(b)})`;
+  }
+
+  // ---------------------------------------------------------------- hydrogen energy levels
+  W.bohr = (root, { fmt }) => {
+    const E = (n) => -13.6 / (n * n);
+    const SER = { 1: 'Lyman', 2: 'Balmer', 3: 'Paschen', 4: 'Brackett', 5: 'Pfund' };
+    let ni = 3, nf = 2;
+    root.innerHTML = `<div class="wg"><div class="wg-h"><b>Hydrogen transitions</b><span>pick the levels</span></div>
+      <div class="ctl" style="grid-template-columns:auto 1fr"><label>from n</label><div class="seg" data-k="i">${[2, 3, 4, 5, 6, 7].map((n) => `<button data-v="${n}">${n}</button>`).join('')}</div>
+      <label>to n</label><div class="seg" data-k="f">${[1, 2, 3, 4, 5].map((n) => `<button data-v="${n}">${n}</button>`).join('')}</div></div>
+      <div class="plot"></div><div class="readout"></div></div>`;
+    const $ = (q) => root.querySelector(q);
+    function draw() {
+      if (nf >= ni) nf = ni - 1;
+      root.querySelectorAll('[data-k=i] button').forEach((b) => b.classList.toggle('on', +b.dataset.v === ni));
+      root.querySelectorAll('[data-k=f] button').forEach((b) => { b.classList.toggle('on', +b.dataset.v === nf); b.disabled = +b.dataset.v >= ni; b.style.opacity = +b.dataset.v >= ni ? 0.35 : 1; });
+      const W0 = 400, H0 = 260, top = 18, bot = 236;
+      const y = (e) => top + (bot - top) * (e / -13.6);
+      let s = '', lastY = 1e9;
+      const labelled = [];
+      for (let n = 1; n <= 7; n++) {
+        const yy = y(E(n)); const on = n === ni || n === nf;
+        s += `<line x1="70" x2="290" y1="${yy}" y2="${yy}" stroke="${on ? 'var(--ink)' : 'var(--rule-2)'}" stroke-width="${on ? 2 : 1.2}"/>`;
+        if (lastY - yy >= 13 || (on && !labelled.some((v) => Math.abs(v - yy) < 13))) { s += `<text x="62" y="${yy + 4}" text-anchor="end">n=${n}</text><text x="298" y="${yy + 4}">${E(n).toFixed(2)} eV</text>`; lastY = yy; labelled.push(yy); }
+      }
+      s += `<line x1="70" x2="290" y1="${top}" y2="${top}" stroke="var(--rule-2)" stroke-dasharray="3 3"/><text x="${labelled.some((v) => Math.abs(v - top) < 13) ? 340 : 298}" y="${top + 4}">0 (free)</text>`;
+      const dE = E(ni) - E(nf), lam = 1240 / dE, col = nmColor(lam) || 'var(--ink-3)';
+      const x = 180, y1 = y(E(ni)), y2 = y(E(nf));
+      s += `<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2 - 8}" stroke="${col}" stroke-width="3"/><path d="M${x - 6},${y2 - 10}L${x},${y2 - 1}L${x + 6},${y2 - 10}Z" fill="${col}"/>`;
+      s += `<path d="M${x + 14},${(y1 + y2) / 2 - 10} q 8,5 0,10 q -8,5 0,10" fill="none" stroke="${col}" stroke-width="2"/>`;
+      // spectrum strip
+      let g = '';
+      for (let nm = 380; nm <= 750; nm += 2) g += `<rect x="${(nm - 350) * 1.0}" y="0" width="2.2" height="16" fill="${nmColor(nm)}"/>`;
+      const mark = lam >= 350 && lam <= 760 ? `<line x1="${lam - 350}" x2="${lam - 350}" y1="-4" y2="20" stroke="var(--ink)" stroke-width="2"/>` : '';
+      const strip = `<svg viewBox="-4 -8 420 44" style="margin-top:8px"><rect x="-2" y="-2" width="414" height="20" fill="var(--sunk)" rx="3"/>${g}${mark}<text x="0" y="32">350 nm</text><text x="410" y="32" text-anchor="end">760 nm</text><text x="205" y="32" text-anchor="middle">${lam < 380 ? '← ultraviolet' : lam > 750 ? 'infrared →' : 'visible'}</text></svg>`;
+      $('.plot').innerHTML = `<svg viewBox="0 0 ${W0} ${H0}">${s}</svg>${strip}`;
+      const region = lam < 10 ? 'X-ray' : lam < 380 ? 'ultraviolet' : lam <= 750 ? 'visible' : 'infrared';
+      $('.readout').innerHTML = `<span>${SER[nf] || ''} series</span><span>ΔE = <b>${dE.toFixed(2)} eV</b></span><span>λ = 1240/ΔE = <b>${fmt(lam, 4)} nm</b></span><span>${region}</span>`;
+    }
+    root.querySelectorAll('[data-k] button').forEach((b) => b.addEventListener('click', () => { if (b.closest('[data-k]').dataset.k === 'i') ni = +b.dataset.v; else nf = +b.dataset.v; draw(); }));
+    draw();
+  };
+
+  // ---------------------------------------------------------------- Lorentz factor: clocks and rulers
+  W.gamma = (root, { slider }) => {
+    root.innerHTML = `<div class="wg"><div class="wg-h"><b>Moving clocks and rulers</b><span>drag the speed</span></div>
+      <div class="plot"></div><div class="ctl">${slider('gmV', 'speed v/c', 0, 0.999, 0.001, 0.6)}</div><div class="readout"></div></div>`;
+    const $ = (q) => root.querySelector(q);
+    let t0 = performance.now();
+    function clock(cx, cy, ang, label) {
+      return `<circle cx="${cx}" cy="${cy}" r="34" fill="var(--surface)" stroke="var(--ink-3)" stroke-width="1.4"/>` +
+        Array.from({ length: 12 }, (_, i) => { const a = (i / 12) * 2 * Math.PI; return `<line x1="${cx + 29 * Math.sin(a)}" y1="${cy - 29 * Math.cos(a)}" x2="${cx + 33 * Math.sin(a)}" y2="${cy - 33 * Math.cos(a)}" stroke="var(--ink-3)"/>`; }).join('') +
+        `<line x1="${cx}" y1="${cy}" x2="${cx + 27 * Math.sin(ang)}" y2="${cy - 27 * Math.cos(ang)}" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="3" fill="var(--accent)"/>` +
+        `<text x="${cx}" y="${cy + 52}" text-anchor="middle">${label}</text>`;
+    }
+    function draw() {
+      if (!root.isConnected) return;
+      const b = +$('#gmV').value, g = 1 / Math.sqrt(1 - b * b);
+      const t = (performance.now() - t0) / 1000;
+      const a1 = t * 2 * Math.PI / 4, a2 = a1 / g;
+      let s = clock(70, 50, a1, 'your clock') + clock(190, 50, a2, 'moving clock');
+      const L0 = 200, L = L0 / g;
+      s += `<text x="270" y="30">rest length</text><rect x="270" y="38" width="${L0 * 0.55}" height="12" rx="2" fill="var(--rule-2)"/>`;
+      s += `<text x="270" y="78">moving length</text><rect x="270" y="86" width="${L * 0.55}" height="12" rx="2" fill="var(--accent)"/>`;
+      $('.plot').innerHTML = `<svg viewBox="0 0 400 118">${s}</svg>`;
+      requestAnimationFrame(draw);
+    }
+    function readout() {
+      const b = +$('#gmV').value, g = 1 / Math.sqrt(1 - b * b);
+      $('#gmV-o').textContent = b.toFixed(3) + 'c';
+      $('.readout').innerHTML = `<span>γ = <b>${g < 100 ? g.toFixed(3) : g.toFixed(1)}</b></span><span>1 s on the moving clock = <b>${g.toFixed(2)} s</b> for you</span><span>length × <b>${(1 / g).toFixed(3)}</b></span><span>K = <b>${(g - 1).toFixed(3)}</b> mc²</span>`;
+    }
+    $('#gmV').addEventListener('input', readout); readout(); requestAnimationFrame(draw);
+  };
+
+  // ---------------------------------------------------------------- radioactive decay simulation
+  W.halflife = (root, { slider }) => {
+    root.innerHTML = `<div class="wg"><div class="wg-h"><b>Decay simulation</b><span>400 nuclei, each with the same chance per second</span></div>
+      <div class="plot" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:10px;align-items:center"><svg class="grid-n" viewBox="0 0 200 200"></svg><svg class="graph" viewBox="0 0 240 200"></svg></div>
+      <div class="ctl">${slider('hlT', 'half-life', 0.5, 4, 0.1, 2)}</div>
+      <div class="pbtns" style="margin-top:8px"><button class="btn sm primary" data-a="go">Start</button><button class="btn sm" data-a="reset">Reset</button></div>
+      <div class="readout"></div></div>`;
+    const $ = (q) => root.querySelector(q);
+    const N0 = 400; let alive, hist, t, running = false, last = 0;
+    function reset() {
+      alive = new Array(N0).fill(true); hist = [[0, N0]]; t = 0; running = false; $('[data-a=go]').textContent = 'Start';
+      let g = ''; for (let i = 0; i < N0; i++) g += `<circle cx="${5 + (i % 20) * 10}" cy="${5 + Math.floor(i / 20) * 10}" r="3.6" fill="var(--accent)"/>`;
+      $('.grid-n').innerHTML = g; graph();
+    }
+    function graph() {
+      const T = +$('#hlT').value, f = frame(240, 200, [30, 8, 10, 26], [0, 5 * T], [0, N0]);
+      let g = '';
+      for (let k = 1; k <= 4; k++) g += `<line class="grid" x1="${f.sx(k * T)}" x2="${f.sx(k * T)}" y1="${f.sy(0)}" y2="${f.sy(N0)}"/><text x="${f.sx(k * T)}" y="${f.h - 10}" text-anchor="middle">${k}T</text>`;
+      for (const y of [400, 200, 100, 50]) g += `<text x="${f.l - 4}" y="${f.sy(y) + 4}" text-anchor="end">${y}</text>`;
+      g += `<path d="${f.path((x) => N0 * Math.pow(0.5, x / T), 0, 5 * T)}" fill="none" stroke="var(--tip)" stroke-dasharray="4 3" stroke-width="1.4"/>`;
+      g += `<path d="${hist.map(([x, y], i) => `${i ? 'L' : 'M'}${f.sx(Math.min(x, 5 * T)).toFixed(1)},${f.sy(y).toFixed(1)}`).join('')}" class="curve"/>`;
+      g += f.axes('', '');
+      $('.graph').innerHTML = g;
+      const n = hist[hist.length - 1][1];
+      $('.readout').innerHTML = `<span>t = <b>${t.toFixed(1)} s</b> = <b>${(t / T).toFixed(2)}</b> half-lives</span><span>remaining <b>${n}</b></span><span>expected <b>${Math.round(N0 * Math.pow(0.5, t / T))}</b></span>`;
+    }
+    function step(now) {
+      if (!running || !root.isConnected) return;
+      const dt = Math.min(0.1, (now - last) / 1000); last = now; t += dt;
+      const T = +$('#hlT').value, p = 1 - Math.exp((-Math.LN2 / T) * dt);
+      const dots = $('.grid-n').children; let n = 0;
+      for (let i = 0; i < N0; i++) if (alive[i]) { if (Math.random() < p) { alive[i] = false; dots[i].setAttribute('fill', 'var(--rule-2)'); } else n++; }
+      hist.push([t, n]); graph();
+      if (n === 0 || t > 5 * T) { running = false; $('[data-a=go]').textContent = 'Start'; return; }
+      requestAnimationFrame(step);
+    }
+    $('[data-a=go]').addEventListener('click', (e) => { running = !running; e.target.textContent = running ? 'Pause' : 'Resume'; last = performance.now(); if (running) requestAnimationFrame(step); });
+    $('[data-a=reset]').addEventListener('click', reset);
+    $('#hlT').addEventListener('input', () => { $('#hlT-o').textContent = (+$('#hlT').value).toFixed(1) + ' s'; reset(); });
+    $('#hlT-o').textContent = '2.0 s'; reset();
+  };
+
   // ---------------------------------------------------------------- mount
   window.SBW = {
     W,

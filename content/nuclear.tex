@@ -1,0 +1,634 @@
+\newcommand{\dayheader}{Nuclear \& Particle Physics}
+\input{sbstyle}
+
+\begin{document}
+
+\begin{tcolorbox}[colback=accent,colframe=accent,arc=2pt,left=10pt,top=8pt,bottom=8pt]
+\color{white}
+{\small PHYSICS \textperiodcentered{} MODERN PHYSICS IV \textperiodcentered{} ALSO ENERGY CATEGORY}\\[2pt]
+{\LARGE\bfseries Nuclear \& Particle Physics}\\[3pt]
+{\small The nucleus \& binding energy \textperiodcentered{} Radioactive decay \textperiodcentered{} Half-life \& dating \textperiodcentered{} Fission \& fusion \textperiodcentered{} The Standard Model}
+\end{tcolorbox}
+
+\textbf{How to use this handout.}
+\begin{enumerate}[nosep]
+\item Read each section with the purple \textbf{Read to answer} questions in mind.
+\item Do the \textbf{Close and recall} box out loud, then the \textbf{Check yourself} questions.
+\item Work the \textbf{problems} before looking at the solutions. Star anything you miss.
+\end{enumerate}
+
+\textbf{Why this matters.} Nuclear physics shows up in both the Physics and the Energy categories: balancing decay equations, half-life arithmetic, why iron is the most stable nucleus, how reactors are controlled, and the particle zoo (quarks, leptons, force carriers). Many questions are pure recall, and the calculations are short once the patterns are automatic. It assumes $E = mc^2$ and the conversion 1 u $= 931.5$ MeV from the Relativity handout.
+
+%==========================================================
+\section{The nucleus and binding energy}
+
+\begin{readfor}
+\begin{itemize}[nosep]
+\item What holds a nucleus together against the repulsion of its protons?
+\item What is the mass defect, and how is binding energy computed?
+\item Why do both fission of heavy nuclei and fusion of light ones release energy?
+\end{itemize}
+\end{readfor}
+
+\subsection{Nuclear vocabulary}
+A nucleus contains $Z$ protons and $N$ neutrons, together called \term{nucleons}. We write a \term{nuclide} as ${}^A_Z\text{X}$, where $A = Z + N$ is the \term{mass number}. For example, ${}^{235}_{\ 92}\text{U}$ has 92 protons and 143 neutrons.
+\begin{itemize}
+\item \term{Isotopes}: same $Z$, different $N$ (carbon-12 and carbon-14). Same element, same chemistry.
+\item \term{Isobars}: same $A$ (carbon-14 and nitrogen-14). \term{Isotones}: same $N$.
+\item Nuclear radius: $R \approx (1.2\text{ fm})A^{1/3}$. Volume is proportional to $A$, so every nucleus has about the same enormous density, $2\times10^{17}$ kg/m$^3$.
+\end{itemize}
+
+\subsection{The strong force}
+Protons repel each other electrically, and at nuclear distances that repulsion is huge. They are held together by the \term{strong nuclear force}, which is attractive between all nucleons (proton or neutron alike), about 100 times stronger than the electric force at 1 fm, but very short-ranged: it dies off beyond about 2--3 fm. Neutrons add strong attraction without adding repulsion, which is why heavy nuclei need more neutrons than protons. Light stable nuclei have $N \approx Z$; lead-208 has $N/Z \approx 1.5$. Above bismuth ($Z = 83$), no nucleus is truly stable.
+
+\subsection{Mass defect and binding energy}
+A nucleus weighs \emph{less} than its separate protons and neutrons. The missing mass, the \term{mass defect}, is the energy released when the nucleus formed, which is also the energy needed to pull it apart:
+
+\begin{keybox}[Binding energy]
+\[ \Delta m = Zm_{\text{H}} + Nm_n - M_{\text{atom}} \qquad\qquad E_B = \Delta m\,c^2 = \Delta m\,(931.5\text{ MeV/u}) \]
+\begin{tabular}{@{}ll}
+$m_{\text{H}}$ & mass of a hydrogen atom, 1.007825 u (using atomic masses makes the electrons cancel)\\
+$m_n$ & neutron mass, 1.008665 u; $M_{\text{atom}}$ = atomic mass of the nuclide\\
+$E_B$ & \term{binding energy}; $E_B/A$ = binding energy per nucleon
+\end{tabular}
+\end{keybox}
+
+\textbf{The binding-energy curve.} Plot $E_B/A$ against $A$: it rises steeply through the light nuclei (with a spike at helium-4, 7.1 MeV), peaks near \textbf{iron-56 and nickel-62} at about 8.8 MeV per nucleon, then slowly falls to about 7.6 MeV for uranium. Anything that moves nuclei \emph{toward the peak} releases energy:
+\begin{itemize}
+\item \term{Fusion}: joining light nuclei (left side) climbs toward the peak.
+\item \term{Fission}: splitting heavy nuclei (right side) also climbs toward the peak.
+\item That is why stars can fuse elements only up to iron (Stars handout).
+\end{itemize}
+
+\begin{recallbox}
+\begin{enumerate}[nosep]
+\item Define $A$, $Z$, $N$, isotope, isobar. Write the nuclear radius formula. Why is nuclear density constant?
+\item Describe the strong force: strength, range, and which particles it acts on. Why do heavy nuclei have extra neutrons?
+\item Define the mass defect and binding energy. What is 1 u in MeV?
+\item Sketch the binding energy per nucleon curve. Where is the peak, and why do both fission and fusion release energy?
+\end{enumerate}
+\end{recallbox}
+
+\begin{quizbox}
+\q{Atoms with the same number of protons but different numbers of neutrons are called:}
+\mc{Isobars}{Isotopes}{Isotones}{Isomers}
+\key{X}{Same element, different mass number.}
+\q{Which nucleus has the highest binding energy per nucleon (to within the precision Science Bowl expects)?}
+\mc{Helium-4}{Carbon-12}{Iron-56}{Uranium-238}
+\key{Y}{Iron-56 (strictly nickel-62, by a hair).}
+\q{How many neutrons are in a uranium-235 nucleus?}\sa
+\key{143}{$235 - 92$.}
+\q{The strong nuclear force is:}
+\mc{Long-ranged and repulsive}{Short-ranged and acts between all nucleons}{Felt only by protons}{Weaker than gravity}
+\key{X}{It reaches only a few femtometers.}
+\end{quizbox}
+
+\probpage{Problems 1--3: Binding energy}
+
+\begin{example}{Example 1 \textperiodcentered{} Calculation}
+The atomic mass of helium-4 is 4.002603 u. Find (a) its binding energy and (b) its binding energy per nucleon. ($m_{\text{H}} = 1.007825$ u, $m_n = 1.008665$ u)
+\level{2}
+\hint{$\Delta m = 2(1.007825) + 2(1.008665) - 4.002603$.}
+\hint{Multiply by 931.5 MeV/u, then divide by 4.}
+\numans[(a) binding energy]{28.3}{MeV}
+\numans[(b) per nucleon]{7.07}{MeV}
+\end{example}
+\vfill
+\begin{example}{Example 2 \textperiodcentered{} Calculation}
+Estimate the radius of a gold-197 nucleus.
+\level{1}
+\hint{$R = 1.2\text{ fm}\times A^{1/3}$.}
+\numans[radius]{6.98}{fm}
+\end{example}
+\vfill
+\begin{example}{Example 3 \textperiodcentered{} Calculation}
+Estimate the density of nuclear matter: a nucleus of mass number $A$ has mass $A(1.67\times10^{-27}\text{ kg})$ and radius $(1.2\times10^{-15}\text{ m})A^{1/3}$.
+\level{3}
+\hint{Density $= $ mass/volume, with volume $\tfrac43\pi R^3$. $A$ cancels.}
+\numans[density]{2.3e17}{kg/m$^3$}
+\end{example}
+\vfill
+
+\solpage{Solutions 1--3}
+\begin{solbox}{Solution 1}
+(a) $\Delta m = 2.015650 + 2.017330 - 4.002603 = 0.030377$ u, so $E_B = 0.030377\times931.5 = 28.3$ MeV. (b) $28.3/4 = 7.07$ MeV per nucleon, unusually high for so light a nucleus. That stability is why alpha particles get emitted as a unit.
+\ans{(a) 28.3 MeV; (b) 7.07 MeV}
+\end{solbox}
+\begin{solbox}{Solution 2}
+$197^{1/3} = 5.82$, so $R = 1.2\times5.82 = 7.0$ fm.
+\ans{about 7.0 fm}
+\end{solbox}
+\begin{solbox}{Solution 3}
+$\rho = \dfrac{A(1.67\times10^{-27})}{\tfrac43\pi(1.2\times10^{-15})^3A} = \dfrac{1.67\times10^{-27}}{7.24\times10^{-45}} = 2.3\times10^{17}$ kg/m$^3$. A teaspoon would weigh about a billion tonnes, the same density as a neutron star.
+\ans{$2.3\times10^{17}$ kg/m$^3$}
+\end{solbox}
+\vfill
+
+%==========================================================
+\newpage
+\section{Radioactive decay}
+
+\begin{readfor}
+\begin{itemize}[nosep]
+\item What are alpha, beta, and gamma decay, and how does each change $A$ and $Z$?
+\item How penetrating is each kind of radiation?
+\item Why did Pauli propose the neutrino?
+\end{itemize}
+\end{readfor}
+
+\subsection{Discovery}
+\term{Henri Becquerel} found in 1896 that uranium salts fog photographic plates in the dark. \term{Marie and Pierre Curie} isolated two new radioactive elements, polonium and radium (Marie Curie won Nobels in both physics, 1903, and chemistry, 1911). \term{Ernest Rutherford} named the radiations alpha, beta, and gamma in order of increasing penetrating power.
+
+\subsection{The decay modes}
+In every decay, \textbf{mass number and charge are conserved}: the $A$'s and the $Z$'s must balance on both sides.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{4.6cm}}
+\toprule
+Decay & Emits & Change & Example\\
+\midrule
+Alpha ($\alpha$) & helium-4 nucleus & $A - 4$, $Z - 2$ & ${}^{238}_{\ 92}\text{U} \to {}^{234}_{\ 90}\text{Th} + {}^4_2\alpha$\\
+Beta minus ($\beta^-$) & electron + antineutrino & $Z + 1$ & ${}^{14}_{\ 6}\text{C} \to {}^{14}_{\ 7}\text{N} + e^- + \bar\nu_e$\\
+Beta plus ($\beta^+$) & positron + neutrino & $Z - 1$ & ${}^{22}_{11}\text{Na} \to {}^{22}_{10}\text{Ne} + e^+ + \nu_e$\\
+Electron capture & absorbs an inner electron & $Z - 1$ & ${}^{40}_{19}\text{K} + e^- \to {}^{40}_{18}\text{Ar} + \nu_e$\\
+Gamma ($\gamma$) & high-energy photon & none & an excited nucleus relaxes\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{What happens inside.} In $\beta^-$ decay a neutron turns into a proton: $n \to p + e^- + \bar\nu_e$ (neutron-rich nuclei do this; a free neutron does it with a half-life of about 10 minutes). In $\beta^+$ decay and electron capture a proton turns into a neutron (proton-rich nuclei). Alpha decay is common in heavy nuclei and happens by quantum tunneling. Gamma rays usually follow an alpha or beta decay that leaves the daughter nucleus excited.
+
+\textbf{Penetration.}
+\begin{itemize}
+\item \textbf{Alpha}: heavy and doubly charged, so it ionizes intensely but is stopped by a sheet of paper or the outer layer of skin. Dangerous only if swallowed or inhaled (polonium-210, radon).
+\item \textbf{Beta}: stopped by a few millimeters of aluminum.
+\item \textbf{Gamma}: needs centimeters of lead or meters of concrete.
+\end{itemize}
+
+\textbf{The neutrino.} Beta electrons come out with a spread of energies, not one fixed value, which seemed to violate energy conservation. In 1930 \term{Wolfgang Pauli} proposed an invisible neutral particle carrying off the rest. Enrico Fermi named it the \term{neutrino} (``little neutral one''), and Cowan and Reines detected it at a nuclear reactor in 1956.
+
+\textbf{Decay chains.} A heavy nucleus often decays through a long series. Uranium-238 passes through 14 steps (8 alpha and 6 beta) to end at stable lead-206.
+
+\begin{recallbox}
+\begin{enumerate}[nosep]
+\item Who discovered radioactivity, and what did the Curies find?
+\item For each decay mode, give what is emitted and how $A$ and $Z$ change. What happens to a neutron in $\beta^-$ decay?
+\item Rank alpha, beta, and gamma by penetration and give a shield for each.
+\item Why was the neutrino proposed, by whom, and when was it detected?
+\end{enumerate}
+\end{recallbox}
+
+\begin{quizbox}
+\q{When uranium-238 undergoes alpha decay, what element does it become?}\sa
+\key{Thorium}{${}^{238}_{\ 92}\text{U} \to {}^{234}_{\ 90}\text{Th} + \alpha$.}
+\accept{thorium-234; Th; Th-234; thorium 234}
+\q{In beta-minus decay, the atomic number of the nucleus:}
+\mc{Decreases by 1}{Increases by 1}{Decreases by 2}{Stays the same}
+\key{X}{A neutron becomes a proton.}
+\q{Which type of radiation can be stopped by a sheet of paper?}
+\mc{Alpha}{Beta}{Gamma}{Neutrons}
+\key{W}{Alphas are heavy and doubly charged.}
+\q{Who proposed the neutrino in 1930 to rescue energy conservation in beta decay?}\sa
+\key{Wolfgang Pauli}{Fermi later named it and built the theory of beta decay.}
+\accept{Pauli}
+\q{Gamma decay changes a nucleus's:}
+\mc{Mass number only}{Atomic number only}{Both $A$ and $Z$}{Neither $A$ nor $Z$}
+\key{Z}{It only releases excess energy.}
+\end{quizbox}
+
+\probpage{Problems 4--5: Decay equations}
+
+\begin{example}{Example 4 \textperiodcentered{} Short answer}
+Radium-226 ($Z = 88$) emits an alpha particle. What are the mass number and atomic number of the daughter, and what element is it?
+\level{1}
+\hint{Subtract 4 from $A$ and 2 from $Z$. Element 86 is a noble gas.}
+\numans[mass number]{222}{}
+\numans[atomic number]{86}{}
+\end{example}
+\vfill
+\begin{example}{Example 5 \textperiodcentered{} Short answer}
+Thorium-232 ($Z = 90$) decays to lead-208 ($Z = 82$) through a chain of alpha and beta-minus decays. How many of each?
+\level{2}
+\hint{Only alpha decays change $A$, by 4 each: $(232 - 208)/4$.}
+\hint{Each alpha lowers $Z$ by 2; each $\beta^-$ raises it by 1. Balance $Z$.}
+\numans[alpha decays]{6}{}
+\numans[beta decays]{4}{}
+\end{example}
+\vfill
+
+\solpage{Solutions 4--5}
+\begin{solbox}{Solution 4}
+$A = 226 - 4 = 222$, $Z = 88 - 2 = 86$: \textbf{radon-222}, the radioactive gas that seeps into basements.
+\ans{${}^{222}_{\ 86}$Rn}
+\end{solbox}
+\begin{solbox}{Solution 5}
+Alphas: $(232 - 208)/4 = 6$, which lowers $Z$ by 12 to 78. To reach 82, we need 4 beta-minus decays.
+\ans{6 alpha, 4 beta}
+\end{solbox}
+\vfill
+
+%==========================================================
+\newpage
+\section{Half-life and radioactive dating}
+
+\begin{readfor}
+\begin{itemize}[nosep]
+\item Why is decay exponential, and how are the decay constant and half-life related?
+\item What is activity, and what are its units?
+\item How does carbon-14 dating work, and what is its range?
+\end{itemize}
+\end{readfor}
+
+\subsection{The decay law}
+Each nucleus has a fixed probability per second, $\lambda$, of decaying, independent of its age or surroundings. With $N$ nuclei, the number decaying per second is proportional to $N$: $dN/dt = -\lambda N$. Separating and integrating, $\ln(N/N_0) = -\lambda t$:
+
+\begin{keybox}[Radioactive decay]
+\[ N = N_0e^{-\lambda t} = N_0\left(\tfrac12\right)^{t/T_{1/2}} \qquad T_{1/2} = \frac{\ln2}{\lambda} \approx \frac{0.693}{\lambda} \qquad A = \lambda N \]
+\begin{tabular}{@{}ll}
+$\lambda$ & \term{decay constant} (s$^{-1}$); $\tau = 1/\lambda$ is the \term{mean life}\\
+$T_{1/2}$ & \term{half-life}: the time for half of the nuclei to decay\\
+$A$ & \term{activity}: decays per second, in \term{becquerels} (1 Bq = 1/s); 1 \term{curie} $= 3.7\times10^{10}$ Bq
+\end{tabular}
+\end{keybox}
+
+\textbf{What it says.} After one half-life, half remains; after two, a quarter; after $n$, $(1/2)^n$. You can never predict when one particular nucleus will decay, only the statistics. The activity falls with the same half-life as $N$. The curie was originally the activity of 1 gram of radium-226.
+
+\widget{halflife}
+
+\subsection{Radioactive dating}
+\begin{itemize}
+\item \term{Carbon-14 dating} (Willard Libby, Nobel 1960). Cosmic-ray neutrons turn nitrogen-14 in the air into carbon-14, which decays back by $\beta^-$ with a half-life of \textbf{5730 years}. Living things keep the same C-14/C-12 ratio as the air; when they die, the C-14 decays and is not replaced. Measuring the ratio gives the time since death. It works for once-living material up to about 50{,}000 years old.
+\item \textbf{Rocks}: uranium-238 $\to$ lead-206 ($T_{1/2} = 4.5$ billion years), potassium-40 $\to$ argon-40 (1.25 billion years), rubidium--strontium. These gave the age of Earth, about \textbf{4.54 billion years}.
+\end{itemize}
+
+\begin{recallbox}
+\begin{enumerate}[nosep]
+\item Derive $N = N_0e^{-\lambda t}$ from $dN/dt = -\lambda N$. Relate $T_{1/2}$ to $\lambda$ and to the mean life.
+\item Define activity. What are the becquerel and the curie?
+\item Explain carbon-14 dating: where C-14 comes from, its half-life, and its range.
+\item Which isotopes date rocks? How old is Earth?
+\end{enumerate}
+\end{recallbox}
+
+\begin{quizbox}
+\q{After three half-lives, what fraction of a radioactive sample remains?}
+\mc{1/3}{1/6}{1/8}{1/9}
+\key{Y}{$(1/2)^3$.}
+\q{The SI unit of radioactive activity, one decay per second, is the:}\sa
+\key{Becquerel}{The curie, $3.7\times10^{10}$ Bq, is an older unit.}
+\accept{Bq; becquerels}
+\q{What is the half-life of carbon-14, to the nearest hundred years?}\sa
+\key{5700 years}{More precisely 5730 years.}
+\accept{5730; 5700; 5730 years}
+\q{Carbon-14 dating could be used to date which of the following?}
+\mc{A 3-billion-year-old rock}{A dinosaur bone}{A 5000-year-old wooden tool}{A meteorite}
+\key{Y}{Once-living, and younger than about 50,000 years.}
+\end{quizbox}
+
+\probpage{Problems 6--9: Half-life}
+
+\begin{example}{Example 6 \textperiodcentered{} Calculation}
+A sample contains 80 g of an isotope with a half-life of 5.0 days. How much is left after 20 days?
+\level{1}
+\hint{20 days is four half-lives.}
+\numans[mass remaining]{5.0}{g}
+\end{example}
+\vfill
+\begin{example}{Example 7 \textperiodcentered{} Calculation}
+A piece of wood has 40\% of the carbon-14 of living wood. How old is it? ($T_{1/2} = 5730$ years)
+\level{3}
+\hint{$0.40 = (1/2)^{t/5730}$, so $t = 5730\,\ln(1/0.40)/\ln2$.}
+\numans[age]{7575}{years}
+\end{example}
+\vfill
+\begin{example}{Example 8 \textperiodcentered{} Calculation}
+Find the activity of 1.00 g of radium-226 ($T_{1/2} = 1600$ years). (1 year $= 3.16\times10^7$ s)
+\level{2}
+\hint{$N = (1.00/226)\times6.02\times10^{23}$; $\lambda = 0.693/T_{1/2}$ in s$^{-1}$; $A = \lambda N$.}
+\numans[activity]{3.66e10}{Bq}
+\end{example}
+\vfill
+\begin{example}{Example 9 \textperiodcentered{} Calculation}
+A source's activity drops from 800 Bq to 50 Bq in 12 hours. What is its half-life?
+\level{2}
+\hint{$800 \to 400 \to 200 \to 100 \to 50$.}
+\numans[half-life]{3.0}{hours}
+\end{example}
+\vfill
+
+\solpage{Solutions 6--9}
+\begin{solbox}{Solution 6}
+$80\times(1/2)^4 = 80/16 = 5.0$ g.
+\ans{5.0 g}
+\end{solbox}
+\begin{solbox}{Solution 7}
+$t = 5730\,\dfrac{\ln(2.5)}{\ln2} = 5730\times1.32 = 7600$ years.
+\ans{about 7600 years}
+\end{solbox}
+\begin{solbox}{Solution 8}
+$N = 2.66\times10^{21}$; $\lambda = 0.693/(1600\times3.16\times10^7) = 1.37\times10^{-11}$ s$^{-1}$. $A = \lambda N = 3.7\times10^{10}$ Bq: one curie, which is exactly how the curie was defined.
+\ans{$3.7\times10^{10}$ Bq (1 Ci)}
+\end{solbox}
+\begin{solbox}{Solution 9}
+$800/50 = 16 = 2^4$, so 4 half-lives in 12 hours: $T_{1/2} = 3.0$ hours.
+\ans{3.0 hours}
+\end{solbox}
+\vfill
+
+%==========================================================
+\newpage
+\section{Fission, fusion, and radiation}
+
+\begin{readfor}
+\begin{itemize}[nosep]
+\item What happens when uranium-235 absorbs a neutron, and what is a chain reaction?
+\item What do a reactor's moderator and control rods do?
+\item Why is fusion so hard to achieve on Earth?
+\end{itemize}
+\end{readfor}
+
+\subsection{Fission}
+In 1938 \term{Otto Hahn} and \term{Fritz Strassmann} found barium in uranium bombarded with neutrons; \term{Lise Meitner} and Otto Frisch explained that the nucleus had split. A typical reaction:
+\[ {}^1_0n + {}^{235}_{\ 92}\text{U} \to {}^{141}_{\ 56}\text{Ba} + {}^{92}_{36}\text{Kr} + 3\,{}^1_0n + \text{about 200 MeV}. \]
+Each fission releases 2--3 neutrons, which can split more nuclei: a \term{chain reaction}. If on average exactly one neutron from each fission causes another, the reaction is \term{critical} (steady, as in a reactor); more than one, \term{supercritical} (a bomb). The minimum mass of fuel that sustains a chain reaction is the \term{critical mass}.
+
+\textbf{Reactors.}
+\begin{itemize}
+\item Natural uranium is only \textbf{0.7\% U-235}; the rest is U-238, which does not fission easily. Power reactors use fuel \term{enriched} to 3--5\% U-235; weapons need about 90\%.
+\item Fission neutrons are fast, but U-235 captures slow neutrons far better. A \term{moderator} (ordinary water, heavy water, or graphite) slows them down by collisions.
+\item \term{Control rods} of boron or cadmium absorb neutrons to control the rate. A \term{coolant} carries the heat to make steam for a turbine.
+\item \term{Enrico Fermi}'s Chicago Pile-1 achieved the first self-sustaining chain reaction on December 2, 1942.
+\end{itemize}
+
+\subsection{Fusion}
+Fusing light nuclei releases even more energy per kilogram than fission. The most accessible reaction is deuterium--tritium:
+\[ {}^2_1\text{H} + {}^3_1\text{H} \to {}^4_2\text{He} + {}^1_0n + 17.6\text{ MeV}. \]
+The problem is the Coulomb barrier: the nuclei must be slammed together at temperatures around \textbf{100 million K}, where matter is a plasma that would melt any container. Two approaches: \term{magnetic confinement} in a doughnut-shaped \term{tokamak} (the international ITER project in France), and \term{inertial confinement}, crushing a fuel pellet with lasers (the US National Ignition Facility achieved net energy gain from the pellet in December 2022). The Sun manages fusion with gravity and the proton--proton chain.
+
+\subsection{Radiation dose}
+\begin{itemize}
+\item \term{Gray} (Gy): absorbed dose, 1 J of energy per kg of tissue. (Older unit: the rad, 0.01 Gy.)
+\item \term{Sievert} (Sv): dose equivalent, the absorbed dose weighted by how damaging the radiation is (alphas count about 20 times more than gammas). (Older unit: the rem, 0.01 Sv.)
+\item Typical background is about 3 mSv per year, half of it from radon.
+\end{itemize}
+
+\begin{recallbox}
+\begin{enumerate}[nosep]
+\item Who discovered fission, and who explained it? Write a typical U-235 fission reaction and its energy.
+\item Define critical, supercritical, and critical mass.
+\item What fraction of natural uranium is U-235? What do enrichment, the moderator, and control rods do?
+\item What and when was Chicago Pile-1?
+\item Write the D--T fusion reaction. Why is fusion hard? Name the two confinement approaches.
+\item Distinguish the gray and the sievert.
+\end{enumerate}
+\end{recallbox}
+
+\begin{quizbox}
+\q{In a nuclear reactor, the moderator's job is to:}
+\mc{Absorb excess neutrons}{Slow down neutrons}{Cool the core}{Shield workers from gamma rays}
+\key{X}{Slow neutrons are captured by U-235 much more readily.}
+\q{Control rods in a reactor are usually made of:}
+\mc{Lead}{Graphite}{Boron or cadmium}{Uranium-238}
+\key{Y}{Strong neutron absorbers.}
+\q{About what percentage of natural uranium is the fissile isotope U-235?}\sa
+\key{0.7\%}{The rest is almost all U-238.}
+\accept{0.7; 0.72; 0.7 percent}
+\q{Who explained in 1938--39 that the uranium nucleus had split, coining the word ``fission'' with Otto Frisch?}\sa
+\key{Lise Meitner}{Her collaborator Hahn alone received the 1944 Nobel Prize in Chemistry.}
+\accept{Meitner}
+\q{The deuterium--tritium fusion reaction produces helium-4 and:}
+\mc{A proton}{A neutron}{A positron}{An alpha particle}
+\key{X}{$A$: $2 + 3 = 4 + 1$; $Z$: $1 + 1 = 2 + 0$.}
+\end{quizbox}
+
+\probpage{Problems 10--12: Fission and fusion}
+
+\begin{example}{Example 10 \textperiodcentered{} Calculation}
+Find the energy released in the D--T fusion reaction from the atomic masses: $^2$H 2.014102 u, $^3$H 3.016049 u, $^4$He 4.002603 u, neutron 1.008665 u.
+\level{2}
+\hint{Energy $= (\text{mass before} - \text{mass after})\times931.5$ MeV/u.}
+\numans[energy]{17.6}{MeV}
+\end{example}
+\vfill
+\begin{example}{Example 11 \textperiodcentered{} Calculation}
+Each U-235 fission releases about 200 MeV. How much energy comes from fissioning 1.0 kg of U-235?
+\level{2}
+\hint{Number of nuclei $= (1000/235)\times6.02\times10^{23}$. Then multiply by $200\times1.60\times10^{-13}$ J.}
+\numans[energy]{8.2e13}{J}
+\end{example}
+\vfill
+\begin{example}{Example 12 \textperiodcentered{} Calculation}
+Balance the reaction ${}^1_0n + {}^{235}_{\ 92}\text{U} \to {}^{140}_{\ 54}\text{Xe} + {}^{94}_{\ Z}\text{Sr} + x\,{}^1_0n$. Find (a) $Z$ for strontium and (b) the number of neutrons $x$.
+\level{1}
+\hint{Charge: $92 = 54 + Z$. Mass number: $1 + 235 = 140 + 94 + x$.}
+\numans[(a) $Z$]{38}{}
+\numans[(b) neutrons released]{2}{}
+\end{example}
+\vfill
+
+\solpage{Solutions 10--12}
+\begin{solbox}{Solution 10}
+Before: $2.014102 + 3.016049 = 5.030151$ u. After: $4.002603 + 1.008665 = 5.011268$ u. $\Delta m = 0.018883$ u $\times931.5 = 17.6$ MeV, about 3.5 MeV per nucleon, versus about 0.85 MeV per nucleon for fission.
+\ans{17.6 MeV}
+\end{solbox}
+\begin{solbox}{Solution 11}
+$N = (1000/235)(6.02\times10^{23}) = 2.56\times10^{24}$. $E = 2.56\times10^{24}\times3.2\times10^{-11}$ J $= 8.2\times10^{13}$ J, equal to burning about 3000 tonnes of coal.
+\ans{$8.2\times10^{13}$ J}
+\end{solbox}
+\begin{solbox}{Solution 12}
+(a) $Z = 92 - 54 = 38$ (strontium). (b) $236 = 234 + x$, so $x = 2$.
+\ans{(a) 38; (b) 2}
+\end{solbox}
+\vfill
+
+%==========================================================
+\newpage
+\section{The Standard Model of particle physics}
+
+\begin{readfor}
+\begin{itemize}[nosep]
+\item What are quarks and leptons, and what are protons and neutrons made of?
+\item Which particles carry each of the four forces?
+\item What is antimatter, and which conservation laws govern particle reactions?
+\end{itemize}
+\end{readfor}
+
+\subsection{Matter particles}
+Everything we know is built from two families of spin-$\tfrac12$ particles (\term{fermions}), each in three generations:
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{lccc}
+\toprule
+ & 1st generation & 2nd & 3rd\\
+\midrule
+Quarks, charge $+\tfrac23$ & up ($u$) & charm ($c$) & top ($t$)\\
+Quarks, charge $-\tfrac13$ & down ($d$) & strange ($s$) & bottom ($b$)\\
+Leptons, charge $-1$ & electron & muon & tau\\
+Leptons, charge 0 & electron neutrino & muon neutrino & tau neutrino\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+\item \term{Quarks} (Murray Gell-Mann and George Zweig, 1964) never appear alone; they are always bound into \term{hadrons}. This is \term{confinement}. \term{Baryons} have three quarks: proton $= uud$ (charge $+1$), neutron $= udd$ (charge 0). \term{Mesons} have a quark and an antiquark, like the pion $\pi^+ = u\bar d$.
+\item Quarks carry \term{color charge} (red, green, blue), the ``charge'' of the strong force. The top quark (Fermilab, 1995) is the heaviest known elementary particle, about as massive as a gold atom.
+\item \term{Leptons} feel no strong force. Neutrinos are nearly massless; their switching between types (\term{neutrino oscillation}, Super-Kamiokande, 1998) proved they have some mass.
+\end{itemize}
+
+\subsection{Forces and their carriers}
+Forces act by exchanging \term{gauge bosons} (integer spin):
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{llll}
+\toprule
+Force & Carrier & Relative strength & Range\\
+\midrule
+Strong & gluon & 1 & $\sim10^{-15}$ m\\
+Electromagnetic & photon & $1/137$ & infinite\\
+Weak & $W^\pm$, $Z^0$ & $\sim10^{-6}$ & $\sim10^{-18}$ m\\
+Gravity & graviton (hypothetical) & $\sim10^{-38}$ & infinite\\
+\bottomrule
+\end{tabular}
+\end{center}
+The weak force causes beta decay; its heavy $W$ and $Z$ bosons (found at CERN, 1983) are why it is so short-ranged. The \term{Higgs boson}, discovered at CERN's Large Hadron Collider in \textbf{2012}, is the sign of the Higgs field that gives the $W$, $Z$, quarks, and leptons their masses. Gravity is not part of the Standard Model.
+
+\subsection{Antimatter and conservation laws}
+Every particle has an \term{antiparticle} with the same mass and opposite charge. Paul Dirac predicted antimatter from his relativistic electron equation (1928); \term{Carl Anderson} found the positron in cosmic rays in 1932. A particle meeting its antiparticle can annihilate into energy (Photons handout). Particle reactions must conserve \textbf{charge}, \textbf{energy and momentum}, \textbf{baryon number} (quarks count $+\tfrac13$), and \textbf{lepton number}. That is why beta-minus decay emits an \emph{anti}neutrino: the electron has lepton number $+1$, so something with $-1$ must balance it.
+
+\begin{recallbox}
+\begin{enumerate}[nosep]
+\item List the six quarks and six leptons with their charges. What are the proton and neutron made of?
+\item Define hadron, baryon, meson, and confinement.
+\item Give each force's carrier, relative strength, and range. When and where was the Higgs found?
+\item Who predicted and who discovered antimatter? Which quantities must be conserved in particle reactions?
+\end{enumerate}
+\end{recallbox}
+
+\begin{quizbox}
+\q{A proton is made of which quarks?}
+\mc{$uuu$}{$uud$}{$udd$}{$uds$}
+\key{X}{$\tfrac23 + \tfrac23 - \tfrac13 = +1$.}
+\q{What is the electric charge of an up quark, in units of $e$?}\sa
+\key{$+2/3$}{Down-type quarks have $-1/3$.}
+\accept{2/3; +2/3; two thirds; 0.667}
+\q{Which particle carries the strong force between quarks?}
+\mc{Photon}{Gluon}{$W$ boson}{Higgs boson}
+\key{X}{Gluons carry color charge themselves.}
+\q{In what year was the Higgs boson discovered at the Large Hadron Collider?}\sa
+\key{2012}{Announced July 4, 2012; Nobel to Higgs and Englert, 2013.}
+\q{Who discovered the positron in 1932?}\sa
+\key{Carl Anderson}{In cloud-chamber tracks of cosmic rays.}
+\accept{Anderson; Carl D. Anderson}
+\q{Which of the four fundamental forces is the weakest?}
+\mc{Strong}{Electromagnetic}{Weak}{Gravity}
+\key{Z}{About $10^{-38}$ of the strong force.}
+\end{quizbox}
+
+\probpage{Problem 13: Quarks}
+
+\begin{example}{Example 13 \textperiodcentered{} Short answer}
+The $\Delta^{++}$ is a baryon made of three up quarks, and the $\Sigma^-$ is $dds$. Find the charge of each, in units of $e$.
+\level{1}
+\hint{Up $= +\tfrac23$; down and strange $= -\tfrac13$.}
+\numans[$\Delta^{++}$ charge]{2}{$e$}
+\numans[$\Sigma^-$ charge]{-1}{$e$}
+\end{example}
+\vfill
+
+\solpage{Solution 13}
+\begin{solbox}{Solution 13}
+$\Delta^{++}$: $3\times\tfrac23 = +2$. $\Sigma^-$: $-\tfrac13 - \tfrac13 - \tfrac13 = -1$. The superscripts in particle names give the charge.
+\ans{$+2$ and $-1$}
+\end{solbox}
+\vfill
+
+%==========================================================
+\newpage
+\section{Summary sheet}
+This page is your notes. Reread it and your starred items before the competition.
+
+\begin{summarybox}[Nuclear \& particle summary]
+\small
+\textbf{Nucleus}
+\begin{itemize}[nosep]
+\item ${}^A_Z$X, $A = Z + N$. Isotopes (same $Z$), isobars (same $A$), isotones (same $N$). $R = 1.2A^{1/3}$ fm; density $2\times10^{17}$ kg/m$^3$.
+\item Strong force: all nucleons, $\sim$100$\times$ EM, range $\sim$fm. Heavy nuclei need $N > Z$. Nothing stable past Bi ($Z = 83$).
+\item $\Delta m = Zm_{\text H} + Nm_n - M$; $E_B = \Delta m\times931.5$ MeV. $E_B/A$ peaks at Fe-56/Ni-62 ($\sim$8.8 MeV); He-4 7.07. Fusion and fission both climb toward iron.
+\end{itemize}
+\textbf{Decay}
+\begin{itemize}[nosep]
+\item Becquerel 1896; Curies (Po, Ra); Rutherford named $\alpha\beta\gamma$. Conserve $A$ and $Z$.
+\item $\alpha$: $A-4$, $Z-2$, paper. $\beta^-$: $n \to p + e^- + \bar\nu$, $Z+1$, mm of Al. $\beta^+$/EC: $Z-1$. $\gamma$: no change, cm of lead.
+\item Neutrino: Pauli 1930, named by Fermi, detected 1956. U-238 $\to$ Pb-206 in 8$\alpha$ + 6$\beta$.
+\end{itemize}
+\textbf{Half-life}
+\begin{itemize}[nosep]
+\item $N = N_0e^{-\lambda t} = N_0(1/2)^{t/T}$; $T_{1/2} = 0.693/\lambda$; $\tau = 1/\lambda$; $A = \lambda N$. Bq = 1/s; Ci $= 3.7\times10^{10}$ Bq (1 g Ra).
+\item C-14: 5730 yr, from N-14 + cosmic-ray neutrons, to $\sim$50,000 yr (Libby). U-238 $\to$ Pb-206 (4.5 Gyr), K-40 $\to$ Ar-40. Earth 4.54 Gyr.
+\end{itemize}
+\textbf{Fission \& fusion}
+\begin{itemize}[nosep]
+\item Hahn--Strassmann 1938; Meitner--Frisch explained. U-235 + n $\to$ Ba + Kr + 3n + 200 MeV. Chain reaction; critical mass.
+\item Natural U 0.7\% U-235; reactor 3--5\%; weapons $\sim$90\%. Moderator (water, D$_2$O, graphite) slows; control rods (B, Cd) absorb. Chicago Pile-1, Fermi, Dec 2, 1942.
+\item D + T $\to$ He-4 + n + 17.6 MeV; $\sim10^8$ K; tokamak (ITER), inertial (NIF, gain 2022).
+\item Gray = J/kg absorbed; sievert = weighted dose; rad, rem older. Background $\sim$3 mSv/yr (half radon).
+\end{itemize}
+\textbf{Standard Model}
+\begin{itemize}[nosep]
+\item Quarks $u c t$ ($+\frac23$), $d s b$ ($-\frac13$); leptons $e, \mu, \tau$ + 3 neutrinos. Proton $uud$, neutron $udd$; mesons $q\bar q$. Confinement, color. Gell-Mann 1964; top 1995.
+\item Gluon (strong), photon (EM), $W^\pm Z^0$ (weak, CERN 1983), graviton (hypothetical). Higgs 2012 (LHC). Strengths 1 : 1/137 : $10^{-6}$ : $10^{-38}$.
+\item Dirac predicted antimatter (1928); Anderson positron (1932). Conserve charge, baryon number, lepton number.
+\end{itemize}
+\end{summarybox}
+
+\newpage
+\section{Final quiz}
+Mixed and timed: aim for 7 minutes. Short-answer questions need an exact term or number.
+
+\begin{quizbox}[Final quiz]
+\setcounter{qn}{0}
+\q{What particle is identical to a helium-4 nucleus?}\sa
+\key{Alpha particle}{Two protons and two neutrons.}
+\accept{alpha; α; alpha particle}
+\q{Carbon-14 undergoes beta-minus decay. What nucleus does it become?}
+\mc{Boron-14}{Carbon-13}{Nitrogen-14}{Oxygen-14}
+\key{Y}{$Z$ goes from 6 to 7; $A$ stays 14.}
+\q{A 64 mg sample decays to 4 mg in 8 hours. What is the half-life, in hours?}\sa
+\key{2 hours}{64 to 4 is a factor of 16: four half-lives.}
+\q{Which of the following is used as a moderator in some reactors?}
+\mc{Cadmium}{Heavy water}{Lead}{Boron}
+\key{X}{Cadmium and boron absorb neutrons; lead shields gammas.}
+\q{The energy released in fission and fusion comes from:}
+\mc{Chemical bonds breaking}{A decrease in total mass}{Electron transitions}{Gravitational collapse}
+\key{X}{$E = \Delta m\,c^2$.}
+\q{Which scientist led the team that achieved the first self-sustaining nuclear chain reaction in 1942?}\sa
+\key{Enrico Fermi}{Chicago Pile-1, under the stands of Stagg Field.}
+\accept{Fermi}
+\q{How many quarks make up a baryon?}
+\mc{1}{2}{3}{4}
+\key{Y}{Mesons have two (a quark and an antiquark).}
+\q{The SI unit of dose equivalent, which accounts for the type of radiation, is the:}\sa
+\key{Sievert}{The gray measures absorbed energy only.}
+\accept{Sv; sieverts}
+\q{Which particle mediates the weak force in beta decay?}
+\mc{Gluon}{Photon}{$W$ boson}{Pion}
+\key{Y}{A $d$ quark emits a $W^-$ and becomes a $u$ quark.}
+\q{Which kind of radiation is most penetrating?}
+\mc{Alpha}{Beta}{Gamma}{All are equal}
+\key{Y}{Gamma rays are uncharged photons.}
+\q{Nuclei with the same mass number but different atomic numbers are called:}\sa
+\key{Isobars}{Example: carbon-14 and nitrogen-14.}
+\q{The decay constant of an isotope is 0.0693 per year. What is its half-life, in years?}\sa
+\key{10 years}{$0.693/0.0693$.}
+\q{Which lepton is about 200 times as massive as the electron?}
+\mc{Tau}{Muon}{Electron neutrino}{Pion}
+\key{X}{The muon, 207 electron masses. The pion is a meson, not a lepton.}
+\q{Who first isolated polonium and radium?}\sa
+\key{Marie and Pierre Curie}{Polonium is named for Marie Curie's native Poland.}
+\accept{Curie; the Curies; Marie Curie; Pierre Curie}
+\q{The approximate age of Earth, from radiometric dating, is:}
+\mc{6000 years}{4.5 million years}{4.5 billion years}{13.8 billion years}
+\key{Y}{4.54 billion years; 13.8 billion is the age of the universe.}
+\end{quizbox}
+
+\end{document}

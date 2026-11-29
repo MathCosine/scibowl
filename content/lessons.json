@@ -22,6 +22,27 @@
       "pdf": "BSB_Day01_Photons.pdf"
     },
     {
+      "id": "atoms",
+      "file": "atoms.tex",
+      "unit": "physics",
+      "short": "Atoms & Quantum",
+      "isNew": true
+    },
+    {
+      "id": "relativity",
+      "file": "relativity.tex",
+      "unit": "physics",
+      "short": "Relativity",
+      "isNew": true
+    },
+    {
+      "id": "nuclear",
+      "file": "nuclear.tex",
+      "unit": "physics",
+      "short": "Nuclear & Particle",
+      "isNew": true
+    },
+    {
       "id": "estat",
       "file": "day03.tex",
       "unit": "physics",

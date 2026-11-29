@@ -1,0 +1,507 @@
+\newcommand{\dayheader}{Relativity}
+\input{sbstyle}
+
+\begin{document}
+
+\begin{tcolorbox}[colback=accent,colframe=accent,arc=2pt,left=10pt,top=8pt,bottom=8pt]
+\color{white}
+{\small PHYSICS \textperiodcentered{} MODERN PHYSICS III}\\[2pt]
+{\LARGE\bfseries Relativity}\\[3pt]
+{\small Einstein's postulates \textperiodcentered{} Time dilation \& length contraction \textperiodcentered{} Velocity addition \& Doppler \textperiodcentered{} $E = mc^2$ \textperiodcentered{} General relativity}
+\end{tcolorbox}
+
+\textbf{How to use this handout.}
+\begin{enumerate}[nosep]
+\item Read each section with the purple \textbf{Read to answer} questions in mind.
+\item Do the \textbf{Close and recall} box out loud, then the \textbf{Check yourself} questions.
+\item Work the \textbf{problems} before looking at the solutions. Star anything you miss.
+\end{enumerate}
+
+\textbf{Why this matters.} Relativity questions in Science Bowl are short and formula-driven: a value of $\gamma$, a dilated time, a contracted length, a rest energy, or a name and date (Michelson--Morley 1887, Einstein 1905, Eddington 1919, LIGO 2015). Almost every problem reduces to one number, the Lorentz factor $\gamma$, so the first job is to make $\gamma$ automatic.
+
+%==========================================================
+\section{The postulates and the Lorentz factor}
+
+\begin{readfor}
+\begin{itemize}[nosep]
+\item What did Michelson and Morley look for, and what did they find?
+\item What are Einstein's two postulates?
+\item What is $\gamma$, and how big is it at everyday and near-light speeds?
+\end{itemize}
+\end{readfor}
+
+\subsection{The missing ether}
+Nineteenth-century physicists assumed light, being a wave, must travel through a medium, the \term{luminiferous ether}. Earth moves through space at 30 km/s, so light should go at slightly different speeds in different directions relative to us. In 1887 \term{Albert Michelson} and \term{Edward Morley} used an \term{interferometer} sensitive enough to see the difference. They found \textbf{nothing}: light's speed was the same in every direction. This \textbf{null result} is the most famous failed experiment in physics.
+
+\subsection{Einstein's postulates (1905)}
+\term{Albert Einstein}'s paper ``On the Electrodynamics of Moving Bodies'' started from two statements:
+\begin{enumerate}
+\item \textbf{The principle of relativity}: the laws of physics are the same in every \term{inertial frame} (every frame moving at constant velocity). No experiment can tell whether you are ``really'' moving.
+\item \textbf{The constancy of the speed of light}: light in vacuum travels at $c$ for every inertial observer, whatever the motion of the source or the observer.
+\end{enumerate}
+The second postulate seems impossible: if you chase a light beam at $0.9c$, it still recedes at $c$. Something else has to give, and what gives is our notion of absolute time and space.
+
+\begin{keybox}[The Lorentz factor]
+\[ \gamma = \frac{1}{\sqrt{1 - v^2/c^2}} \qquad\qquad \gamma \approx 1 + \frac{v^2}{2c^2} \ \text{ for } v \ll c \]
+\begin{tabular}{@{}lcccccc}
+$v/c$ & 0.1 & 0.6 & 0.8 & 0.866 & 0.99 & 0.995\\
+$\gamma$ & 1.005 & 1.25 & 5/3 & 2 & 7.09 & 10.0
+\end{tabular}
+\end{keybox}
+
+\textbf{What it says.} $\gamma$ is always at least 1, stays extremely close to 1 at everyday speeds, and shoots to infinity as $v \to c$. Memorize the 3--4--5 pairs: $v = 0.6c$ gives $\gamma = 1.25$ and $v = 0.8c$ gives $\gamma = 5/3$, because $\sqrt{1 - 0.6^2} = 0.8$.
+
+\widget{gamma}
+
+\begin{recallbox}
+\begin{enumerate}[nosep]
+\item What was the ether? What did Michelson and Morley expect and find?
+\item State Einstein's two postulates. What is an inertial frame?
+\item Write $\gamma$ and its low-speed approximation. Give $\gamma$ at $0.6c$, $0.8c$, and $0.866c$.
+\end{enumerate}
+\end{recallbox}
+
+\begin{quizbox}
+\q{The Michelson--Morley experiment was designed to detect:}
+\mc{The luminiferous ether}{The photon}{Gravitational waves}{The electron's charge}
+\key{W}{Its null result undermined the ether.}
+\q{Which of the following is one of Einstein's postulates of special relativity?}
+\mc{The speed of light depends on the source's motion}{The laws of physics are the same in all inertial frames}{Time flows at the same rate for all observers}{Mass is always conserved}
+\key{X}{The other postulate is the constant speed of light.}
+\q{What is the Lorentz factor $\gamma$ for an object moving at $0.6c$?}\sa
+\key{1.25}{$1/\sqrt{1 - 0.36} = 1/0.8$.}
+\accept{5/4}
+\q{In what year did Einstein publish special relativity?}\sa
+\key{1905}{His ``miracle year,'' which also produced the photon and Brownian motion papers.}
+\end{quizbox}
+
+\probpage{Problems 1--3: The Lorentz factor}
+
+\begin{example}{Example 1 \textperiodcentered{} Calculation}
+Find $\gamma$ for a spaceship moving at $0.80c$.
+\level{1}
+\hint{$\sqrt{1 - 0.64} = 0.6$.}
+\numans[$\gamma$]{1.667}{}
+\end{example}
+\vfill
+\begin{example}{Example 2 \textperiodcentered{} Calculation}
+At what speed, as a fraction of $c$, is $\gamma = 2$?
+\level{1}
+\hint{$1 - v^2/c^2 = 1/\gamma^2 = 1/4$.}
+\numans[speed]{0.866}{$c$}
+\end{example}
+\vfill
+\begin{example}{Example 3 \textperiodcentered{} Calculation}
+An airliner flies at 300 m/s. Use the approximation $\gamma \approx 1 + v^2/2c^2$ to find $\gamma - 1$.
+\level{3}
+\hint{$v^2/2c^2 = (300)^2/(2\times9.0\times10^{16})$.}
+\numans[$\gamma - 1$]{5.0e-13}{}
+\end{example}
+\vfill
+
+\solpage{Solutions 1--3}
+\begin{solbox}{Solution 1}
+$\gamma = 1/\sqrt{1 - 0.64} = 1/0.6 = 1.67$.
+\ans{$5/3 \approx 1.67$}
+\end{solbox}
+\begin{solbox}{Solution 2}
+$v/c = \sqrt{1 - 1/4} = \sqrt{3}/2 = 0.866$.
+\ans{$0.866c$}
+\end{solbox}
+\begin{solbox}{Solution 3}
+$\gamma - 1 \approx \dfrac{9.0\times10^4}{1.8\times10^{17}} = 5.0\times10^{-13}$. A clock on the plane loses about half a nanosecond per hour of flight, small but measurable with atomic clocks.
+\ans{$5\times10^{-13}$}
+\end{solbox}
+\vfill
+
+%==========================================================
+\newpage
+\section{Time dilation and length contraction}
+
+\begin{readfor}
+\begin{itemize}[nosep]
+\item Why does a moving clock run slow, and what is proper time?
+\item How do muons prove time dilation?
+\item What happens to a moving object's length, and in which direction?
+\end{itemize}
+\end{readfor}
+
+\subsection{Time dilation}
+Picture a \term{light clock}: a photon bouncing between two mirrors a distance $d$ apart. At rest, one tick takes $\Delta t_0 = 2d/c$. Seen from a frame where the clock moves sideways at $v$, the photon travels a longer, zigzag path, but at the same speed $c$ (postulate 2), so each tick takes longer. The Pythagorean theorem on the zigzag gives:
+
+\begin{keybox}[Time dilation and length contraction]
+\[ \Delta t = \gamma\,\Delta t_0 \qquad\qquad L = \frac{L_0}{\gamma} \]
+\begin{tabular}{@{}ll}
+$\Delta t_0$ & \term{proper time}: measured by a clock at rest relative to the events (one place)\\
+$\Delta t$ & time between the same events in a frame where the clock moves\\
+$L_0$ & \term{proper length}: measured in the object's rest frame\\
+$L$ & length measured by an observer the object moves past
+\end{tabular}
+\end{keybox}
+
+\textbf{What it says.}
+\begin{itemize}
+\item \textbf{Moving clocks run slow}: every observer sees the other's clock as slow. Proper time is always the \emph{shortest} time between two events.
+\item \textbf{Moving objects are shorter}, but only along the direction of motion; perpendicular sizes don't change. Proper length is always the \emph{longest}.
+\item \textbf{Muons}: cosmic rays make muons about 15 km up. A muon lives about 2.2 $\mu$s, so even at nearly $c$ it should go only about 660 m. Yet many reach the ground. In our frame their clocks are slowed by $\gamma \sim 10$ or more; in the muon's frame, the atmosphere is contracted by the same factor. Both views agree on what is observed.
+\item \textbf{Real clocks}: the Hafele--Keating experiment (1971) flew atomic clocks around the world and measured the predicted shifts. GPS satellites must correct for relativity (special and general together) by about 38 $\mu$s per day, or positions would drift by about 10 km a day.
+\item \textbf{The twin paradox}: a twin who travels to a star and back comes home younger. It is not symmetric, because the traveler changes inertial frames when turning around.
+\end{itemize}
+
+\begin{recallbox}
+\begin{enumerate}[nosep]
+\item Derive time dilation from a light clock.
+\item Define proper time and proper length. Which is shortest, which longest?
+\item Explain the muon evidence from both the Earth's frame and the muon's.
+\item Which twin ages less, and why is the situation not symmetric?
+\end{enumerate}
+\end{recallbox}
+
+\begin{quizbox}
+\q{According to special relativity, a clock moving relative to an observer is measured by that observer to:}
+\mc{Run fast}{Run slow}{Run at the normal rate}{Stop}
+\key{X}{$\Delta t = \gamma\Delta t_0$.}
+\q{Length contraction occurs:}
+\mc{In all directions equally}{Only perpendicular to the motion}{Only along the direction of motion}{Only for objects moving toward you}
+\key{Y}{Transverse sizes are unchanged.}
+\q{Cosmic-ray muons reaching Earth's surface are classic evidence for:}
+\mc{Time dilation}{The photoelectric effect}{Pair production}{Gravitational lensing}
+\key{W}{They live long enough only because their clocks run slow in our frame.}
+\q{One twin travels to a distant star at high speed and returns. Compared with the twin who stayed home, the traveler is:}
+\mc{Older}{Younger}{The same age}{It depends on the direction of travel}
+\key{X}{The traveler's clock accumulates less proper time.}
+\end{quizbox}
+
+\probpage{Problems 4--6: Time and length}
+
+\begin{example}{Example 4 \textperiodcentered{} Calculation}
+A muon with a mean lifetime of 2.2 $\mu$s (in its own frame) moves at $0.995c$. Find (a) $\gamma$, (b) its mean lifetime in Earth's frame, and (c) how far it travels in that time.
+\level{2}
+\hint{$\gamma = 1/\sqrt{1 - 0.995^2}$. Distance $= v\Delta t$ using the Earth-frame time.}
+\numans[(a) $\gamma$]{10.0}{}
+\numans[(b) lifetime in Earth's frame]{22.0}{$\mu$s}
+\numans[(c) distance]{6.57}{km}
+\end{example}
+\vfill
+\begin{example}{Example 5 \textperiodcentered{} Calculation}
+A spaceship is 100 m long in its own frame. How long is it measured to be as it passes Earth at $0.60c$?
+\level{1}
+\hint{$L = L_0/\gamma$ with $\gamma = 1.25$.}
+\numans[length]{80}{m}
+\end{example}
+\vfill
+\begin{example}{Example 6 \textperiodcentered{} Calculation}
+An astronaut travels to a star 8.0 light-years away at $0.80c$ and immediately returns at the same speed. How much time passes (a) on Earth and (b) for the astronaut?
+\level{2}
+\hint{Earth time: total distance over speed. The astronaut's time is shorter by $\gamma = 5/3$.}
+\numans[(a) Earth time]{20}{years}
+\numans[(b) astronaut time]{12}{years}
+\end{example}
+\vfill
+
+\solpage{Solutions 4--6}
+\begin{solbox}{Solution 4}
+(a) $\gamma = 1/\sqrt{1 - 0.990} = 1/\sqrt{0.00998} = 10.0$. (b) $\Delta t = 10.0\times2.2 = 22\ \mu$s. (c) $d = (0.995)(3.00\times10^8)(22\times10^{-6}) = 6.6$ km, ten times the naive 660 m.
+\ans{(a) 10.0; (b) 22 $\mu$s; (c) 6.6 km}
+\end{solbox}
+\begin{solbox}{Solution 5}
+$L = 100/1.25 = 80$ m.
+\ans{80 m}
+\end{solbox}
+\begin{solbox}{Solution 6}
+(a) $16\text{ ly}/0.80c = 20$ years. (b) $20/(5/3) = 12$ years. The astronaut comes home 8 years younger than the twin who stayed. (In the astronaut's frame the 8.0 ly trip is contracted to 4.8 ly each way: $9.6/0.8 = 12$ years, consistent.)
+\ans{(a) 20 years; (b) 12 years}
+\end{solbox}
+\vfill
+
+%==========================================================
+\newpage
+\section{Simultaneity, velocity addition, and Doppler}
+
+\begin{readfor}
+\begin{itemize}[nosep]
+\item Why can two events be simultaneous for one observer but not another?
+\item How do velocities combine near the speed of light?
+\item How does relativity change the Doppler effect for light?
+\end{itemize}
+\end{readfor}
+
+\subsection{Relativity of simultaneity}
+Two lightning bolts strike the front and back of a moving train at the same moment for an observer on the platform. An observer at the middle of the train is rushing toward the light from the front, so sees it first and concludes that the front strike happened first. Both are right in their own frames: \textbf{simultaneity is relative} for events at different places. (Events at the same place that are simultaneous in one frame are simultaneous in all.)
+
+\subsection{Velocity addition}
+Velocities don't simply add, or a ship at $0.6c$ firing a probe at $0.6c$ would send it faster than light. If a probe moves at $u'$ relative to a ship that moves at $v$, then in the ground frame:
+
+\begin{keybox}[Relativistic velocity addition]
+\[ u = \frac{u' + v}{1 + \dfrac{u'v}{c^2}} \]
+\end{keybox}
+
+\textbf{What it says.} At low speeds the denominator is about 1 and we recover $u = u' + v$. Combining any speeds below $c$ always gives a result below $c$, and if $u' = c$ then $u = c$ exactly, which is postulate 2.
+
+\subsection{The relativistic Doppler effect}
+For light from a source moving directly away at speed $v$ (with $\beta = v/c$):
+\[ \frac{f_{\text{obs}}}{f_{\text{source}}} = \sqrt{\frac{1 - \beta}{1 + \beta}} \qquad\text{(receding; flip the signs for approaching)}. \]
+Receding sources are \term{redshifted} (longer wavelength); approaching ones are \term{blueshifted}. Astronomers describe a shift by the \term{redshift} $z = \Delta\lambda/\lambda$; for $v \ll c$, $z \approx v/c$. Unlike sound, the result depends only on the \emph{relative} velocity, since there is no medium.
+
+\begin{recallbox}
+\begin{enumerate}[nosep]
+\item Explain the train-and-lightning example. When is simultaneity frame-independent?
+\item Write the velocity addition formula. Check its low-speed limit and what happens when $u' = c$.
+\item Write the Doppler formula for a receding source. Define $z$.
+\end{enumerate}
+\end{recallbox}
+
+\begin{quizbox}
+\q{A ship moving at $0.5c$ fires a probe forward at $0.5c$ relative to the ship. The probe's speed relative to the ground is:}
+\mc{$0.50c$}{$0.80c$}{$0.95c$}{$1.00c$}
+\key{X}{$(0.5 + 0.5)/(1 + 0.25) = 0.8$.}
+\q{A spaceship moving at $0.9c$ turns on its headlights. Observers on Earth measure the light's speed as:}
+\mc{$0.1c$}{$c$}{$1.9c$}{$0.9c$}
+\key{X}{Postulate 2.}
+\q{Light from a galaxy moving away from us is shifted toward longer wavelengths. This is called a:}\sa
+\key{Redshift}{Approaching sources show a blueshift.}
+\accept{red shift; redshifted; doppler redshift}
+\end{quizbox}
+
+\probpage{Problems 7--8: Velocity addition and Doppler}
+
+\begin{example}{Example 7 \textperiodcentered{} Calculation}
+Two spaceships approach Earth from opposite sides, each at $0.60c$ relative to Earth. How fast does one ship move relative to the other?
+\level{2}
+\hint{In one ship's frame, Earth moves at $0.6c$ and the other ship moves at $0.6c$ relative to Earth. Use the addition formula.}
+\numans[relative speed]{0.882}{$c$}
+\end{example}
+\vfill
+\begin{example}{Example 8 \textperiodcentered{} Calculation}
+A galaxy recedes at $0.10c$. Hydrogen's H$\alpha$ line is 656.3 nm in the lab. At what wavelength do we observe it?
+\level{3}
+\hint{$\lambda_{\text{obs}}/\lambda = \sqrt{(1+\beta)/(1-\beta)}$ for a receding source.}
+\numans[observed wavelength]{725.6}{nm}
+\end{example}
+\vfill
+
+\solpage{Solutions 7--8}
+\begin{solbox}{Solution 7}
+$u = \dfrac{0.6 + 0.6}{1 + 0.36}c = \dfrac{1.2}{1.36}c = 0.88c$. Earth observers see the gap closing at $1.2c$; that's allowed, since no single object moves faster than $c$.
+\ans{$0.88c$}
+\end{solbox}
+\begin{solbox}{Solution 8}
+$\lambda_{\text{obs}} = 656.3\sqrt{1.1/0.9} = 656.3(1.106) = 726$ nm, shifted from red into the near infrared. $z = 0.106$, close to the low-speed estimate $z \approx v/c = 0.10$.
+\ans{about 726 nm}
+\end{solbox}
+\vfill
+
+%==========================================================
+\newpage
+\section{Mass, energy, and momentum}
+
+\begin{readfor}
+\begin{itemize}[nosep]
+\item What are relativistic momentum, total energy, and kinetic energy?
+\item Why can't anything with mass reach $c$?
+\item What are the rest energies of the electron and proton?
+\end{itemize}
+\end{readfor}
+
+\begin{keybox}[Relativistic energy and momentum]
+\[ p = \gamma mv \qquad E = \gamma mc^2 \qquad E_0 = mc^2 \qquad K = (\gamma - 1)mc^2 \qquad E^2 = (pc)^2 + (mc^2)^2 \]
+$m$ = (rest) mass; $E$ = total energy; $E_0$ = \term{rest energy}; $K$ = kinetic energy.
+\end{keybox}
+
+\textbf{What it says.}
+\begin{itemize}
+\item Even at rest, a mass carries energy $E_0 = mc^2$. Because $c^2$ is huge, 1 gram is $9\times10^{13}$ J, about the energy of the Hiroshima bomb.
+\item Kinetic energy is $(\gamma - 1)mc^2$. At low speed this becomes $\tfrac12mv^2$ (use $\gamma \approx 1 + v^2/2c^2$). As $v \to c$, $\gamma \to \infty$, so it would take \textbf{infinite energy} to reach $c$. That is the real speed limit.
+\item For a massless particle ($m = 0$), $E = pc$ and it must travel at $c$: the photon result from Day 1.
+\item Particle physicists measure mass in energy units: electron $m_ec^2 = 0.511$ MeV, proton 938.3 MeV, neutron 939.6 MeV. One atomic mass unit is \textbf{931.5 MeV}.
+\item The equation $E = mc^2$ is why nuclear reactions release energy: the products weigh a little less than the reactants (next handout).
+\end{itemize}
+
+\begin{recallbox}
+\begin{enumerate}[nosep]
+\item Write $p$, $E$, $E_0$, $K$, and the energy--momentum relation.
+\item Show that $K$ reduces to $\tfrac12mv^2$ at low speed.
+\item Why can't a massive object reach $c$? What must be true of massless particles?
+\item Give the rest energies of the electron and proton, and 1 u in MeV.
+\end{enumerate}
+\end{recallbox}
+
+\begin{quizbox}
+\q{What is the rest energy of an electron, in MeV?}\sa
+\key{0.511 MeV}{$m_ec^2$.}
+\accept{0.511; 0.51}
+\q{The relativistic kinetic energy of a particle is:}
+\mc{$\tfrac12mv^2$}{$\gamma mc^2$}{$(\gamma - 1)mc^2$}{$mc^2/\gamma$}
+\key{Y}{Total energy minus rest energy.}
+\q{For a photon, which relation between energy and momentum holds?}
+\mc{$E = pc$}{$E = pc^2$}{$E = p^2/2m$}{$E = 0$}
+\key{W}{$E^2 = (pc)^2 + 0$.}
+\q{About how much energy, in joules, is equivalent to 1 gram of mass?}
+\mc{$9\times10^{10}$}{$9\times10^{13}$}{$9\times10^{16}$}{$3\times10^{8}$}
+\key{X}{$(0.001)(3\times10^8)^2$.}
+\end{quizbox}
+
+\probpage{Problems 9--11: Energy and momentum}
+
+\begin{example}{Example 9 \textperiodcentered{} Calculation}
+A proton ($mc^2 = 938.3$ MeV) moves at $0.80c$. Find (a) its kinetic energy and (b) its momentum, in MeV/$c$.
+\level{2}
+\hint{$\gamma = 5/3$. $K = (\gamma - 1)mc^2$ and $pc = \gamma mc^2\,(v/c)$.}
+\numans[(a) kinetic energy]{625.5}{MeV}
+\numans[(b) momentum]{1251}{MeV/$c$}
+\end{example}
+\vfill
+\begin{example}{Example 10 \textperiodcentered{} Calculation}
+How much energy is equivalent to 1.0 g of mass? Express it in kilotons of TNT (1 kt $= 4.18\times10^{12}$ J).
+\level{1}
+\hint{$E = mc^2$ with $m$ in kilograms.}
+\numans[energy]{9.0e13}{J}
+\numans[TNT equivalent]{21.5}{kt}
+\end{example}
+\vfill
+\begin{example}{Example 11 \textperiodcentered{} Calculation}
+An electron is accelerated from rest through 1.0 million volts. Find (a) $\gamma$ and (b) its speed as a fraction of $c$.
+\level{3}
+\hint{$K = 1.0$ MeV $= (\gamma - 1)(0.511\text{ MeV})$.}
+\hint{$v/c = \sqrt{1 - 1/\gamma^2}$.}
+\numans[(a) $\gamma$]{2.957}{}
+\numans[(b) speed]{0.941}{$c$}
+\end{example}
+\vfill
+
+\solpage{Solutions 9--11}
+\begin{solbox}{Solution 9}
+(a) $K = (5/3 - 1)(938.3) = 625.5$ MeV. (b) $pc = \gamma mc^2(v/c) = (5/3)(938.3)(0.80) = 1251$ MeV, so $p = 1251$ MeV/$c$. Check: $E^2 = (1564)^2 = (1251)^2 + (938.3)^2$.
+\ans{(a) 626 MeV; (b) 1251 MeV/$c$}
+\end{solbox}
+\begin{solbox}{Solution 10}
+$E = (1.0\times10^{-3})(3.0\times10^8)^2 = 9.0\times10^{13}$ J $= 21.5$ kt, a bit more than the Hiroshima bomb (about 15 kt).
+\ans{$9.0\times10^{13}$ J $\approx$ 21 kt}
+\end{solbox}
+\begin{solbox}{Solution 11}
+(a) $\gamma = 1 + 1.0/0.511 = 2.96$. (b) $v/c = \sqrt{1 - 1/2.96^2} = \sqrt{0.886} = 0.94$. Using $\tfrac12mv^2$ instead would give an impossible $2.0c$.
+\ans{(a) 2.96; (b) $0.94c$}
+\end{solbox}
+\vfill
+
+%==========================================================
+\newpage
+\section{General relativity}
+
+\begin{readfor}
+\begin{itemize}[nosep]
+\item What is the equivalence principle?
+\item What are the classic tests of general relativity?
+\end{itemize}
+\end{readfor}
+
+Special relativity covers inertial frames. In 1915 Einstein extended it to gravity with \term{general relativity}. Its starting point is the \term{equivalence principle}: you can't tell, from inside a closed box, whether you are sitting on Earth or accelerating at 9.8 m/s$^2$ in deep space. Gravity is not a force in the usual sense but the \textbf{curvature of spacetime} caused by mass and energy; objects in free fall follow the straightest possible paths through curved spacetime. As John Wheeler put it, ``spacetime tells matter how to move; matter tells spacetime how to curve.''
+
+\begin{tipbox}[Tests and predictions]
+\begin{itemize}
+\item \textbf{Mercury's perihelion} advances an extra 43 arcseconds per century, unexplained by Newton but predicted exactly by general relativity (1915).
+\item \textbf{Bending of starlight}: during the 1919 solar eclipse, \textbf{Arthur Eddington}'s expedition saw stars near the Sun shifted by the predicted 1.75 arcseconds. This made Einstein world-famous. Massive galaxies bending light from objects behind them is \term{gravitational lensing}; it can make an \term{Einstein ring}.
+\item \textbf{Gravitational time dilation and redshift}: clocks run slower deeper in a gravity well. Light climbing out loses energy (Pound--Rebka experiment, 1959, using a 22.5 m tower at Harvard). GPS clocks run fast by about 45 $\mu$s/day from this, against 7 $\mu$s/day slow from their speed.
+\item \textbf{Gravitational waves}: ripples in spacetime moving at $c$. First detected directly by \textbf{LIGO} on September 14, 2015, from two merging black holes 1.3 billion light-years away (Nobel 2017).
+\item \textbf{Black holes}: regions where spacetime is curved so strongly that nothing escapes from inside the event horizon, $R_s = 2GM/c^2$ (Karl Schwarzschild, 1916).
+\end{itemize}
+\end{tipbox}
+
+\begin{recallbox}
+\begin{enumerate}[nosep]
+\item State the equivalence principle. How does general relativity describe gravity?
+\item Name five tests or predictions of general relativity, with dates or names.
+\item Which way do gravitational and velocity time dilation shift GPS clocks?
+\end{enumerate}
+\end{recallbox}
+
+\begin{quizbox}
+\q{Which 1919 observation confirmed general relativity's prediction that gravity bends light?}
+\mc{The Michelson--Morley experiment}{Eddington's solar eclipse expedition}{The Pound--Rebka experiment}{Hubble's galaxy survey}
+\key{X}{Stars near the eclipsed Sun appeared shifted by 1.75 arcseconds.}
+\q{What detector first directly observed gravitational waves, in 2015?}\sa
+\key{LIGO}{The Laser Interferometer Gravitational-Wave Observatory.}
+\accept{Laser Interferometer Gravitational-Wave Observatory; Advanced LIGO}
+\q{The statement that a uniform gravitational field is indistinguishable from an accelerating frame is called the:}\sa
+\key{Equivalence principle}{Einstein's ``happiest thought'' (1907).}
+\accept{principle of equivalence; equivalence}
+\q{A clock at the top of a tall tower, compared with an identical clock at its base, runs:}
+\mc{Faster}{Slower}{At the same rate}{Backward}
+\key{W}{It is higher in the gravity well, so less slowed.}
+\end{quizbox}
+
+%==========================================================
+\newpage
+\section{Summary sheet}
+This page is your notes. Reread it and your starred items before the competition.
+
+\begin{summarybox}[Relativity summary]
+\small
+\textbf{Postulates}
+\begin{itemize}[nosep]
+\item Michelson--Morley (1887): no ether, null result. Einstein (1905): (1) same laws in all inertial frames; (2) $c$ same for all observers.
+\item $\gamma = 1/\sqrt{1 - v^2/c^2}$; $0.6c \to 1.25$, $0.8c \to 5/3$, $0.866c \to 2$, $0.995c \to 10$. Low speed: $\gamma \approx 1 + v^2/2c^2$.
+\end{itemize}
+\textbf{Time \& length}
+\begin{itemize}[nosep]
+\item $\Delta t = \gamma\Delta t_0$ (moving clocks slow; proper time shortest). $L = L_0/\gamma$ (along motion only; proper length longest).
+\item Muons reach the ground; Hafele--Keating (1971); GPS net +38 $\mu$s/day; twin paradox: traveler younger.
+\end{itemize}
+\textbf{Simultaneity, addition, Doppler}
+\begin{itemize}[nosep]
+\item Simultaneity is relative for separated events. $u = (u'+v)/(1 + u'v/c^2)$: never exceeds $c$.
+\item Receding: $f_{\text{obs}}/f = \sqrt{(1-\beta)/(1+\beta)}$; redshift $z = \Delta\lambda/\lambda \approx v/c$.
+\end{itemize}
+\textbf{Energy \& momentum}
+\begin{itemize}[nosep]
+\item $p = \gamma mv$; $E = \gamma mc^2$; $E_0 = mc^2$; $K = (\gamma-1)mc^2$; $E^2 = (pc)^2 + (mc^2)^2$; photon $E = pc$.
+\item Electron 0.511 MeV, proton 938.3 MeV, neutron 939.6 MeV, 1 u = 931.5 MeV. 1 g $\to 9\times10^{13}$ J. Infinite energy to reach $c$.
+\end{itemize}
+\textbf{General relativity (1915)}
+\begin{itemize}[nosep]
+\item Equivalence principle; gravity = curved spacetime. Mercury 43$''$/century; Eddington 1919 (1.75$''$); lensing, Einstein rings; Pound--Rebka 1959; GPS +45 $\mu$s/day; LIGO Sept 14, 2015; Schwarzschild 1916.
+\end{itemize}
+\end{summarybox}
+
+\newpage
+\section{Final quiz}
+Mixed and timed: aim for 5 minutes. Short-answer questions need an exact term or number.
+
+\begin{quizbox}[Final quiz]
+\setcounter{qn}{0}
+\q{What is $\gamma$ for a particle moving at $0.8c$, as a fraction?}\sa
+\key{5/3}{$1/0.6$.}
+\accept{1.67; 1.667; 5 thirds}
+\q{The time interval measured by a clock at rest relative to two events is called the:}
+\mc{Dilated time}{Proper time}{Coordinate time}{Universal time}
+\key{X}{It is the shortest possible time between the events.}
+\q{A meter stick moves past you at $0.6c$ along its length. Its length, in centimeters, is:}\sa
+\key{80 cm}{$100/1.25$.}
+\q{As an object's speed approaches $c$, the energy needed to accelerate it further:}
+\mc{Approaches zero}{Stays constant}{Approaches infinity}{Becomes negative}
+\key{Y}{$\gamma \to \infty$.}
+\q{Which famous 1887 experiment found no evidence for the ether?}\sa
+\key{Michelson--Morley experiment}{Its null result set the stage for relativity.}
+\accept{Michelson-Morley; Michelson Morley; Michelson–Morley}
+\q{How many MeV are equivalent to one atomic mass unit?}
+\mc{0.511}{931.5}{938.3}{1022}
+\key{X}{1 u $= 931.5$ MeV/$c^2$.}
+\q{Two events at different places are simultaneous in one inertial frame. In another inertial frame moving relative to the first, they are:}
+\mc{Always simultaneous}{Never simultaneous}{Possibly not simultaneous}{Simultaneous only if $v > c$}
+\key{Y}{Simultaneity is relative for separated events.}
+\q{The extra 43 arcseconds per century of precession of which planet's orbit was explained by general relativity?}\sa
+\key{Mercury}{Newtonian gravity left it unexplained.}
+\q{A particle has total energy equal to twice its rest energy. Its speed is:}
+\mc{$0.5c$}{$0.707c$}{$0.866c$}{$c$}
+\key{Y}{$\gamma = 2$.}
+\q{Light from a source moving toward an observer is:}
+\mc{Redshifted}{Blueshifted}{Unshifted}{Slowed below $c$}
+\key{X}{Higher frequency, shorter wavelength.}
+\q{Who led the 1919 eclipse expedition that measured the bending of starlight?}\sa
+\key{Arthur Eddington}{Observations from Pr\'incipe and Sobral.}
+\accept{Eddington; Sir Arthur Eddington}
+\q{A particle's kinetic energy equals its rest energy. What is $\gamma$?}\sa
+\key{2}{$K = (\gamma - 1)mc^2 = mc^2$.}
+\end{quizbox}
+
+\end{document}

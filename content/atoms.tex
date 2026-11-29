@@ -1,0 +1,633 @@
+\newcommand{\dayheader}{Atoms \& Quantum Mechanics}
+\input{sbstyle}
+
+\begin{document}
+
+\begin{tcolorbox}[colback=accent,colframe=accent,arc=2pt,left=10pt,top=8pt,bottom=8pt]
+\color{white}
+{\small PHYSICS \textperiodcentered{} MODERN PHYSICS II}\\[2pt]
+{\LARGE\bfseries Atoms \& Quantum Mechanics}\\[3pt]
+{\small The nuclear atom \textperiodcentered{} Spectra \& the Bohr model \textperiodcentered{} Matter waves \textperiodcentered{} Uncertainty \& quantum numbers \textperiodcentered{} Lasers \& X-rays}
+\end{tcolorbox}
+
+\textbf{How to use this handout.}
+\begin{enumerate}[nosep]
+\item Read each section with the purple \textbf{Read to answer} questions in mind.
+\item Do the \textbf{Close and recall} box out loud, then the \textbf{Check yourself} questions.
+\item Work the \textbf{problems} before looking at the solutions. Star anything you miss.
+\end{enumerate}
+
+\textbf{Why this matters.} This handout picks up where Photons left off. Light turned out to be lumpy; here matter turns out to be wavy, and atoms turn out to have only certain allowed energies. Science Bowl loves this material: hydrogen's $-13.6/n^2$ energy levels, which series is visible, de Broglie wavelengths, the uncertainty principle, and a cast of famous experiments (gold foil, Franck--Hertz, Davisson--Germer, Stern--Gerlach). It assumes the Photons handout ($E = hf$, the 1240 eV$\cdot$nm shortcut).
+
+%==========================================================
+\section{The nuclear atom}
+
+\begin{readfor}
+\begin{itemize}[nosep]
+\item What did the gold foil experiment show, and why was it a surprise?
+\item Why couldn't classical physics explain a stable atom?
+\end{itemize}
+\end{readfor}
+
+\subsection{From plum pudding to the nucleus}
+After discovering the electron in 1897, \term{J.\,J. Thomson} proposed the \term{plum pudding model}: electrons scattered through a diffuse ball of positive charge. In 1909 \term{Hans Geiger} and \term{Ernest Marsden}, working for \term{Ernest Rutherford}, fired alpha particles (helium nuclei) at a thin gold foil. Almost all went straight through, but about 1 in 8000 bounced back at a large angle. Rutherford: ``It was quite the most incredible event that has ever happened to me in my life. It was almost as incredible as if you fired a 15-inch shell at a piece of tissue paper and it came back and hit you.''
+
+The plum pudding's spread-out charge could never deflect an alpha that much. Rutherford's explanation (1911): nearly all of an atom's mass and all its positive charge sit in a tiny, dense \term{nucleus}, with the electrons far outside.
+\begin{itemize}
+\item The nucleus is about $10^{-15}$--$10^{-14}$ m across (1--10 \term{femtometers}); the atom is about $10^{-10}$ m. If the atom were a football stadium, the nucleus would be a pea at the center.
+\item Most alphas pass through because the atom is mostly empty space. The rare head-on ones get close to the nucleus, where the Coulomb repulsion is huge, and turn back.
+\end{itemize}
+
+\subsection{The trouble with orbiting electrons}
+Rutherford's atom had a fatal flaw. An electron circling a nucleus is accelerating, and Maxwell's equations say accelerating charges radiate. Classically the electron should lose energy and spiral into the nucleus in about $10^{-11}$ s, while sweeping out a \emph{continuous} spectrum. Real atoms are stable and emit only sharp lines. Fixing this took quantum mechanics.
+
+\begin{recallbox}
+\begin{enumerate}[nosep]
+\item Describe the plum pudding model and who proposed it.
+\item What did Geiger and Marsden observe, and how did Rutherford interpret it?
+\item Give the sizes of an atom and a nucleus.
+\item Why does classical physics predict that atoms collapse?
+\end{enumerate}
+\end{recallbox}
+
+\begin{quizbox}
+\q{Rutherford's gold foil experiment showed that:}
+\mc{Electrons orbit in fixed shells}{An atom's positive charge and mass are concentrated in a tiny nucleus}{Atoms are indivisible}{Electrons have wave properties}
+\key{X}{Large-angle scattering needs a concentrated charge.}
+\q{In the gold foil experiment, most alpha particles:}
+\mc{Bounced straight back}{Passed through with little or no deflection}{Were absorbed by the foil}{Curved in circles}
+\key{X}{The atom is mostly empty space.}
+\q{Which scientist proposed the plum pudding model of the atom?}\sa
+\key{J. J. Thomson}{Proposed in 1904, a few years after he discovered the electron.}
+\accept{Thomson; JJ Thomson; J J Thomson; Joseph John Thomson}
+\q{According to classical electromagnetism, an electron orbiting a nucleus should:}
+\mc{Stay in a stable orbit forever}{Radiate energy and spiral into the nucleus}{Escape from the atom}{Stop moving}
+\key{X}{Accelerating charges radiate.}
+\end{quizbox}
+
+\probpage{Problems 1--2: The nuclear atom}
+
+\begin{example}{Example 1 \textperiodcentered{} Calculation}
+A 5.0 MeV alpha particle (charge $+2e$) heads straight at a gold nucleus (charge $+79e$). How close does it get before it stops and turns around?
+\level{2}
+\hint{All the kinetic energy turns into Coulomb potential energy: $K = k(2e)(79e)/d$.}
+\hint{Keep the energy in joules: 5.0 MeV $= 5.0\times10^6\times1.60\times10^{-19}$ J.}
+\numans[closest approach]{4.55e-14}{m}
+\end{example}
+\vfill
+\begin{example}{Example 2 \textperiodcentered{} Calculation}
+A hydrogen atom has a radius of about $5.3\times10^{-11}$ m and a proton has a radius of about $8.4\times10^{-16}$ m. About how many times wider is the atom than its nucleus?
+\level{1}
+\hint{Just divide.}
+\numans[ratio]{6.3e4}{}
+\end{example}
+\vfill
+
+\solpage{Solutions 1--2}
+\begin{solbox}{Solution 1}
+$d = \dfrac{k(2e)(79e)}{K} = \dfrac{(8.99\times10^9)(158)(1.60\times10^{-19})^2}{(5.0\times10^6)(1.60\times10^{-19})} = 4.5\times10^{-14}$ m $= 45$ fm. That is an upper limit on the gold nucleus's radius (the real one is about 7 fm).
+\ans{about $4.5\times10^{-14}$ m}
+\end{solbox}
+\begin{solbox}{Solution 2}
+$(5.3\times10^{-11})/(8.4\times10^{-16}) \approx 6\times10^4$. The atom is about 60{,}000 times wider than its nucleus, so the nucleus takes up only about $10^{-14}$ of its volume.
+\ans{about 60,000}
+\end{solbox}
+\vfill
+
+%==========================================================
+\newpage
+\section{Spectra and the Bohr model}
+
+\begin{readfor}
+\begin{itemize}[nosep]
+\item What are emission and absorption spectra, and when does each appear?
+\item What did Bohr assume, and what energy levels does hydrogen have?
+\item Which hydrogen series is visible, and which transitions make its lines?
+\end{itemize}
+\end{readfor}
+
+\subsection{Three kinds of spectra}
+\term{Gustav Kirchhoff} (yes, the circuits one) and Robert Bunsen summarized spectroscopy in three rules:
+\begin{enumerate}
+\item A hot, dense object (a solid, a liquid, or a dense gas) gives a \term{continuous spectrum}: blackbody radiation.
+\item A hot, thin gas gives an \term{emission spectrum}: bright lines at specific wavelengths.
+\item Cooler thin gas in front of a continuous source gives an \term{absorption spectrum}: dark lines at the \emph{same} wavelengths that gas would emit.
+\end{enumerate}
+Each element's lines are a fingerprint. Helium was discovered in the Sun's spectrum (1868) before it was found on Earth, which is where its name comes from (\emph{helios}, the Sun). The dark lines in sunlight are called \term{Fraunhofer lines}.
+
+\subsection{The Bohr model}
+In 1913 \term{Niels Bohr} kept Rutherford's orbiting electron but added rules by decree:
+\begin{enumerate}
+\item The electron can only occupy certain orbits, those with angular momentum $L = mvr = n\hbar$ ($n = 1, 2, 3, \ldots$; $\hbar = h/2\pi$). In these orbits it does not radiate.
+\item It emits or absorbs a photon only when it jumps between orbits, with $hf = |E_i - E_f|$.
+\end{enumerate}
+Combining $L = n\hbar$ with the Coulomb force as the centripetal force gives:
+
+\begin{keybox}[The Bohr atom (hydrogen-like, nuclear charge $Ze$)]
+\[ E_n = -\frac{13.6\text{ eV}\cdot Z^2}{n^2} \qquad\qquad r_n = \frac{n^2}{Z}\,a_0, \quad a_0 = 0.0529\text{ nm} \]
+\[ \frac{1}{\lambda} = RZ^2\left(\frac{1}{n_f^2} - \frac{1}{n_i^2}\right), \qquad R = 1.097\times10^7\text{ m}^{-1} \]
+\begin{tabular}{@{}ll}
+$n$ & \term{principal quantum number}; $n = 1$ is the \term{ground state}\\
+$a_0$ & the \term{Bohr radius}, the size of hydrogen's ground state\\
+$R$ & the \term{Rydberg constant}; $n_i$ and $n_f$ are the initial and final levels
+\end{tabular}
+\end{keybox}
+
+\textbf{What it says.}
+\begin{itemize}
+\item The energies are \textbf{negative} because the electron is bound; $E = 0$ means free. The ground state is $-13.6$ eV, so the \term{ionization energy} of hydrogen is \textbf{13.6 eV}.
+\item Levels crowd together as $n$ grows: $-13.6, -3.40, -1.51, -0.85, \ldots$ eV. Orbits grow as $n^2$.
+\item A photon's energy is the \emph{difference} between two levels. Falling to a low level releases a big photon; to a high level, a small one.
+\end{itemize}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{lcl}
+\toprule
+Series & Ends at & Region\\
+\midrule
+\term{Lyman} & $n_f = 1$ & ultraviolet\\
+\term{Balmer} & $n_f = 2$ & \textbf{visible} (and near UV)\\
+\term{Paschen} & $n_f = 3$ & infrared\\
+Brackett, Pfund & $n_f = 4, 5$ & farther infrared\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The four visible Balmer lines are H$\alpha$ (3$\to$2, 656 nm, red), H$\beta$ (4$\to$2, 486 nm, blue-green), H$\gamma$ (5$\to$2, 434 nm, violet) and H$\delta$ (6$\to$2, 410 nm, violet). Johann Balmer found their pattern in 1885 by trial and error, decades before anyone could explain it.
+
+\widget{bohr}
+
+\textbf{Evidence and limits.} The \term{Franck--Hertz experiment} (1914) fired electrons through mercury vapor and found they lost energy only in chunks of 4.9 eV, direct proof of quantized levels. But the Bohr model only works for one-electron atoms (H, He$^+$, Li$^{2+}$), can't explain line brightness, and its circular orbits are wrong. Quantum mechanics replaced it in the 1920s while keeping its energy levels.
+
+\begin{recallbox}
+\begin{enumerate}[nosep]
+\item State Kirchhoff's three rules of spectroscopy. How was helium discovered?
+\item State Bohr's two postulates. Write $E_n$ and $r_n$.
+\item Why are the energies negative? What is hydrogen's ionization energy?
+\item Name the series ending at $n = 1, 2, 3$ and their regions. Which transition gives the red H$\alpha$ line?
+\item What did Franck and Hertz show? Where does the Bohr model fail?
+\end{enumerate}
+\end{recallbox}
+
+\begin{quizbox}
+\q{The Balmer series consists of transitions that end on which level?}
+\mc{$n = 1$}{$n = 2$}{$n = 3$}{$n = 4$}
+\key{X}{Balmer lines end on $n = 2$ and include the visible lines.}
+\q{What is the ionization energy of ground-state hydrogen, in electron-volts?}\sa
+\key{13.6 eV}{It takes 13.6 eV to lift the electron from $n = 1$ to $E = 0$.}
+\q{The Lyman series of hydrogen lies in what region of the spectrum?}
+\mc{Infrared}{Visible}{Ultraviolet}{Radio}
+\key{Y}{Drops to $n = 1$ release 10.2 eV or more.}
+\q{Cool, thin gas in front of a hot continuous source produces:}
+\mc{A continuous spectrum}{An emission line spectrum}{An absorption line spectrum}{No spectrum}
+\key{Y}{The gas removes its own wavelengths from the continuous light.}
+\q{The red H$\alpha$ line at 656 nm comes from which transition?}
+\mc{$n = 2 \to 1$}{$n = 3 \to 2$}{$n = 4 \to 2$}{$n = 3 \to 1$}
+\key{X}{$13.6(1/4 - 1/9) = 1.89$ eV $\to$ 656 nm.}
+\end{quizbox}
+
+\probpage{Problems 3--6: The Bohr model}
+
+\begin{example}{Example 3 \textperiodcentered{} Calculation}
+A hydrogen atom drops from $n = 4$ to $n = 2$. Find (a) the photon's energy and (b) its wavelength.
+\level{1}
+\hint{$\Delta E = 13.6(1/2^2 - 1/4^2)$ eV. Then $\lambda = 1240/\Delta E$.}
+\numans[(a) energy]{2.55}{eV}
+\numans[(b) wavelength]{486}{nm}
+\end{example}
+\vfill
+\begin{example}{Example 4 \textperiodcentered{} Calculation}
+For hydrogen's $n = 3$ state, find (a) the orbit radius and (b) the energy.
+\level{1}
+\hint{$r_n = n^2a_0$ and $E_n = -13.6/n^2$ eV.}
+\numans[(a) radius]{0.476}{nm}
+\numans[(b) energy]{-1.51}{eV}
+\end{example}
+\vfill
+\begin{example}{Example 5 \textperiodcentered{} Calculation}
+Singly ionized helium, He$^+$, has one electron and $Z = 2$. Find (a) its ionization energy from the ground state and (b) the wavelength of its $n = 2 \to 1$ photon.
+\level{2}
+\hint{Energies scale as $Z^2$: everything is 4 times hydrogen's.}
+\numans[(a) ionization energy]{54.4}{eV}
+\numans[(b) wavelength]{30.4}{nm}
+\end{example}
+\vfill
+\begin{example}{Example 6 \textperiodcentered{} Calculation}
+What is the shortest wavelength in hydrogen's Balmer series (the \term{series limit})?
+\level{2}
+\hint{The shortest wavelength is the biggest drop: from $n = \infty$ (energy 0) to $n = 2$.}
+\numans[shortest wavelength]{365}{nm}
+\end{example}
+\vfill
+
+\solpage{Solutions 3--6}
+\begin{solbox}{Solution 3}
+(a) $\Delta E = 13.6\left(\tfrac14 - \tfrac1{16}\right) = 13.6(0.1875) = 2.55$ eV. (b) $\lambda = 1240/2.55 = 486$ nm: the blue-green H$\beta$ line.
+\ans{(a) 2.55 eV; (b) 486 nm}
+\end{solbox}
+\begin{solbox}{Solution 4}
+(a) $r_3 = 9(0.0529) = 0.476$ nm. (b) $E_3 = -13.6/9 = -1.51$ eV.
+\ans{(a) 0.476 nm; (b) $-1.51$ eV}
+\end{solbox}
+\begin{solbox}{Solution 5}
+(a) $13.6\times2^2 = 54.4$ eV. (b) $\Delta E = 54.4\left(1 - \tfrac14\right) = 40.8$ eV, so $\lambda = 1240/40.8 = 30.4$ nm, in the extreme ultraviolet.
+\ans{(a) 54.4 eV; (b) 30.4 nm}
+\end{solbox}
+\begin{solbox}{Solution 6}
+$\Delta E = 0 - (-3.40) = 3.40$ eV, so $\lambda = 1240/3.40 = 365$ nm, just past violet. All Balmer lines lie between 365 nm and 656 nm.
+\ans{365 nm}
+\end{solbox}
+\vfill
+
+%==========================================================
+\newpage
+\section{Matter waves}
+
+\begin{readfor}
+\begin{itemize}[nosep]
+\item What is the de Broglie wavelength, and which experiment confirmed it?
+\item Why don't we notice the wave nature of baseballs?
+\item How do matter waves explain Bohr's allowed orbits?
+\end{itemize}
+\end{readfor}
+
+In his 1924 PhD thesis, \term{Louis de Broglie} reasoned that if light waves have momentum $p = h/\lambda$, then particles with momentum should have a wavelength:
+
+\begin{keybox}[de Broglie wavelength]
+\[ \lambda = \frac{h}{p} = \frac{h}{mv} \qquad\qquad \text{electron through voltage } V\text{: } \lambda = \frac{h}{\sqrt{2meV}} \approx \frac{1.23\text{ nm}}{\sqrt{V}} \]
+$p$ = momentum. The second form uses $K = p^2/2m = eV$ (nonrelativistic).
+\end{keybox}
+
+\textbf{What it says.}
+\begin{itemize}
+\item Because $h$ is tiny, everyday objects have absurdly small wavelengths. A 0.145 kg baseball at 40 m/s has $\lambda \approx 10^{-34}$ m, far smaller than a nucleus, so it never shows wave behavior.
+\item An electron accelerated through 100 V has $\lambda \approx 0.12$ nm, about the spacing of atoms in a crystal. So crystals can diffract electrons, just as they diffract X-rays.
+\item That is exactly what \term{Clinton Davisson and Lester Germer} saw in 1927 when they scattered electrons off a nickel crystal (G.\,P. Thomson, J.\,J.'s son, saw it independently with thin foils). De Broglie won the 1929 Nobel Prize; Davisson and G.\,P. Thomson shared the 1937 prize.
+\item \term{Electron microscopes} use the short wavelength of fast electrons to resolve far finer detail than light allows.
+\item Electrons sent one at a time through a double slit build up an interference pattern. Like light, matter shows \term{wave--particle duality}.
+\end{itemize}
+
+\textbf{Why Bohr's orbits are special.} If the electron is a wave wrapped around the nucleus, the wave must join up with itself, so the circumference must hold a whole number of wavelengths: $2\pi r = n\lambda = nh/mv$. Rearranged, that is $mvr = nh/2\pi = n\hbar$, exactly Bohr's rule. The allowed orbits are \term{standing waves}.
+
+\begin{recallbox}
+\begin{enumerate}[nosep]
+\item Write the de Broglie relation and the formula for an electron accelerated through $V$.
+\item Who confirmed matter waves, how, and when?
+\item Why can't you diffract a baseball?
+\item Derive Bohr's quantization rule from standing waves.
+\end{enumerate}
+\end{recallbox}
+
+\begin{quizbox}
+\q{The de Broglie wavelength of a particle is inversely proportional to its:}
+\mc{Mass}{Speed}{Momentum}{Kinetic energy}
+\key{Y}{$\lambda = h/p$.}
+\q{Which experiment first confirmed that electrons behave as waves?}
+\mc{Millikan's oil drop}{Davisson--Germer}{Franck--Hertz}{Stern--Gerlach}
+\key{X}{Electrons diffracted off a nickel crystal (1927).}
+\q{If an electron's kinetic energy is quadrupled (nonrelativistically), its de Broglie wavelength:}
+\mc{Quadruples}{Doubles}{Halves}{Drops to one quarter}
+\key{Y}{$p = \sqrt{2mK}$ doubles, so $\lambda$ halves.}
+\q{Which French physicist proposed in 1924 that matter has wave properties?}\sa
+\key{Louis de Broglie}{It was his doctoral thesis.}
+\accept{de Broglie; Broglie; deBroglie; Louis de Broglie}
+\end{quizbox}
+
+\probpage{Problems 7--9: Matter waves}
+
+\begin{example}{Example 7 \textperiodcentered{} Calculation}
+Find the de Broglie wavelength of an electron accelerated from rest through 100 V.
+\level{1}
+\hint{Use $\lambda \approx 1.23\text{ nm}/\sqrt{V}$, or compute $p = \sqrt{2meV}$.}
+\numans[wavelength]{0.123}{nm}
+\end{example}
+\vfill
+\begin{example}{Example 8 \textperiodcentered{} Calculation}
+Find the de Broglie wavelength of a 0.145 kg baseball moving at 40 m/s.
+\level{1}
+\hint{$\lambda = h/(mv)$.}
+\numans[wavelength]{1.14e-34}{m}
+\end{example}
+\vfill
+\begin{example}{Example 9 \textperiodcentered{} Calculation}
+In hydrogen's ground state the orbit circumference holds exactly one de Broglie wavelength. Using $a_0 = 0.0529$ nm, find (a) that wavelength and (b) the electron's speed.
+\level{3}
+\hint{$\lambda = 2\pi a_0$. Then $v = h/(m\lambda)$.}
+\numans[(a) wavelength]{0.332}{nm}
+\numans[(b) speed]{2.19e6}{m/s}
+\end{example}
+\vfill
+
+\solpage{Solutions 7--9}
+\begin{solbox}{Solution 7}
+$\lambda = 1.23/\sqrt{100} = 0.123$ nm. In full: $p = \sqrt{2(9.11\times10^{-31})(1.60\times10^{-19})(100)} = 5.40\times10^{-24}$ kg$\cdot$m/s, and $h/p = 1.23\times10^{-10}$ m.
+\ans{0.123 nm}
+\end{solbox}
+\begin{solbox}{Solution 8}
+$\lambda = 6.63\times10^{-34}/(0.145\times40) = 1.1\times10^{-34}$ m, about $10^{19}$ times smaller than a proton.
+\ans{$1.1\times10^{-34}$ m}
+\end{solbox}
+\begin{solbox}{Solution 9}
+(a) $\lambda = 2\pi(0.0529) = 0.332$ nm. (b) $v = \dfrac{6.63\times10^{-34}}{(9.11\times10^{-31})(3.32\times10^{-10})} = 2.19\times10^6$ m/s, which is $c/137$. That ratio, $\alpha \approx 1/137$, is the \term{fine-structure constant}.
+\ans{(a) 0.332 nm; (b) $2.19\times10^6$ m/s}
+\end{solbox}
+\vfill
+
+%==========================================================
+\newpage
+\section{Uncertainty and quantum numbers}
+
+\begin{readfor}
+\begin{itemize}[nosep]
+\item What does the uncertainty principle say, and why isn't it just about clumsy measurements?
+\item What replaced Bohr's orbits?
+\item What are the four quantum numbers, and how does the Pauli principle build the periodic table?
+\end{itemize}
+\end{readfor}
+
+\subsection{The uncertainty principle}
+A wave that is localized in a small region must be built from many wavelengths, so its momentum is spread out. \term{Werner Heisenberg} (1927) made this precise:
+
+\begin{keybox}[Heisenberg uncertainty principle]
+\[ \Delta x\,\Delta p \ge \frac{\hbar}{2} \qquad\qquad \Delta E\,\Delta t \ge \frac{\hbar}{2} \qquad\qquad \hbar = \frac{h}{2\pi} = 1.055\times10^{-34}\text{ J$\cdot$s} \]
+$\Delta x$, $\Delta p$ = uncertainties in position and momentum; $\Delta E$ = spread in energy of a state lasting time $\Delta t$.
+\end{keybox}
+
+\textbf{What it says.} Pinning down where a particle is makes its momentum more uncertain, and vice versa. This is not a limit of our instruments: a particle simply does not \emph{have} a sharp position and a sharp momentum at the same time. It explains why atoms don't collapse (squeezing an electron into the nucleus would give it a huge momentum, so a huge kinetic energy) and why excited states that live a short time have slightly fuzzy energies, giving spectral lines a natural width.
+
+\subsection{Wave mechanics}
+In 1926 \term{Erwin Schr\"odinger} wrote the wave equation for matter. Its solution, the \term{wavefunction} $\psi$, tells you where a particle is likely to be: \term{Max Born} showed that $|\psi|^2$ is the probability density. In an atom the electron has no orbit; it occupies an \term{orbital}, a cloud of probability. Two simple results:
+\begin{itemize}
+\item \term{Particle in a box}: a particle trapped between walls a distance $L$ apart can only have $E_n = \dfrac{n^2h^2}{8mL^2}$. Confinement alone forces quantized energy, and the lowest energy is not zero.
+\item \term{Quantum tunneling}: a particle can pass through a barrier it classically lacks the energy to cross. Tunneling explains \textbf{alpha decay} (George Gamow, 1928) and makes the \term{scanning tunneling microscope} work.
+\end{itemize}
+
+\subsection{Quantum numbers and the Pauli principle}
+Each electron in an atom is described by four quantum numbers:
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{lll}
+\toprule
+Symbol & Name & Allowed values\\
+\midrule
+$n$ & principal (shell, energy) & $1, 2, 3, \ldots$\\
+$\ell$ & orbital angular momentum (subshell shape) & $0$ to $n-1$ ($s, p, d, f$)\\
+$m_\ell$ & magnetic (orientation) & $-\ell$ to $+\ell$\\
+$m_s$ & spin & $+\tfrac12$ or $-\tfrac12$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The \term{Pauli exclusion principle} (Wolfgang Pauli, 1925): \textbf{no two electrons in an atom can have the same four quantum numbers}. So each orbital holds at most two electrons (opposite spins), a subshell holds $2(2\ell+1)$, and shell $n$ holds $2n^2$: 2, 8, 18, 32. Filling shells in order builds the periodic table.
+
+\term{Spin} is an intrinsic angular momentum with no classical analog. The \term{Stern--Gerlach experiment} (1922) sent silver atoms through a non-uniform magnetic field and found the beam split in two, showing that angular momentum orientation is quantized; Uhlenbeck and Goudsmit (1925) explained it as electron spin. Splitting of spectral lines in a magnetic field is the \term{Zeeman effect}.
+
+\begin{recallbox}
+\begin{enumerate}[nosep]
+\item State both forms of the uncertainty principle. Why isn't it about clumsy measurement?
+\item What does the wavefunction tell you, and who gave that interpretation?
+\item Write the particle-in-a-box energies. What is tunneling, and what does it explain?
+\item List the four quantum numbers and their allowed values. State the Pauli principle. How many electrons fit in shell $n$?
+\item What did Stern and Gerlach find?
+\end{enumerate}
+\end{recallbox}
+
+\begin{quizbox}
+\q{Heisenberg's uncertainty principle limits how precisely we can simultaneously know a particle's:}
+\mc{Energy and mass}{Position and momentum}{Charge and spin}{Speed and direction}
+\key{X}{$\Delta x\,\Delta p \ge \hbar/2$.}
+\q{The rule that no two electrons in an atom can share the same four quantum numbers is called the:}\sa
+\key{Pauli exclusion principle}{Wolfgang Pauli, 1925.}
+\accept{Pauli; exclusion principle; Pauli principle}
+\q{Quantum tunneling explains which of the following?}
+\mc{Beta decay}{Alpha decay}{Gamma emission}{The photoelectric effect}
+\key{X}{Gamow showed alphas tunnel out through the nuclear barrier.}
+\q{What is the maximum number of electrons in the $n = 3$ shell?}\sa
+\key{18}{$2n^2 = 18$: $3s$ (2) + $3p$ (6) + $3d$ (10).}
+\q{Which experiment showed that the orientation of atomic angular momentum is quantized?}
+\mc{Stern--Gerlach}{Davisson--Germer}{Michelson--Morley}{Franck--Hertz}
+\key{W}{A beam of silver atoms split into two.}
+\end{quizbox}
+
+\probpage{Problems 10--12: Uncertainty and confinement}
+
+\begin{example}{Example 10 \textperiodcentered{} Calculation}
+An electron is confined to a region 0.10 nm wide (about an atom). Find (a) the minimum uncertainty in its momentum and (b) the corresponding uncertainty in its velocity.
+\level{2}
+\hint{$\Delta p \ge \hbar/(2\Delta x)$, then $\Delta v = \Delta p/m$.}
+\numans[(a) momentum uncertainty]{5.27e-25}{kg$\cdot$m/s}
+\numans[(b) velocity uncertainty]{5.79e5}{m/s}
+\end{example}
+\vfill
+\begin{example}{Example 11 \textperiodcentered{} Calculation}
+An electron is trapped in a one-dimensional box 0.50 nm long. Find (a) its ground-state energy in eV and (b) the wavelength of the photon emitted when it drops from $n = 2$ to $n = 1$.
+\level{3}
+\hint{$E_1 = h^2/(8mL^2)$; convert joules to eV.}
+\hint{$E_2 = 4E_1$, so the photon carries $3E_1$.}
+\numans[(a) ground-state energy]{1.51}{eV}
+\numans[(b) wavelength]{274}{nm}
+\end{example}
+\vfill
+\begin{example}{Example 12 \textperiodcentered{} Calculation}
+An excited atomic state lives for about $1.0\times10^{-8}$ s. What is the minimum spread in its energy, in eV?
+\level{2}
+\hint{$\Delta E \ge \hbar/(2\Delta t)$.}
+\numans[energy spread]{3.3e-8}{eV}
+\end{example}
+\vfill
+
+\solpage{Solutions 10--12}
+\begin{solbox}{Solution 10}
+(a) $\Delta p = \dfrac{1.055\times10^{-34}}{2(1.0\times10^{-10})} = 5.3\times10^{-25}$ kg$\cdot$m/s. (b) $\Delta v = 5.3\times10^{-25}/(9.11\times10^{-31}) = 5.8\times10^5$ m/s. An electron in an atom can't be sitting still.
+\ans{(a) $5.3\times10^{-25}$ kg$\cdot$m/s; (b) $5.8\times10^5$ m/s}
+\end{solbox}
+\begin{solbox}{Solution 11}
+(a) $E_1 = \dfrac{(6.63\times10^{-34})^2}{8(9.11\times10^{-31})(5.0\times10^{-10})^2} = 2.41\times10^{-19}$ J $= 1.51$ eV. (b) $\Delta E = 3E_1 = 4.52$ eV, so $\lambda = 1240/4.52 = 274$ nm.
+\ans{(a) 1.51 eV; (b) 274 nm}
+\end{solbox}
+\begin{solbox}{Solution 12}
+$\Delta E = \dfrac{1.055\times10^{-34}}{2(1.0\times10^{-8})} = 5.3\times10^{-27}$ J $= 3.3\times10^{-8}$ eV. Tiny compared with a 2 eV photon, but it sets the natural width of spectral lines.
+\ans{$3.3\times10^{-8}$ eV}
+\end{solbox}
+\vfill
+
+%==========================================================
+\newpage
+\section{Lasers and X-rays}
+
+\begin{readfor}
+\begin{itemize}[nosep]
+\item What is stimulated emission, and why does a laser need a population inversion?
+\item What makes laser light different from a bulb's light?
+\item How are X-rays produced, and what sets their shortest wavelength?
+\end{itemize}
+\end{readfor}
+
+\subsection{Three ways light meets an atom}
+\begin{itemize}
+\item \term{Absorption}: a photon with exactly the right energy lifts an electron to a higher level.
+\item \term{Spontaneous emission}: an excited electron drops on its own after a random time, emitting a photon in a random direction.
+\item \term{Stimulated emission} (predicted by \term{Einstein}, 1917): a passing photon of the right energy triggers an excited electron to drop, releasing a second photon \textbf{identical} to the first: same wavelength, direction, and phase.
+\end{itemize}
+
+\subsection{The laser}
+LASER stands for \textbf{L}ight \textbf{A}mplification by \textbf{S}timulated \textbf{E}mission of \textbf{R}adiation. Normally most atoms are in the ground state, so photons are absorbed more often than they stimulate emission. A laser needs a \term{population inversion}: more atoms in an excited state than in the lower state. This is done by \term{pumping} energy in (light, current, or collisions) into a long-lived \term{metastable} level. Mirrors at both ends bounce photons back and forth so each one stimulates many more; one mirror leaks a little to let the beam out.
+
+Laser light is \textbf{monochromatic} (one wavelength), \textbf{coherent} (all waves in step), and \textbf{collimated} (barely spreads). The microwave version, the \term{maser}, came first (Charles Townes, 1954); \term{Theodore Maiman} built the first laser in 1960 with a \textbf{ruby} crystal. The common red helium--neon laser emits at 633 nm.
+
+\textbf{Related glows.} \term{Fluorescence}: a material absorbs UV and immediately re-emits visible light (highlighters, black-light posters). \term{Phosphorescence}: the re-emission is delayed by seconds to hours (glow-in-the-dark stars), because the electrons are stuck in metastable states.
+
+\subsection{X-rays}
+\term{Wilhelm R\"ontgen} discovered X-rays in 1895 (first Nobel Prize in Physics, 1901). In an X-ray tube, electrons accelerated through a voltage $V$ slam into a metal target and produce two kinds of X-rays:
+\begin{itemize}
+\item \term{Bremsstrahlung} (``braking radiation''): a continuous spectrum from electrons decelerating in the target. Its \textbf{shortest wavelength} occurs when an electron gives all its energy $eV$ to one photon (the Duane--Hunt law):
+\[ \lambda_{\min} = \frac{hc}{eV} \approx \frac{1240\text{ nm}}{V\text{ (in volts)}}. \]
+It depends only on the voltage, not on the target.
+\item \term{Characteristic X-rays}: sharp lines that \emph{do} depend on the target. An incoming electron knocks out an inner electron, and an outer one drops into the hole. In 1913 \term{Henry Moseley} found that the frequency of these lines rises steadily with the element's \textbf{atomic number}, which showed that the periodic table should be ordered by atomic number, not atomic mass.
+\end{itemize}
+
+\begin{recallbox}
+\begin{enumerate}[nosep]
+\item Describe absorption, spontaneous emission, and stimulated emission. Who predicted stimulated emission?
+\item What is a population inversion, and why is a metastable level needed?
+\item Spell out LASER. Give three properties of laser light. Who built the first laser, with what material?
+\item Distinguish fluorescence from phosphorescence.
+\item Explain bremsstrahlung and characteristic X-rays. Write $\lambda_{\min}$. What did Moseley show?
+\end{enumerate}
+\end{recallbox}
+
+\begin{quizbox}
+\q{Who first predicted stimulated emission, the process behind lasers, in 1917?}\sa
+\key{Albert Einstein}{From a statistical argument about atoms in equilibrium with radiation.}
+\accept{Einstein}
+\q{For a laser to amplify light, its gain medium must have:}
+\mc{A population inversion}{A perfect vacuum}{Superconducting electrodes}{An ultraviolet source}
+\key{W}{More atoms excited than not, so stimulated emission beats absorption.}
+\q{The first working laser, built in 1960, used a crystal of:}
+\mc{Diamond}{Ruby}{Quartz}{Silicon}
+\key{X}{Theodore Maiman's ruby laser.}
+\q{The shortest wavelength of X-rays produced by an X-ray tube is determined by:}
+\mc{The target material}{The accelerating voltage}{The length of the tube}{The tube current}
+\key{X}{$\lambda_{\min} = hc/eV$.}
+\q{Henry Moseley's X-ray measurements showed that the periodic table should be ordered by what quantity?}\sa
+\key{Atomic number}{The number of protons, $Z$.}
+\accept{Z; proton number; number of protons; nuclear charge}
+\end{quizbox}
+
+\probpage{Problems 13--14: Lasers and X-rays}
+
+\begin{example}{Example 13 \textperiodcentered{} Calculation}
+An X-ray tube runs at 30 kV. What is the shortest wavelength it produces?
+\level{1}
+\hint{$\lambda_{\min} = 1240\text{ nm}/V$.}
+\numans[shortest wavelength]{41.3}{pm}
+\end{example}
+\vfill
+\begin{example}{Example 14 \textperiodcentered{} Calculation}
+A 5.0 mW helium--neon laser emits at 633 nm. How many photons does it emit per second?
+\level{2}
+\hint{Photon energy $= 1240/633$ eV; convert to joules and divide it into the power.}
+\numans[photons per second]{1.60e16}{s$^{-1}$}
+\end{example}
+\vfill
+
+\solpage{Solutions 13--14}
+\begin{solbox}{Solution 13}
+$\lambda_{\min} = 1240/30{,}000 = 0.0413$ nm $= 41$ pm.
+\ans{41 pm}
+\end{solbox}
+\begin{solbox}{Solution 14}
+$E = 1240/633 = 1.96$ eV $= 3.13\times10^{-19}$ J. $N = (5.0\times10^{-3})/(3.13\times10^{-19}) = 1.6\times10^{16}$ photons per second.
+\ans{$1.6\times10^{16}$ per second}
+\end{solbox}
+\vfill
+
+%==========================================================
+\newpage
+\section{Summary sheet}
+This page is your notes. Reread it and your starred items before the competition.
+
+\begin{summarybox}[Atoms \& quantum summary]
+\small
+\textbf{Nuclear atom}
+\begin{itemize}[nosep]
+\item Thomson plum pudding (1904). Geiger--Marsden gold foil (1909), Rutherford nucleus (1911): most alphas pass, 1 in 8000 bounce back. Nucleus $\sim$fm, atom $\sim$0.1 nm.
+\item Classical atom would radiate and collapse in $\sim10^{-11}$ s.
+\end{itemize}
+\textbf{Spectra \& Bohr}
+\begin{itemize}[nosep]
+\item Kirchhoff: hot dense $\to$ continuous; hot thin gas $\to$ emission; cool gas in front $\to$ absorption (Fraunhofer lines). Helium found in the Sun (1868).
+\item Bohr (1913): $L = n\hbar$; $E_n = -13.6Z^2/n^2$ eV; $r_n = n^2a_0/Z$, $a_0 = 0.0529$ nm. Ionization 13.6 eV. $1/\lambda = RZ^2(1/n_f^2 - 1/n_i^2)$, $R = 1.097\times10^7$ m$^{-1}$.
+\item Lyman $\to1$ UV; Balmer $\to2$ visible (H$\alpha$ 656, H$\beta$ 486, H$\gamma$ 434, H$\delta$ 410 nm; limit 365 nm); Paschen $\to3$ IR. Franck--Hertz (1914) confirmed levels.
+\end{itemize}
+\textbf{Matter waves}
+\begin{itemize}[nosep]
+\item de Broglie (1924): $\lambda = h/p$; electron $\lambda \approx 1.23\text{ nm}/\sqrt V$. Davisson--Germer (1927), G.\,P. Thomson. Electron microscope.
+\item Bohr orbits = standing waves, $2\pi r = n\lambda$. Ground-state speed $c/137$.
+\end{itemize}
+\textbf{Quantum mechanics}
+\begin{itemize}[nosep]
+\item Heisenberg (1927): $\Delta x\Delta p \ge \hbar/2$, $\Delta E\Delta t \ge \hbar/2$. Schr\"odinger (1926) $\psi$; Born: $|\psi|^2$ = probability. Box: $E_n = n^2h^2/8mL^2$. Tunneling: alpha decay (Gamow), STM.
+\item $n$, $\ell$ (0 to $n-1$; s p d f), $m_\ell$ ($-\ell$ to $\ell$), $m_s$ ($\pm\frac12$). Pauli (1925): shell holds $2n^2$. Stern--Gerlach (1922): spin. Zeeman effect.
+\end{itemize}
+\textbf{Lasers \& X-rays}
+\begin{itemize}[nosep]
+\item Stimulated emission (Einstein 1917); population inversion, metastable level, mirrors. Monochromatic, coherent, collimated. Maser (Townes 1954); ruby laser (Maiman 1960); He--Ne 633 nm.
+\item Fluorescence (instant) vs.\ phosphorescence (delayed).
+\item R\"ontgen 1895. Bremsstrahlung continuum, $\lambda_{\min} = hc/eV = 1240/V$ nm; characteristic lines; Moseley (1913): order by atomic number.
+\end{itemize}
+\end{summarybox}
+
+\newpage
+\section{Final quiz}
+Mixed and timed: aim for 7 minutes. Short-answer questions need an exact term or number.
+
+\begin{quizbox}[Final quiz]
+\setcounter{qn}{0}
+\q{What is the energy, in electron-volts, of hydrogen's $n = 2$ level?}\sa
+\key{$-3.4$ eV}{$-13.6/2^2$.}
+\accept{-3.40; -3.4 eV; -3.4}
+\q{Which hydrogen series contains visible lines?}
+\mc{Lyman}{Balmer}{Paschen}{Brackett}
+\key{X}{Transitions ending on $n = 2$.}
+\q{Doubling an electron's speed (nonrelativistically) changes its de Broglie wavelength by a factor of:}
+\mc{1/4}{1/2}{2}{4}
+\key{X}{$\lambda \propto 1/v$.}
+\q{Who discovered X-rays in 1895?}\sa
+\key{Wilhelm R\"ontgen}{He won the first Nobel Prize in Physics (1901).}
+\accept{Roentgen; Rontgen; Röntgen; Wilhelm Roentgen}
+\q{In the Bohr model, the radius of the $n = 2$ orbit is how many times the radius of the $n = 1$ orbit?}
+\mc{2}{4}{8}{1/4}
+\key{X}{$r \propto n^2$.}
+\q{Which experiment showed that atoms absorb energy only in discrete amounts, using electrons fired through mercury vapor?}\sa
+\key{Franck--Hertz experiment}{Electrons lost energy in steps of 4.9 eV.}
+\accept{Franck-Hertz; Franck Hertz; Franck–Hertz}
+\q{How many electrons can a single orbital hold?}
+\mc{1}{2}{6}{8}
+\key{X}{Two, with opposite spins.}
+\q{Electron diffraction off crystals is evidence that electrons have:}
+\mc{Charge}{Spin}{Wave properties}{Rest mass}
+\key{Y}{Davisson--Germer.}
+\q{What element was discovered in the Sun's spectrum before it was found on Earth?}\sa
+\key{Helium}{Seen as a yellow line during the 1868 eclipse.}
+\accept{He}
+\q{A laser beam is coherent, which means its waves:}
+\mc{All have the same amplitude}{Are in step with one another}{Travel faster than light}{Are polarized}
+\key{X}{Fixed phase relationship.}
+\q{An X-ray tube's voltage is doubled. Its shortest X-ray wavelength:}
+\mc{Doubles}{Halves}{Stays the same}{Quadruples}
+\key{X}{$\lambda_{\min} \propto 1/V$.}
+\q{What is the value of the quantum number $\ell$ for a $p$ orbital?}\sa
+\key{1}{$s = 0$, $p = 1$, $d = 2$, $f = 3$.}
+\q{Which scientist developed the wave equation for matter in 1926?}
+\mc{Heisenberg}{Schr\"odinger}{Bohr}{Dirac}
+\key{X}{Erwin Schr\"odinger.}
+\q{What is the ionization energy, in eV, of a hydrogen atom already in the $n = 3$ state?}\sa
+\key{1.51 eV}{$13.6/9$.}
+\accept{1.5; 1.51}
+\q{Glow-in-the-dark materials that keep emitting light long after being illuminated show:}
+\mc{Fluorescence}{Phosphorescence}{Bremsstrahlung}{Stimulated emission}
+\key{X}{Delayed emission from metastable states.}
+\end{quizbox}
+
+\end{document}
