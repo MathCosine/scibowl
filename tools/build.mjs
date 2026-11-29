@@ -15,6 +15,7 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const CONTENT = path.join(ROOT, 'content');
 const DOCS = path.join(ROOT, 'docs');
 const manifest = JSON.parse(fs.readFileSync(path.join(CONTENT, 'lessons.json'), 'utf8'));
+const WIDGET_SRC = fs.readFileSync(path.join(ROOT, 'docs', 'assets', 'widgets.js'), 'utf8');
 const figspec = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools', 'figspec.json'), 'utf8'));
 
 const errors = [];
@@ -51,7 +52,10 @@ for (const entry of manifest.lessons) {
     let key;
     if (kind === 'tikz') { tikzN++; key = `${id}-${tikzN}`; }
     else key = payload.trim();
-    const spec = figmap[key] || {};
+    const spec = { ...(figmap[key] || {}) };
+    if (kind === 'sitefig' && !spec.svg && !spec.widget) spec.svg = key;
+    if (kind === 'widget' && !spec.widget) spec.widget = key;
+    for (const w of [spec.svg, spec.widget].filter(Boolean)) if (!WIDGET_SRC.includes(`W['${w}']`) && !WIDGET_SRC.includes(`W.${w} =`)) err(`${entry.file}: widgets.js has no figure "${w}"`);
     const parts = [];
     const img = spec.image === false ? null : (figspec[key] ? `fig/${key}.webp` : (spec.image || null));
     if (spec.widget) parts.push(`<div class="widget" data-widget="${spec.widget}"></div>`);
@@ -64,7 +68,7 @@ for (const entry of manifest.lessons) {
 
   const nodes = parseBlocks(body);
   const L = {
-    id, file: entry.file, unit: entry.unit, short: entry.short, pdf: entry.pdf || null, order: entry.order,
+    id, file: entry.file, unit: entry.unit, short: entry.short, pdf: entry.pdf || null, isNew: !!entry.isNew,
     title: entry.short, kicker: '', topics: '', intro: '', sections: [], summary: null, final: [], finalMinutes: null,
     macros: { ...BASE_MACROS, ...macros }, terms: [],
   };

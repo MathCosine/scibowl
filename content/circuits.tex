@@ -1,0 +1,673 @@
+\newcommand{\dayheader}{DC Circuits}
+\input{sbstyle}
+
+\begin{document}
+
+\begin{tcolorbox}[colback=accent,colframe=accent,arc=2pt,left=10pt,top=8pt,bottom=8pt]
+\color{white}
+{\small PHYSICS \textperiodcentered{} ELECTRICITY \& MAGNETISM II \textperiodcentered{} AP PHYSICS C LEVEL}\\[2pt]
+{\LARGE\bfseries DC Circuits}\\[3pt]
+{\small Current \& resistance \textperiodcentered{} Power \textperiodcentered{} Series \& parallel \textperiodcentered{} Kirchhoff's rules \textperiodcentered{} EMF \& meters \textperiodcentered{} RC circuits}
+\end{tcolorbox}
+
+\textbf{How to use this handout.}
+\begin{enumerate}[nosep]
+\item Read each section with the purple \textbf{Read to answer} questions in mind.
+\item Do the \textbf{Close and recall} box out loud, then the \textbf{Check yourself} questions.
+\item Work the \textbf{problems} on paper before looking at the solutions. Star anything you miss.
+\end{enumerate}
+
+\textbf{Why this matters.} Circuit toss-ups can be answered in five seconds once you know the patterns: equivalent resistance, power ratios, which bulb is brightest, what a capacitor does right after a switch closes. AP Physics C adds Kirchhoff's rules for multi-loop circuits and the exponential charging of an RC circuit, which comes from a short differential equation. This handout builds both from the ground up. It assumes the Electrostatics handout (charge, potential, capacitors).
+
+%==========================================================
+\section{Current, resistance, and power}
+
+\begin{readfor}
+\begin{itemize}[nosep]
+\item What is current, and how fast do electrons actually move in a wire?
+\item What sets a wire's resistance?
+\item How is electrical power computed, and what is a kilowatt-hour?
+\end{itemize}
+\end{readfor}
+
+\subsection{Current}
+\term{Electric current} is the rate at which charge flows past a point in a circuit.
+
+\begin{keybox}[Current]
+\[ I = \frac{dQ}{dt} \qquad\qquad I = nqAv_d \]
+\begin{tabular}{@{}ll}
+$I$ & current, in \term{amperes} (1 A = 1 C/s)\\
+$n$ & number of free charge carriers per cubic meter\\
+$q$ & charge of each carrier\\
+$A$ & cross-sectional area of the wire\\
+$v_d$ & \term{drift speed} of the carriers
+\end{tabular}
+\end{keybox}
+
+\textbf{What it says.} One ampere is one coulomb per second, about $6.2\times10^{18}$ electrons per second. By convention, current points the way \emph{positive} charge would flow: out of the battery's $+$ terminal, through the circuit, and back into the $-$ terminal. This is \term{conventional current}. In a metal wire the moving charges are electrons, which actually drift the other way. Benjamin Franklin chose the sign convention more than a century before the electron was discovered.
+
+The second formula counts the carriers crossing the wire each second: in time $dt$, every carrier within a distance $v_d\,dt$ of a cross-section passes through it. Plugging in numbers shows that drift is astonishingly slow. A copper wire with a 1 mm$^2$ cross-section carrying 1 A has $v_d \approx 0.07$ mm/s. A lamp still lights instantly because the \emph{electric field} that pushes the electrons spreads through the circuit at nearly the speed of light, so every electron in the wire starts moving at once, like water in a hose that is already full.
+
+\subsection{Resistance and resistivity}
+Drifting electrons keep colliding with the vibrating ions of the metal, turning their energy into heat. \term{Resistance} measures how hard it is to push current through an object.
+
+\begin{keybox}[Resistance]
+\[ R = \frac{V}{I} \qquad\qquad R = \frac{\rho L}{A} \]
+\begin{tabular}{@{}ll}
+$R$ & resistance, in \term{ohms} (1 $\Omega$ = 1 V/A)\\
+$V$ & voltage across the object; $I$ = current through it\\
+$\rho$ & \term{resistivity} of the material ($\Omega\cdot$m), a property of the material alone\\
+$L$ & length; $A$ = cross-sectional area
+\end{tabular}
+\end{keybox}
+
+\textbf{What it says.} A longer wire has more resistance (more collisions along the way); a thicker wire has less (more lanes for the traffic). Doubling the length doubles $R$. Doubling the \emph{diameter} quadruples $A$ and cuts $R$ to a quarter. Stretching a wire to twice its length at constant volume does both at once: $L$ doubles and $A$ halves, so $R$ goes up by 4.
+
+\begin{itemize}
+\item Best conductors, by resistivity: \textbf{silver} ($1.6\times10^{-8}\ \Omega\cdot$m), then copper ($1.7\times10^{-8}$), gold, aluminum. Copper is used for wiring because it is nearly as good as silver and far cheaper.
+\item In metals, $\rho$ \textbf{rises with temperature}: a hotter lattice vibrates more and scatters electrons more. In semiconductors, $\rho$ \textbf{falls} with temperature because heat frees more carriers.
+\item Below a critical temperature, some materials become \term{superconductors} with exactly zero resistance. \term{Heike Kamerlingh Onnes} discovered this in mercury at 4.2 K in 1911.
+\end{itemize}
+
+\term{Ohm's law} (Georg Ohm, 1827) says that for many materials the current is proportional to the voltage, so $R$ is constant and $V = IR$. Such materials are \term{ohmic}. A light-bulb filament is not quite ohmic (its resistance rises as it heats up), and a diode is strongly non-ohmic.
+
+\subsection{Power}
+A charge $q$ that falls through a potential difference $V$ gives up energy $qV$. Per unit time, that is $IV$:
+
+\begin{keybox}[Electrical power]
+\[ P = IV = I^2R = \frac{V^2}{R} \]
+$P$ = power, in watts (1 W = 1 J/s). The last two forms substitute $V = IR$ and apply to resistors.
+\end{keybox}
+
+\textbf{What it says.} Use whichever form has the quantity that is the same for the things you are comparing.
+\begin{itemize}
+\item In \textbf{parallel} (same $V$), use $P = V^2/R$: the \emph{smaller} resistor dissipates more power.
+\item In \textbf{series} (same $I$), use $P = I^2R$: the \emph{larger} resistor dissipates more.
+\item A bulb rated ``60 W, 120 V'' has $R = V^2/P = 240\ \Omega$. A 100 W bulb at the same voltage has only 144 $\Omega$.
+\item Utilities sell energy in \term{kilowatt-hours}: 1 kWh $= (1000\text{ W})(3600\text{ s}) = 3.6\times10^6$ J. It is a unit of energy, not power.
+\item Power lines run at high voltage to cut $I^2R$ losses: for the same delivered power, ten times the voltage means a tenth of the current and a hundredth of the loss.
+\end{itemize}
+
+\begin{exbox}
+\textbf{Problem.} A 1200 W hair dryer runs on 120 V. Find the current, its resistance, and the cost of running it 15 minutes a day for 30 days at \$0.15 per kWh.
+
+\textbf{Solution.} $I = P/V = 1200/120 = 10$ A. $R = V/I = 12\ \Omega$. Energy: $(1.2\text{ kW})(0.25\text{ h/day})(30\text{ days}) = 9.0$ kWh, which costs $9.0\times0.15 = \$1.35$.
+\end{exbox}
+
+\begin{recallbox}
+\begin{enumerate}[nosep]
+\item Define current and give its unit. Which way does conventional current flow, and which way do electrons move?
+\item Why is drift speed so slow, yet a lamp turns on instantly?
+\item Write $R = \rho L/A$ and explain each dependence. What happens to $R$ if a wire is stretched to twice its length?
+\item Write the three forms of power. When is $I^2R$ the right one, and when is $V^2/R$?
+\item What is a kilowatt-hour in joules? Why are transmission lines high voltage?
+\end{enumerate}
+\end{recallbox}
+
+\begin{quizbox}
+\q{What is the SI unit of resistivity?}
+\mc{Ohm}{Ohm-meter}{Ohm per meter}{Siemens per meter}
+\key{X}{From $\rho = RA/L$: $\Omega\cdot\text{m}^2/\text{m} = \Omega\cdot$m.}
+\q{A copper wire is stretched to twice its original length while its volume stays the same. Its resistance becomes:}
+\mc{Twice as large}{Half as large}{Four times as large}{Unchanged}
+\key{Y}{$L$ doubles and $A$ halves, so $R \propto L/A$ grows by 4.}
+\q{A 100 W bulb and a 60 W bulb, both rated for 120 V, are compared. Which has the greater resistance?}
+\mc{The 100 W bulb}{The 60 W bulb}{They are equal}{It depends on the current}
+\key{X}{$R = V^2/P$: the lower-power bulb has the higher resistance.}
+\q{One kilowatt-hour is equal to how many megajoules?}\sa
+\key{3.6 MJ}{$(1000\text{ W})(3600\text{ s}) = 3.6\times10^6$ J.}
+\accept{3.6}
+\q{Which scientist discovered superconductivity in 1911?}\sa
+\key{Heike Kamerlingh Onnes}{He cooled mercury with liquid helium and its resistance vanished at 4.2 K.}
+\accept{Onnes; Kamerlingh Onnes; Kamerlingh-Onnes}
+\end{quizbox}
+
+\probpage{Problems 1--3: Current, resistance, and power}
+
+\begin{example}{Example 1 \textperiodcentered{} Calculation}
+A copper wire 2.0 mm in diameter carries 5.0 A. Copper has $8.5\times10^{28}$ free electrons per cubic meter. Find the drift speed.
+\level{2}
+\hint{$v_d = I/(nqA)$, with $A = \pi r^2$ and $r = 1.0$ mm.}
+\numans[drift speed]{1.17e-4}{m/s}
+\end{example}
+\vfill
+\begin{example}{Example 2 \textperiodcentered{} Calculation}
+A heating element is made of 10 m of nichrome wire ($\rho = 1.10\times10^{-6}\ \Omega\cdot$m) with a diameter of 0.50 mm. Find (a) its resistance and (b) the power it dissipates across 12 V.
+\level{1}
+\hint{$A = \pi(0.25\times10^{-3}\text{ m})^2$. Then $R = \rho L/A$ and $P = V^2/R$.}
+\numans[(a) resistance]{56.0}{$\Omega$}
+\numans[(b) power]{2.57}{W}
+\end{example}
+\vfill
+\begin{example}{Example 3 \textperiodcentered{} Calculation}
+The current in a wire is $I(t) = (6.0\text{ A})\,e^{-t/(2.0\text{ s})}$. Find (a) the charge that passes in the first 2.0 s and (b) the total charge that ever passes.
+\level{3}
+\hint{$Q = \int I\,dt$. The integral of $e^{-t/\tau}$ is $-\tau e^{-t/\tau}$.}
+\numans[(a) first 2.0 s]{7.59}{C}
+\numans[(b) total]{12}{C}
+\end{example}
+\vfill
+
+\solpage{Solutions 1--3}
+\begin{solbox}{Solution 1}
+$A = \pi(1.0\times10^{-3})^2 = 3.14\times10^{-6}$ m$^2$. $v_d = \dfrac{I}{nqA} = \dfrac{5.0}{(8.5\times10^{28})(1.60\times10^{-19})(3.14\times10^{-6})} = 1.2\times10^{-4}$ m/s, about a tenth of a millimeter per second.
+\ans{$1.2\times10^{-4}$ m/s}
+\end{solbox}
+\begin{solbox}{Solution 2}
+(a) $A = \pi(2.5\times10^{-4})^2 = 1.96\times10^{-7}$ m$^2$, so $R = (1.10\times10^{-6})(10)/(1.96\times10^{-7}) = 56\ \Omega$. (b) $P = V^2/R = 144/56 = 2.6$ W.
+\ans{(a) 56 $\Omega$; (b) 2.6 W}
+\end{solbox}
+\begin{solbox}{Solution 3}
+$Q(t) = \int_0^t 6.0\,e^{-t'/2.0}\,dt' = 6.0(2.0)\left(1 - e^{-t/2.0}\right) = 12\left(1 - e^{-t/2.0}\right)$ C. (a) At $t = 2.0$ s: $12(1 - e^{-1}) = 12(0.632) = 7.6$ C. (b) As $t \to \infty$: 12 C. (The total is $I_0\tau$, the area under the current graph.)
+\ans{(a) 7.6 C; (b) 12 C}
+\end{solbox}
+\vfill
+
+%==========================================================
+\newpage
+\section{Series, parallel, and Kirchhoff's rules}
+
+\begin{readfor}
+\begin{itemize}[nosep]
+\item How do resistors combine in series and in parallel, and why?
+\item Which bulb is brightest, and what happens when one is removed?
+\item What are Kirchhoff's two rules, and what conservation law is behind each?
+\end{itemize}
+\end{readfor}
+
+\subsection{Series and parallel}
+Resistors in \term{series} sit one after another on a single path. The same current flows through each, and their voltages add: $V = IR_1 + IR_2 + \cdots$. Resistors in \term{parallel} connect across the same two points, so each has the same voltage, and their currents add: $I = V/R_1 + V/R_2 + \cdots$.
+
+\begin{keybox}[Series and parallel resistors]
+\[ \text{Series: } R_{\text{eq}} = R_1 + R_2 + \cdots \qquad\qquad \text{Parallel: } \frac{1}{R_{\text{eq}}} = \frac{1}{R_1} + \frac{1}{R_2} + \cdots \]
+Two in parallel: $R_{\text{eq}} = \dfrac{R_1R_2}{R_1 + R_2}$ (product over sum). $n$ identical resistors $R$ in parallel: $R_{\text{eq}} = R/n$.
+\end{keybox}
+
+\sitefig{series-parallel}
+
+\textbf{What it says.}
+\begin{itemize}
+\item Adding a resistor in series always \emph{raises} $R_{\text{eq}}$ (a longer obstacle course).
+\item Adding a resistor in parallel always \emph{lowers} $R_{\text{eq}}$ (another lane), so the parallel combination is smaller than its smallest member.
+\item These are the \textbf{opposite} of the capacitor rules. That swap is a favorite trap.
+\item Household outlets are wired in \textbf{parallel}, so each appliance gets the full 120 V and works on its own. Every appliance you switch on lowers the total resistance and raises the total current, which is why too many on one circuit trips the breaker. Old holiday lights were in series: one burnt-out bulb broke the only path and the whole string went dark.
+\end{itemize}
+
+\subsection{Brightness problems}
+A bulb's brightness is the power it dissipates. The standard puzzle uses identical bulbs:
+
+\begin{exbox}
+\textbf{Problem.} Identical bulbs B and C are in parallel, and that pair is in series with an identical bulb A, across a battery. Which bulb is brightest? What happens to A and to B if C is unscrewed?
+
+\textbf{Solution.} All of the current goes through A, then splits equally between B and C. A carries twice the current of B or C, so it dissipates $2^2 = 4$ times the power: \textbf{A is brightest}, and B and C are equal. With each bulb's resistance $R$, the total is $R + R/2 = 1.5R$. Unscrew C and the total becomes $2R$, so the battery current drops from $V/1.5R$ to $V/2R$: \textbf{A dims}. B's current rises from half of $V/1.5R$ (that is, $V/3R$) to the full $V/2R$: \textbf{B brightens}.
+\end{exbox}
+
+\subsection{Kirchhoff's rules}
+Not every circuit reduces to series and parallel pieces. Two rules due to \term{Gustav Kirchhoff} (1845) solve any circuit.
+
+\begin{keybox}[Kirchhoff's rules]
+\textbf{Junction rule}: the total current into a junction equals the total current out, $\sum I_{\text{in}} = \sum I_{\text{out}}$. This is \textbf{conservation of charge}.\\[3pt]
+\textbf{Loop rule}: around any closed loop, the potential changes add to zero, $\sum \Delta V = 0$. This is \textbf{conservation of energy}: a charge that goes around a loop returns to the same potential.
+\end{keybox}
+
+Signs for the loop rule, walking around the loop in whatever direction you choose:
+\begin{itemize}
+\item Crossing a resistor \emph{with} the assumed current: $\Delta V = -IR$ (current flows downhill). Against it: $+IR$.
+\item Crossing a battery from its $-$ terminal to its $+$ terminal: $\Delta V = +\varepsilon$. From $+$ to $-$: $-\varepsilon$.
+\end{itemize}
+
+\textbf{Method.} (1) Give each branch a current with a guessed direction. (2) Write junction equations. (3) Write loop equations until you have as many equations as unknowns. (4) Solve. A negative answer just means that current flows opposite to your guess.
+
+\sitefig{kirchhoff}
+
+\begin{exbox}
+\textbf{Problem.} Three branches connect a top junction to a bottom junction. Left branch: a 12 V battery ($+$ terminal up) and $R_1 = 2.0\ \Omega$. Middle branch: $R_2 = 4.0\ \Omega$. Right branch: a 6.0 V battery ($+$ terminal up) and $R_3 = 2.0\ \Omega$. Find the current in each branch.
+
+\textbf{Solution.} Guess $I_1$ and $I_3$ flowing up through the battery branches and $I_2$ flowing down through the middle. Junction: $I_1 + I_3 = I_2$. Left loop (up through the 12 V battery, down through $R_2$): $12 - 2I_1 - 4I_2 = 0$. Right loop: $6 - 2I_3 - 4I_2 = 0$. So $I_1 = 6 - 2I_2$ and $I_3 = 3 - 2I_2$; substituting into the junction rule, $9 - 4I_2 = I_2$, so $I_2 = 1.8$ A. Then $I_1 = 2.4$ A and $I_3 = -0.6$ A. The minus sign means 0.6 A actually flows \emph{down} through the 6 V battery, into its $+$ terminal: the 12 V battery is charging it.
+\end{exbox}
+
+\begin{recallbox}
+\begin{enumerate}[nosep]
+\item Derive the series and parallel formulas from ``same current'' and ``same voltage.''
+\item Why is a parallel combination smaller than its smallest resistor? Why are houses wired in parallel?
+\item Solve the A--B--C bulb puzzle from memory, including what happens when C is removed.
+\item State Kirchhoff's rules and the conservation law behind each. Give the sign rules for resistors and batteries.
+\item What does a negative current in your answer mean?
+\end{enumerate}
+\end{recallbox}
+
+\begin{quizbox}
+\q{Three 6 $\Omega$ resistors are connected in parallel. What is their equivalent resistance?}
+\mc{2 $\Omega$}{3 $\Omega$}{6 $\Omega$}{18 $\Omega$}
+\key{W}{$R/n = 6/3 = 2\ \Omega$.}
+\q{Kirchhoff's junction rule is a consequence of the conservation of:}
+\mc{Energy}{Charge}{Momentum}{Mass}
+\key{X}{Charge can't pile up at a junction, so what flows in must flow out.}
+\q{Identical bulbs B and C are in parallel, and the pair is in series with identical bulb A. Which bulb is brightest?}
+\mc{A}{B}{C}{All are equally bright}
+\key{W}{A carries the full current, twice that of B or C, so it has 4 times their power.}
+\q{In the same circuit, bulb C is unscrewed. Bulb B becomes:}
+\mc{Brighter}{Dimmer}{No different}{Dark}
+\key{W}{B's current rises from $V/3R$ to $V/2R$.}
+\q{A 4 $\Omega$ and a 12 $\Omega$ resistor are connected in parallel. What is the equivalent resistance, in ohms?}\sa
+\key{3 $\Omega$}{Product over sum: $48/16 = 3\ \Omega$.}
+\end{quizbox}
+
+\probpage{Problems 4--6: Combining resistors and Kirchhoff's rules}
+
+\begin{example}{Example 4 \textperiodcentered{} Calculation}
+$R_1 = 4.0\ \Omega$ is in series with the parallel combination of $R_2 = 6.0\ \Omega$ and $R_3 = 3.0\ \Omega$, across a 12 V battery. Find (a) the equivalent resistance, (b) the battery current, and (c) the current through $R_3$.
+\level{1}
+\hint{The parallel pair is $6\cdot3/(6+3) = 2\ \Omega$.}
+\hint{Find the voltage across the parallel pair, then $I_3 = V/R_3$.}
+\numans[(a) $R_{\text{eq}}$]{6.0}{$\Omega$}
+\numans[(b) battery current]{2.0}{A}
+\numans[(c) current in $R_3$]{1.333}{A}
+\end{example}
+\vfill
+\begin{example}{Example 5 \textperiodcentered{} Calculation}
+A 9.0 V battery drives a 2.0 k$\Omega$ and a 1.0 k$\Omega$ resistor in series. (a) What is the voltage across the 1.0 k$\Omega$ resistor? (b) A 1.0 k$\Omega$ load is then connected in parallel with that resistor. What is the voltage across it now?
+\level{2}
+\hint{A voltage divider splits $V$ in proportion to resistance.}
+\hint{With the load, the bottom part becomes $1.0 \parallel 1.0 = 0.5$ k$\Omega$.}
+\numans[(a) voltage]{3.0}{V}
+\numans[(b) voltage with load]{1.8}{V}
+\end{example}
+\vfill
+\begin{example}{Example 6 \textperiodcentered{} Calculation}
+Three branches connect a top and a bottom junction. Left: a 10.0 V battery ($+$ up) with $R_1 = 1.0\ \Omega$. Middle: $R_2 = 5.0\ \Omega$. Right: a 4.0 V battery ($+$ up) with $R_3 = 2.0\ \Omega$. Find (a) the current through $R_2$ and (b) the size of the current through the 4.0 V battery. Is that battery charging or discharging?
+\level{3}
+\hint{Call the top junction's potential $V$ (bottom $= 0$). Each branch current is (battery emf $- V$)/resistance, and the middle current is $V/R_2$.}
+\hint{Junction rule: $(10 - V)/1 + (4 - V)/2 = V/5$.}
+\numans[(a) current in $R_2$]{1.412}{A}
+\numans[(b) current in the 4.0 V battery]{1.529}{A}
+\end{example}
+\vfill
+
+\solpage{Solutions 4--6}
+\begin{solbox}{Solution 4}
+(a) Parallel pair: $2.0\ \Omega$, so $R_{\text{eq}} = 4.0 + 2.0 = 6.0\ \Omega$. (b) $I = 12/6.0 = 2.0$ A. (c) The pair has $(2.0\text{ A})(2.0\ \Omega) = 4.0$ V across it, so $I_3 = 4.0/3.0 = 1.3$ A (and $I_2 = 0.67$ A; they add to 2.0 A).
+\ans{(a) 6.0 $\Omega$; (b) 2.0 A; (c) 1.3 A}
+\end{solbox}
+\begin{solbox}{Solution 5}
+(a) $V = 9.0\times\dfrac{1.0}{3.0} = 3.0$ V. (b) The bottom section is now 0.50 k$\Omega$, so $V = 9.0\times\dfrac{0.50}{2.5} = 1.8$ V. Connecting a load to a divider pulls its voltage down; that is why a voltmeter needs a very high resistance.
+\ans{(a) 3.0 V; (b) 1.8 V}
+\end{solbox}
+\begin{solbox}{Solution 6}
+With the top junction at potential $V$: $\dfrac{10 - V}{1} + \dfrac{4 - V}{2} = \dfrac{V}{5}$. Multiply by 10: $100 - 10V + 20 - 5V = 2V$, so $V = 120/17 = 7.06$ V. (a) $I_2 = 7.06/5.0 = 1.41$ A. (b) $I_3 = (4 - 7.06)/2 = -1.53$ A: 1.53 A flows \emph{into} the 4.0 V battery's $+$ terminal, so it is being \textbf{charged}. (Check: $I_1 = 10 - 7.06 = 2.94$ A $= 1.41 + 1.53$.)
+\ans{(a) 1.41 A; (b) 1.53 A, charging}
+\end{solbox}
+\vfill
+
+%==========================================================
+\newpage
+\section{EMF, internal resistance, and meters}
+
+\begin{readfor}
+\begin{itemize}[nosep]
+\item Why does a battery's terminal voltage drop when it delivers current?
+\item What load gets the most power from a battery?
+\item How are ammeters and voltmeters connected, and what should their resistances be?
+\end{itemize}
+\end{readfor}
+
+\subsection{EMF and internal resistance}
+A battery uses chemical energy to push charge from its $-$ terminal to its $+$ terminal. The energy it gives each coulomb is its \term{electromotive force} or \term{emf}, $\varepsilon$, measured in volts. (Despite the name, it is not a force.) A real battery also has \term{internal resistance} $r$, so some voltage is lost inside it whenever current flows.
+
+\begin{keybox}[Terminal voltage]
+\[ V_{\text{terminal}} = \varepsilon - Ir \qquad\qquad I = \frac{\varepsilon}{R + r} \]
+\begin{tabular}{@{}ll}
+$\varepsilon$ & emf (the voltage with no current flowing)\\
+$r$ & internal resistance; $R$ = external load
+\end{tabular}
+\end{keybox}
+
+\textbf{What it says.}
+\begin{itemize}
+\item With no current, a voltmeter reads the full emf. The more current you draw, the lower the terminal voltage. That's why a car's headlights dim while the starter motor runs.
+\item A \textbf{short circuit} ($R = 0$) draws the largest possible current, $\varepsilon/r$, and dumps all the power inside the battery as heat.
+\item \textbf{Maximum power transfer}: the power to the load, $P = \dfrac{\varepsilon^2R}{(R+r)^2}$, is largest when $R = r$ (set $dP/dR = 0$). Then $P_{\max} = \varepsilon^2/4r$, and the efficiency is only 50\%.
+\end{itemize}
+
+\subsection{Meters}
+\begin{itemize}
+\item An \term{ammeter} measures current, so it goes \textbf{in series}, in the current's path. Ideally it has \textbf{zero resistance}, so it doesn't change the current.
+\item A \term{voltmeter} measures potential difference, so it goes \textbf{in parallel}, across the element. Ideally it has \textbf{infinite resistance}, so it draws no current.
+\item A \term{galvanometer} is the sensitive coil inside an analog meter. A small \term{shunt} resistor in parallel turns it into an ammeter; a large resistor in series turns it into a voltmeter.
+\item A \term{Wheatstone bridge} compares resistances. When it is balanced (no current through the middle galvanometer), $R_1/R_2 = R_3/R_4$.
+\end{itemize}
+
+\begin{tipbox}
+\begin{itemize}
+\item The reciprocal of resistance is \term{conductance}, measured in \term{siemens} (S $= 1/\Omega$; the older name is the ``mho'').
+\item An ammeter wired in parallel by mistake acts like a short circuit. A voltmeter wired in series makes the current almost zero.
+\end{itemize}
+\end{tipbox}
+
+\begin{recallbox}
+\begin{enumerate}[nosep]
+\item What is emf, and why isn't it a force? Write the terminal voltage formula. When does it equal the emf?
+\item What happens in a short circuit?
+\item State the maximum power transfer condition and the efficiency there. How do you prove it?
+\item How is each meter connected, and what is its ideal resistance? How is a galvanometer converted to each?
+\item What is the balance condition of a Wheatstone bridge?
+\end{enumerate}
+\end{recallbox}
+
+\begin{quizbox}
+\q{An ideal voltmeter has a resistance of:}
+\mc{Zero}{Infinity}{The same as the circuit it measures}{One ohm}
+\key{X}{It must draw no current from the circuit.}
+\q{To measure the current through a resistor, an ammeter is connected:}
+\mc{In series with the resistor}{In parallel with the resistor}{Across the battery}{Between the resistor and ground only}
+\key{W}{The current has to pass through the meter.}
+\q{A 9.0 V battery with an internal resistance of 0.50 $\Omega$ delivers 2.0 A. What is its terminal voltage, in volts?}\sa
+\key{8.0 V}{$9.0 - (2.0)(0.50) = 8.0$ V.}
+\q{The power delivered to a load by a battery is greatest when the load resistance equals:}
+\mc{Zero}{The battery's internal resistance}{Twice the internal resistance}{Infinity}
+\key{X}{Maximum power transfer: $R = r$.}
+\q{What is the SI unit of electrical conductance?}\sa
+\key{Siemens}{$1\text{ S} = 1\ \Omega^{-1}$.}
+\accept{S; mho; mhos}
+\end{quizbox}
+
+\probpage{Problems 7--9: EMF and meters}
+
+\begin{example}{Example 7 \textperiodcentered{} Calculation}
+A battery reads 12.6 V with nothing connected. With a 2.0 $\Omega$ load, its terminal voltage is 12.0 V. Find (a) the current and (b) the internal resistance.
+\level{1}
+\hint{The load has 12.0 V across it, so $I = 12.0/2.0$.}
+\hint{The missing 0.6 V is lost inside: $Ir = 0.6$ V.}
+\numans[(a) current]{6.0}{A}
+\numans[(b) internal resistance]{0.10}{$\Omega$}
+\end{example}
+\vfill
+\begin{example}{Example 8 \textperiodcentered{} Calculation}
+A 6.0 V source has an internal resistance of 1.5 $\Omega$. (a) What load resistance gets the most power, and (b) how much power is that?
+\level{3}
+\hint{$P(R) = \varepsilon^2R/(R+r)^2$. Set $dP/dR = 0$.}
+\numans[(a) load resistance]{1.5}{$\Omega$}
+\numans[(b) maximum power]{6.0}{W}
+\end{example}
+\vfill
+\begin{example}{Example 9 \textperiodcentered{} Calculation}
+A galvanometer reads full scale at 1.0 mA and has a coil resistance of 50 $\Omega$. (a) What series resistance turns it into a 0--10 V voltmeter? (b) What shunt resistance turns it into a 0--1.0 A ammeter?
+\level{2}
+\hint{(a) At full scale, 1.0 mA must flow when 10 V is across the meter: $R_{\text{total}} = 10/0.001$.}
+\hint{(b) At full scale the coil carries 1.0 mA with $0.050$ V across it; the shunt carries the other 0.999 A at the same voltage.}
+\numans[(a) series resistance]{9950}{$\Omega$}
+\numans[(b) shunt resistance]{0.0501}{$\Omega$}
+\end{example}
+\vfill
+
+\solpage{Solutions 7--9}
+\begin{solbox}{Solution 7}
+(a) $I = 12.0/2.0 = 6.0$ A. (b) $\varepsilon - V = Ir$: $0.6 = 6.0\,r$, so $r = 0.10\ \Omega$.
+\ans{(a) 6.0 A; (b) 0.10 $\Omega$}
+\end{solbox}
+\begin{solbox}{Solution 8}
+$\dfrac{dP}{dR} = \varepsilon^2\dfrac{(R+r)^2 - 2R(R+r)}{(R+r)^4} = 0 \Rightarrow R + r = 2R \Rightarrow R = r = 1.5\ \Omega$. Then $P = \varepsilon^2/4r = 36/6.0 = 6.0$ W. The battery wastes another 6.0 W inside itself.
+\ans{(a) 1.5 $\Omega$; (b) 6.0 W}
+\end{solbox}
+\begin{solbox}{Solution 9}
+(a) $R_{\text{total}} = 10/(1.0\times10^{-3}) = 10{,}000\ \Omega$, so the series resistor is $10{,}000 - 50 = 9950\ \Omega$. (b) Coil voltage at full scale: $(1.0\times10^{-3})(50) = 0.050$ V. The shunt carries $0.999$ A, so $R_{\text{sh}} = 0.050/0.999 = 0.050\ \Omega$. Voltmeters get huge resistances and ammeters tiny ones, as they should.
+\ans{(a) 9950 $\Omega$; (b) 0.050 $\Omega$}
+\end{solbox}
+\vfill
+
+%==========================================================
+\newpage
+\section{RC circuits}
+
+\begin{readfor}
+\begin{itemize}[nosep]
+\item How does a capacitor behave just after a switch closes, and long afterward?
+\item Where does the exponential come from, and what is the time constant?
+\item How much of a battery's energy ends up in the capacitor it charges?
+\end{itemize}
+\end{readfor}
+
+\subsection{Charging}
+Put an uncharged capacitor $C$, a resistor $R$, and a battery $\varepsilon$ in series, and close the switch at $t = 0$. The loop rule holds at every instant: $\varepsilon - IR - q/C = 0$. Since the current is what fills the capacitor, $I = dq/dt$:
+\[ R\frac{dq}{dt} = \varepsilon - \frac{q}{C} \quad\Longrightarrow\quad \frac{dq}{C\varepsilon - q} = \frac{dt}{RC}. \]
+Integrating from $q = 0$ at $t = 0$ gives $-\ln\!\left(1 - \dfrac{q}{C\varepsilon}\right) = \dfrac{t}{RC}$, which solves to the results below. Discharging works the same way with $\varepsilon = 0$.
+
+\begin{keybox}[RC circuits]
+\[ \text{Charging: } q(t) = C\varepsilon\left(1 - e^{-t/RC}\right) \qquad I(t) = \frac{\varepsilon}{R}\,e^{-t/RC} \]
+\[ \text{Discharging: } q(t) = Q_0\,e^{-t/RC} \qquad I(t) = \frac{Q_0}{RC}\,e^{-t/RC} \qquad\qquad \tau = RC \]
+$\tau$ is the \term{time constant}, in seconds ($\Omega\cdot$F $=$ s).
+\end{keybox}
+
+\textbf{What it says.}
+\begin{itemize}
+\item At $t = 0$ the capacitor is empty, so there is no voltage across it: it acts like a \textbf{plain wire}. The full $\varepsilon$ sits across $R$, and the current starts at its maximum, $\varepsilon/R$.
+\item As charge builds up, the capacitor's voltage $q/C$ pushes back, the current falls, and charging slows down.
+\item After a long time ($t \gg RC$) no current flows: the capacitor acts like an \textbf{open switch}, with $V_C = \varepsilon$.
+\item After one time constant the capacitor has $1 - e^{-1} \approx \mathbf{63\%}$ of its final charge; after $5\tau$, over 99\%. Discharging, \textbf{37\%} remains after one $\tau$.
+\item \textbf{Energy}: the battery supplies $Q\varepsilon = C\varepsilon^2$, but the capacitor stores only $\tfrac12C\varepsilon^2$. Exactly half is turned into heat in the resistor, whatever the value of $R$.
+\end{itemize}
+
+\widget{rc}
+
+\subsection{The two snapshots}
+Most capacitor-in-a-circuit questions need only two snapshots: \textbf{just after} a switch closes (an uncharged capacitor is a wire) and \textbf{long after} (a charged capacitor is a break, and its branch carries no current).
+
+\begin{exbox}
+\textbf{Problem.} A 12 V battery, a switch, and $R_1 = 4.0\ \Omega$ are in series with a parallel pair: $R_2 = 2.0\ \Omega$ in parallel with an uncharged 5.0 $\mu$F capacitor. Find the battery current (a) just after the switch closes and (b) long afterward. (c) What is the final charge on the capacitor?
+
+\textbf{Solution.} (a) The empty capacitor acts like a wire and shorts out $R_2$: $I = 12/4.0 = 3.0$ A. (b) Long after, no current goes through the capacitor's branch: $I = 12/(4.0 + 2.0) = 2.0$ A. (c) The capacitor has the same voltage as $R_2$: $(2.0\text{ A})(2.0\ \Omega) = 4.0$ V, so $Q = CV = 20\ \mu$C.
+\end{exbox}
+
+\begin{recallbox}
+\begin{enumerate}[nosep]
+\item Write the loop equation for a charging RC circuit and solve it for $q(t)$.
+\item What are the units of $RC$? What fraction of the final charge is reached at $t = \tau$ and $t = 5\tau$?
+\item How does an uncharged capacitor act just after a switch closes? A fully charged one?
+\item Where does half of the battery's energy go during charging?
+\end{enumerate}
+\end{recallbox}
+
+\begin{quizbox}
+\q{What is the time constant of an RC circuit with $R = 2.0$ k$\Omega$ and $C = 50\ \mu$F?}
+\mc{0.01 s}{0.1 s}{1 s}{100 s}
+\key{X}{$(2000)(50\times10^{-6}) = 0.10$ s.}
+\q{Immediately after the switch closes, an uncharged capacitor in a DC circuit behaves like:}
+\mc{An open circuit}{A wire}{A battery}{A very large resistor}
+\key{X}{With no charge it has no voltage across it.}
+\q{After one time constant of discharging, the fraction of the original charge remaining is closest to:}
+\mc{0.37}{0.50}{0.63}{0.86}
+\key{W}{$e^{-1} = 0.37$.}
+\q{When a battery charges a capacitor through a resistor, what fraction of the energy supplied by the battery ends up stored in the capacitor?}\sa
+\key{One half}{The battery supplies $C\varepsilon^2$; the capacitor stores $\tfrac12 C\varepsilon^2$.}
+\accept{half; 1/2; 0.5; 50 percent}
+\end{quizbox}
+
+\probpage{Problems 10--12: RC circuits}
+
+\begin{example}{Example 10 \textperiodcentered{} Calculation}
+A 100 k$\Omega$ resistor and an uncharged 10 $\mu$F capacitor are connected to a 9.0 V battery at $t = 0$. Find (a) the time constant, (b) the charge at $t = 2.0$ s, and (c) the current at $t = 2.0$ s.
+\level{2}
+\hint{$\tau = RC$. Then $q = C\varepsilon(1 - e^{-t/\tau})$ and $I = (\varepsilon/R)e^{-t/\tau}$.}
+\numans[(a) time constant]{1.0}{s}
+\numans[(b) charge]{77.8}{$\mu$C}
+\numans[(c) current]{12.2}{$\mu$A}
+\end{example}
+\vfill
+\begin{example}{Example 11 \textperiodcentered{} Calculation}
+A charged capacitor starts discharging through a resistor. After how many time constants has its stored energy fallen to half of the initial value?
+\level{3}
+\hint{$U = q^2/2C$, so $U \propto e^{-2t/\tau}$.}
+\numans[time, in units of $\tau$]{0.347}{$\tau$}
+\end{example}
+\vfill
+\begin{example}{Example 12 \textperiodcentered{} Calculation}
+A 2.0 $\mu$F capacitor is charged from zero to 100 V through a resistor. By integrating $I^2R$ over time, find the energy turned into heat in the resistor.
+\level{3}
+\hint{$I = (\varepsilon/R)e^{-t/RC}$, so $I^2R = (\varepsilon^2/R)e^{-2t/RC}$. Integrate from 0 to $\infty$.}
+\numans[heat]{0.010}{J}
+\end{example}
+\vfill
+
+\solpage{Solutions 10--12}
+\begin{solbox}{Solution 10}
+(a) $\tau = (1.0\times10^5)(1.0\times10^{-5}) = 1.0$ s. (b) $q = (10\ \mu\text{F})(9.0\text{ V})(1 - e^{-2}) = 90(0.865) = 78\ \mu$C. (c) $I = (9.0/10^5)e^{-2} = (90\ \mu\text{A})(0.135) = 12\ \mu$A.
+\ans{(a) 1.0 s; (b) 78 $\mu$C; (c) 12 $\mu$A}
+\end{solbox}
+\begin{solbox}{Solution 11}
+$U = \dfrac{q^2}{2C} = U_0e^{-2t/\tau}$. Setting this to $U_0/2$: $e^{-2t/\tau} = \tfrac12 \Rightarrow t = \tfrac12\tau\ln2 = 0.35\tau$. The energy drains twice as fast as the charge.
+\ans{$t = \tfrac12\tau\ln 2 \approx 0.35\,\tau$}
+\end{solbox}
+\begin{solbox}{Solution 12}
+\[ \int_0^\infty \frac{\varepsilon^2}{R}e^{-2t/RC}\,dt = \frac{\varepsilon^2}{R}\cdot\frac{RC}{2} = \tfrac12C\varepsilon^2 = \tfrac12(2.0\times10^{-6})(100)^2 = 0.010\text{ J}. \]
+$R$ cancels, so the heat is always equal to the energy stored, $\tfrac12C\varepsilon^2$.
+\ans{0.010 J}
+\end{solbox}
+\vfill
+
+%==========================================================
+\newpage
+\section{Real circuits and names to know}
+
+\begin{readfor}
+\begin{itemize}[nosep]
+\item What are the household voltage and frequency, and what is rms?
+\item What protects a circuit, and what makes a shock dangerous?
+\item Who did what in the history of electricity?
+\end{itemize}
+\end{readfor}
+
+\subsection{Alternating current}
+Power plants and wall outlets supply \term{alternating current} (AC): the voltage swings back and forth sinusoidally. In the US, outlets supply \textbf{120 V at 60 Hz}; in Europe, 230 V at 50 Hz. The quoted 120 V is the \term{root-mean-square} (rms) value, the steady DC voltage that would deliver the same average power:
+\[ V_{\text{rms}} = \frac{V_{\text{peak}}}{\sqrt2}, \qquad I_{\text{rms}} = \frac{I_{\text{peak}}}{\sqrt2}, \qquad P_{\text{avg}} = I_{\text{rms}}V_{\text{rms}}. \]
+So a US outlet actually peaks at about $120\sqrt2 \approx 170$ V. AC won the ``War of the Currents'' (Thomas Edison's DC against Nikola Tesla and George Westinghouse's AC) because \term{transformers} can step AC voltage up for efficient long-distance transmission and back down for homes. Transformers do not work with DC.
+
+\begin{tipbox}[Rapid-fire facts]
+\begin{itemize}
+\item \textbf{Alessandro Volta} (1800): the voltaic pile, the first battery, made of zinc and copper discs separated by brine-soaked cardboard. \textbf{Luigi Galvani}: ``animal electricity'' from twitching frog legs.
+\item \textbf{Georg Ohm} (1827): $V = IR$. \textbf{Gustav Kirchhoff} (1845): circuit rules (he also co-founded spectroscopy). \textbf{Andr\'e-Marie Amp\`ere}: the ampere.
+\item \textbf{Fuses} melt and \textbf{circuit breakers} trip when current is too high. A \textbf{GFCI} (ground-fault circuit interrupter) trips when a few milliamps leak to ground, for example through a person in a bathtub.
+\item Shock danger depends on \textbf{current}, not voltage alone: about 1 mA can be felt, 10--20 mA can stop you letting go, and about 100 mA through the heart can cause fibrillation.
+\item \textbf{Superconductivity}: Kamerlingh Onnes (1911, mercury). High-temperature cuprate superconductors (Bednorz and M\"uller, 1986) work above 77 K, so liquid nitrogen can cool them. The \term{Meissner effect}: a superconductor expels magnetic fields, which makes magnets levitate above it.
+\item The \textbf{transistor} was invented at Bell Labs in 1947 by Bardeen, Brattain, and Shockley (Nobel 1956). A \textbf{diode} lets current flow only one way; an LED is a diode that emits light.
+\item Resistor color code, digits 0--9: black, brown, red, orange, yellow, green, blue, violet, gray, white.
+\end{itemize}
+\end{tipbox}
+
+\begin{recallbox}
+\begin{enumerate}[nosep]
+\item What are US household voltage and frequency? What is the peak voltage, and why?
+\item Why did AC win the War of the Currents?
+\item What do a fuse, a breaker, and a GFCI each do? What actually makes a shock dangerous?
+\item Match Volta, Galvani, Ohm, Kirchhoff, Onnes, and Bardeen--Brattain--Shockley to their work.
+\end{enumerate}
+\end{recallbox}
+
+\begin{quizbox}
+\q{Standard US household outlets supply:}
+\mc{120 V at 50 Hz}{120 V at 60 Hz}{230 V at 50 Hz}{240 V at 60 Hz}
+\key{X}{120 V rms at 60 Hz.}
+\q{Who built the first electric battery, in 1800?}\sa
+\key{Alessandro Volta}{The voltaic pile: stacked zinc and copper discs separated by brine-soaked cardboard.}
+\accept{Volta}
+\q{Which device cuts off a circuit when it senses current leaking to ground?}
+\mc{Fuse}{Ground-fault circuit interrupter}{Transformer}{Rectifier}
+\key{X}{A GFCI compares the current going out and coming back; a few mA of difference trips it.}
+\q{In the resistor color code, which color stands for the digit 4?}\sa
+\key{Yellow}{Black 0, brown 1, red 2, orange 3, yellow 4.}
+\q{The expulsion of magnetic fields from a superconductor is called the:}\sa
+\key{Meissner effect}{Discovered by Walther Meissner and Robert Ochsenfeld in 1933.}
+\accept{Meissner; Meissner-Ochsenfeld effect}
+\q{The peak voltage of a 120 V rms household outlet is closest to:}
+\mc{85 V}{120 V}{170 V}{240 V}
+\key{Y}{$120\sqrt2 \approx 170$ V.}
+\end{quizbox}
+
+%==========================================================
+\newpage
+\section{Summary sheet}
+This page is your notes. Reread it and your starred items before the competition.
+
+\begin{summarybox}[DC circuits summary]
+\small
+\textbf{Current \& resistance}
+\begin{itemize}[nosep]
+\item $I = dQ/dt$ (A = C/s); $I = nqAv_d$; drift $\sim$0.1 mm/s, but the field travels near $c$. Conventional current $+ \to -$; electrons go the other way.
+\item $R = V/I$; $R = \rho L/A$ ($\rho$ in $\Omega\cdot$m). Stretch to $2L$ at fixed volume: $4R$. Silver best, then copper. Metals: $\rho$ rises with $T$; semiconductors: falls.
+\item Ohm's law $V = IR$ (ohmic materials). Superconductors: $R = 0$ (Onnes 1911).
+\item $P = IV = I^2R = V^2/R$. Series (same $I$): bigger $R$ hotter. Parallel (same $V$): smaller $R$ hotter. 1 kWh $= 3.6$ MJ.
+\end{itemize}
+\textbf{Combining \& Kirchhoff}
+\begin{itemize}[nosep]
+\item Series: $R_1 + R_2$. Parallel: $1/R = \sum 1/R_i$; two: product/sum; $n$ equal: $R/n$. Opposite of capacitors.
+\item Houses in parallel. A in series with B$\parallel$C: A brightest ($4\times$); remove C: A dims, B brightens.
+\item Junction (charge): $\sum I_{\text{in}} = \sum I_{\text{out}}$. Loop (energy): $\sum\Delta V = 0$. With current $-IR$; battery $- \to +$: $+\varepsilon$. Negative answer = opposite direction.
+\end{itemize}
+\textbf{EMF \& meters}
+\begin{itemize}[nosep]
+\item $V_t = \varepsilon - Ir$; $I = \varepsilon/(R+r)$; short circuit $\varepsilon/r$. Max power at $R = r$: $\varepsilon^2/4r$, 50\% efficient.
+\item Ammeter: series, $R \approx 0$ (galvanometer + small shunt). Voltmeter: parallel, $R \approx \infty$ (galvanometer + big series $R$). Wheatstone balance $R_1/R_2 = R_3/R_4$. Conductance in siemens.
+\end{itemize}
+\textbf{RC circuits}
+\begin{itemize}[nosep]
+\item $\tau = RC$. Charge: $q = C\varepsilon(1 - e^{-t/\tau})$, $I = (\varepsilon/R)e^{-t/\tau}$. Discharge: $q = Q_0e^{-t/\tau}$.
+\item $t = \tau$: 63\% charged / 37\% left; $5\tau$: done. Just after closing: empty $C$ = wire. Long after: $C$ = open.
+\item Charging wastes exactly half the battery's energy in $R$. Energy drains as $e^{-2t/\tau}$.
+\end{itemize}
+\textbf{Real circuits \& people}
+\begin{itemize}[nosep]
+\item US: 120 V rms, 60 Hz; peak $= \sqrt2\times$ rms $\approx$ 170 V. AC won (transformers). Fuse/breaker: overcurrent; GFCI: leakage. $\sim$100 mA through the heart is deadly.
+\item Volta (pile, 1800), Galvani (frog legs), Ohm (1827), Kirchhoff (1845), Edison vs.\ Tesla/Westinghouse, Onnes (1911), Meissner effect, transistor (Bell Labs 1947). Color code: yellow = 4.
+\end{itemize}
+\end{summarybox}
+
+\newpage
+\section{Final quiz}
+Mixed and timed: aim for 7 minutes. Short-answer questions need an exact term or number.
+
+\begin{quizbox}[Final quiz]
+\setcounter{qn}{0}
+\q{What is the SI unit of electric current?}\sa
+\key{Ampere}{1 A = 1 C/s.}
+\accept{amp; amps; amperes; A}
+\q{Two identical resistors in series have an equivalent resistance of 20 $\Omega$. What is their equivalent resistance in parallel?}
+\mc{5 $\Omega$}{10 $\Omega$}{20 $\Omega$}{40 $\Omega$}
+\key{W}{Each is 10 $\Omega$; in parallel, $10/2 = 5\ \Omega$.}
+\q{A 60 W bulb runs for 50 hours. How much energy does it use, in kilowatt-hours?}\sa
+\key{3 kWh}{$0.060\text{ kW}\times50\text{ h} = 3.0$ kWh.}
+\q{Which quantity is the same for every resistor connected in parallel?}
+\mc{Current}{Voltage}{Power}{Resistance}
+\key{X}{They all connect across the same two points.}
+\q{Kirchhoff's loop rule expresses conservation of:}
+\mc{Charge}{Momentum}{Energy}{Current}
+\key{Y}{The potential returns to its starting value around a loop.}
+\q{A wire's diameter is doubled while its length stays the same. Its resistance is multiplied by:}
+\mc{1/4}{1/2}{2}{4}
+\key{W}{Area goes up by 4.}
+\q{What is the time constant, in seconds, of a 1.0 M$\Omega$ resistor in series with a 2.0 $\mu$F capacitor?}\sa
+\key{2 s}{$(10^6)(2\times10^{-6}) = 2.0$ s.}
+\q{Long after a switch is closed in a DC circuit, a fully charged capacitor behaves like:}
+\mc{A wire}{An open circuit}{A resistor equal to $R$}{A battery of emf zero}
+\key{X}{No current flows into a full capacitor.}
+\q{A battery has emf 1.5 V and internal resistance 0.20 $\Omega$. What is the short-circuit current, in amperes?}\sa
+\key{7.5 A}{$\varepsilon/r = 1.5/0.20 = 7.5$ A.}
+\q{Two resistors, 3 $\Omega$ and 6 $\Omega$, are in series with a battery. Which dissipates more power?}
+\mc{The 3 $\Omega$ resistor}{The 6 $\Omega$ resistor}{Both the same}{Neither dissipates power}
+\key{X}{Same current, so $P = I^2R$ is larger for the larger $R$.}
+\q{An ideal ammeter has a resistance of:}
+\mc{Zero}{Infinity}{One ohm}{One megohm}
+\key{W}{It must not reduce the current it measures.}
+\q{Who formulated the junction and loop rules for circuits in 1845?}\sa
+\key{Gustav Kirchhoff}{He was a student when he published them.}
+\accept{Kirchhoff}
+\q{What metal has the lowest resistivity at room temperature?}
+\mc{Copper}{Gold}{Aluminum}{Silver}
+\key{Z}{Silver, $1.6\times10^{-8}\ \Omega\cdot$m, just ahead of copper.}
+\q{After a capacitor has charged for one time constant, what percent of its final charge does it hold?}\sa
+\key{63\%}{$1 - e^{-1} = 0.632$.}
+\accept{63; 63 percent; 0.63}
+\q{Transformers are used in power distribution because they:}
+\mc{Convert AC to DC}{Change AC voltages up or down}{Store energy for peak demand}{Eliminate resistance in wires}
+\key{X}{High voltage for transmission, low voltage for homes.}
+\end{quizbox}
+
+\end{document}

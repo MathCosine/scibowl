@@ -27,6 +27,12 @@ function readCmd(s, i) {
   return [s[j] || '', j + 1];
 }
 
+// index of the closing $ for math opened at i (skips escaped \$)
+function mathEnd(s, i) {
+  for (let k = i + 1; k < s.length; k++) { if (s[k] === '\\') { k++; continue; } if (s[k] === '$') return k; }
+  return -1;
+}
+
 function skipWs(s, i) { while (i < s.length && /\s/.test(s[i])) i++; return i; }
 
 // Read a {...} group starting at or after i (whitespace allowed). Returns [content, next] or null.
@@ -123,7 +129,7 @@ export function parseBlocks(s) {
   while (i < s.length) {
     const c = s[i];
     if (c === '$') { // copy inline math verbatim so commands inside are not treated as blocks
-      const j = s.indexOf('$', i + 1); if (j < 0) throw new Error('Unclosed $ near ' + s.slice(i, i + 50));
+      const j = mathEnd(s, i); if (j < 0) throw new Error('Unclosed $ near ' + s.slice(i, i + 50));
       buf += s.slice(i, j + 1); i = j + 1; continue;
     }
     if (c !== '\\') { buf += c; i++; continue; }
@@ -185,7 +191,7 @@ export function inline(s) {
   while (i < s.length) {
     const c = s[i];
     if (c === '$') {
-      const j = s.indexOf('$', i + 1);
+      const j = mathEnd(s, i);
       if (j < 0) { warn('unclosed $ in: ' + s.slice(i, i + 40)); out += esc(s.slice(i)); break; }
       out += `<span class="m">${esc(s.slice(i + 1, j))}</span>`; i = j + 1; continue;
     }

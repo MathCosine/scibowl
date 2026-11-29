@@ -470,10 +470,19 @@ figure.fig figcaption { font: 400 13px/1.45 var(--sans); color: var(--ink-3); ma
 .wg .readout { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 10px; font-size: 13px; color: var(--ink-2); }
 .wg .readout b { font: 500 13px var(--mono); color: var(--ink); }
 .wg .seg { margin-top: 2px; }
-.wg text { font-family: var(--sans); fill: var(--ink-2); font-size: 11px; }
+.wg text { font-family: var(--sans); fill: var(--ink-2); font-size: 12.5px; }
 .wg .ax { stroke: var(--ink-3); stroke-width: 1; fill: none; }
 .wg .grid { stroke: var(--rule); stroke-width: 1; }
 .wg .curve { fill: none; stroke: var(--accent); stroke-width: 2; }
+.wg .cw { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+.wg .cd { fill: var(--ink); }
+.wg .ca { stroke: var(--accent); stroke-width: 1.4; }
+.wg .cah { fill: var(--accent); }
+.wg text.cl { font-size: 16px; fill: var(--ink-2); }
+.wg text.cl.b { font-weight: 600; fill: var(--ink); }
+.wg text.acc { fill: var(--accent); font-style: italic; }
+.wg.circuit { padding: 16px 12px 8px; }
+.wg .plot { margin-top: 8px; }
 
 @media print {
   .header, .tabbar, .rail, .pager, .actions { display: none !important; }
