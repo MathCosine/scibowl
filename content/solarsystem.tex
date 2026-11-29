@@ -1,0 +1,584 @@
+\newcommand{\dayheader}{The Solar System}
+\input{sbstyle}
+
+\begin{document}
+
+\begin{tcolorbox}[colback=accent,colframe=accent,arc=2pt,left=10pt,top=8pt,bottom=8pt]
+\color{white}
+{\small EARTH \& SPACE \textperiodcentered{} ASTRONOMY II}\\[2pt]
+{\LARGE\bfseries The Solar System}\\[3pt]
+{\small The Sun \textperiodcentered{} Rocky planets \& the Moon \textperiodcentered{} Giant planets \& their moons \textperiodcentered{} Dwarf planets, asteroids \& comets \textperiodcentered{} Motions in the sky}
+\end{tcolorbox}
+
+\textbf{How to use this handout.}
+\begin{enumerate}[nosep]
+\item Read each section with the purple \textbf{Read to answer} questions in mind.
+\item Do the \textbf{Close and recall} box out loud, then the \textbf{Check yourself} questions.
+\item Work the \textbf{problems} before looking at the solutions. Star anything you miss.
+\end{enumerate}
+
+\textbf{Why this matters.} Solar system questions are the most common astronomy toss-ups in Science Bowl, and they are mostly ``which one'' questions: which planet rotates backward, which moon has a thick atmosphere, which mission landed where. The trick is to attach one or two vivid facts to every body. The calculations (Kepler's third law, synodic periods, inverse-square sunlight) build on the Gravitation and Stars handouts.
+
+%==========================================================
+\section{The Sun}
+
+\begin{readfor}
+\begin{itemize}[nosep]
+\item What are the Sun's layers, from the core out?
+\item What are sunspots, and what is the solar cycle?
+\item What is the solar wind, and where does the heliosphere end?
+\end{itemize}
+\end{readfor}
+
+The Sun holds 99.86\% of the solar system's mass. It is a G2V main-sequence star, 4.6 billion years old, about 109 Earth diameters across, fusing hydrogen into helium by the proton--proton chain (Stars handout).
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{7.2cm}}
+\toprule
+Layer & Temperature & Notes\\
+\midrule
+Core & 15 million K & fusion; inner quarter of the radius\\
+Radiative zone & 7--2 million K & photons random-walk outward for $\sim$100{,}000+ years\\
+Convective zone & $<$2 million K & boiling motion; outer 30\% of the radius\\
+\textbf{Photosphere} & $\sim$5800 K & the visible ``surface''; granulation; sunspots\\
+Chromosphere & $\sim$10{,}000 K & thin pinkish layer; spicules; prominences\\
+\textbf{Corona} & 1--3 million K & seen in total eclipses; source of the solar wind\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{What to remember.}
+\begin{itemize}
+\item The corona is \textbf{hundreds of times hotter} than the photosphere below it. Why is still an open question (the \term{coronal heating problem}); magnetic waves and tiny ``nanoflares'' are leading ideas.
+\item \term{Sunspots} are dark because they are cooler (about 4000 K) than their surroundings. Strong magnetic fields there block convection. Their number rises and falls in an \textbf{11-year solar cycle}; the magnetic polarity flips each cycle, so the full magnetic cycle is 22 years. Almost no sunspots appeared from 1645 to 1715, the \term{Maunder minimum}, during Europe's ``Little Ice Age.''
+\item \term{Solar flares} are sudden magnetic explosions; \term{coronal mass ejections} (CMEs) hurl billions of tonnes of plasma into space and can trigger geomagnetic storms and auroras on Earth.
+\item The \term{solar wind}, a stream of charged particles from the corona, blows a bubble in interstellar space, the \term{heliosphere}. Its edge, the \term{heliopause}, is about 120 AU out. Voyager 1 crossed it in 2012 and Voyager 2 in 2018.
+\item Sunlight at Earth delivers about 1361 W/m$^2$ above the atmosphere, the \term{solar constant}. NASA's Parker Solar Probe has flown closer to the Sun than any spacecraft, about 6 million km from its surface in 2024.
+\end{itemize}
+
+\begin{recallbox}
+\begin{enumerate}[nosep]
+\item List the Sun's layers from the core out, with temperatures.
+\item What is strange about the corona's temperature?
+\item Why are sunspots dark? How long is the sunspot cycle? What was the Maunder minimum?
+\item What are flares and CMEs? Where is the heliopause, and which spacecraft crossed it?
+\end{enumerate}
+\end{recallbox}
+
+\begin{quizbox}
+\q{Which layer of the Sun is visible as its ``surface''?}
+\mc{Corona}{Chromosphere}{Photosphere}{Convective zone}
+\key{Y}{The photosphere, at about 5800 K.}
+\q{About how long is the sunspot cycle, in years?}\sa
+\key{11 years}{The full magnetic cycle is 22 years.}
+\accept{11}
+\q{Sunspots appear dark because they are:}
+\mc{Holes through to the cooler interior}{Cooler than the surrounding photosphere}{Clouds of dust}{Shadows of the corona}
+\key{X}{About 4000 K versus 5800 K.}
+\q{The period from 1645 to 1715, when almost no sunspots were seen, is called the:}\sa
+\key{Maunder minimum}{Named for astronomer Edward Maunder.}
+\accept{Maunder}
+\q{Which part of the Sun has a temperature of 1--3 million kelvin?}
+\mc{Photosphere}{Chromosphere}{Corona}{Sunspots}
+\key{Y}{The coronal heating problem.}
+\end{quizbox}
+
+\probpage{Problems 1--2: The Sun}
+
+\begin{example}{Example 1 \textperiodcentered{} Calculation}
+How long does sunlight take to reach Earth (1.50$\times10^{11}$ m away)? Give your answer in minutes.
+\level{1}
+\hint{$t = d/c$.}
+\numans[travel time]{8.33}{min}
+\end{example}
+\vfill
+\begin{example}{Example 2 \textperiodcentered{} Calculation}
+The solar constant at Earth (1.00 AU) is 1361 W/m$^2$. What is it at Mars (1.52 AU) and at Jupiter (5.20 AU)?
+\level{1}
+\hint{Sunlight follows the inverse-square law: divide by $d^2$ in AU.}
+\numans[at Mars]{589}{W/m$^2$}
+\numans[at Jupiter]{50.3}{W/m$^2$}
+\end{example}
+\vfill
+
+\solpage{Solutions 1--2}
+\begin{solbox}{Solution 1}
+$t = (1.50\times10^{11})/(3.00\times10^8) = 500$ s $= 8.3$ minutes. We see the Sun as it was 8 minutes ago.
+\ans{about 8.3 minutes}
+\end{solbox}
+\begin{solbox}{Solution 2}
+Mars: $1361/1.52^2 = 589$ W/m$^2$. Jupiter: $1361/5.20^2 = 50$ W/m$^2$, about 4\% of what Earth gets. That's why Juno needed enormous solar panels.
+\ans{589 W/m$^2$; 50 W/m$^2$}
+\end{solbox}
+\vfill
+
+%==========================================================
+\newpage
+\section{The rocky planets and the Moon}
+
+\begin{readfor}
+\begin{itemize}[nosep]
+\item What is the one most important fact about each of Mercury, Venus, and Mars?
+\item Why is Venus hotter than Mercury?
+\item How did the Moon form, and why do we always see the same side?
+\end{itemize}
+\end{readfor}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{lcccl}
+\toprule
+Planet & Distance (AU) & Period & Diameter (Earth = 1) & Moons\\
+\midrule
+Mercury & 0.39 & 88 days & 0.38 & 0\\
+Venus & 0.72 & 225 days & 0.95 & 0\\
+Earth & 1.00 & 365 days & 1.00 & 1\\
+Mars & 1.52 & 687 days & 0.53 & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Mercury}
+The smallest planet and the closest to the Sun. It has almost no atmosphere, so temperatures swing from about 430$^\circ$C in the day to $-180^\circ$C at night. It rotates exactly 3 times for every 2 orbits (a \term{3:2 spin--orbit resonance}). Despite its size it has a large iron core and a magnetic field. Missions: Mariner 10, MESSENGER (orbited 2011--2015), and the European--Japanese BepiColombo.
+
+\subsection{Venus}
+Nearly Earth's twin in size, but a furnace. Its thick \textbf{carbon dioxide atmosphere} (surface pressure about 92 times Earth's) traps heat in a \term{runaway greenhouse effect}, making Venus the \textbf{hottest planet}, about 465$^\circ$C, hotter than Mercury despite being twice as far from the Sun. Its clouds are sulfuric acid. Venus rotates \textbf{backward} (\term{retrograde rotation}) and very slowly: its day (243 Earth days) is longer than its year (225 days). It is the brightest planet in our sky, called the morning or evening star. The Magellan orbiter mapped its surface by radar; the Soviet Venera landers sent the only photos from its surface.
+
+\subsection{Mars}
+The Red Planet's color comes from iron oxide (rust) in its dust. It has a thin CO$_2$ atmosphere (less than 1\% of Earth's pressure), polar caps of water ice and dry ice, and the solar system's largest volcano, \term{Olympus Mons} (about 22 km high), and largest canyon, \term{Valles Marineris} (as long as the US is wide). Its two small moons, \term{Phobos} and \term{Deimos}, are probably captured asteroids. Dry riverbeds and minerals that form in water show it was once wet. Rovers: Sojourner (1997), Spirit and Opportunity (2004), Curiosity (2012), and Perseverance (2021), which carried the Ingenuity helicopter, the first powered flight on another world.
+
+\subsection{The Moon}
+The Moon most likely formed from debris after a Mars-sized body (named \term{Theia}) struck the young Earth about 4.5 billion years ago: the \term{giant impact hypothesis}. It is \term{tidally locked}: it rotates once per orbit (27.3 days), so the same face always points at Earth. The dark \term{maria} (``seas'') are ancient lava plains of basalt; the bright highlands are older, cratered rock (anorthosite). Apollo 11 landed the first humans on July 20, 1969; six Apollo missions landed in all. The Moon is slowly receding, about 3.8 cm per year.
+
+\begin{recallbox}
+\begin{enumerate}[nosep]
+\item Give one signature fact each for Mercury, Venus, and Mars.
+\item Why is Venus hotter than Mercury? What is odd about Venus's rotation?
+\item Name Olympus Mons, Valles Marineris, Phobos, and Deimos. Which rovers landed when?
+\item How did the Moon form? Why do we see only one side? What are the maria?
+\end{enumerate}
+\end{recallbox}
+
+\begin{quizbox}
+\q{Which planet has the hottest average surface temperature?}
+\mc{Mercury}{Venus}{Mars}{Jupiter}
+\key{X}{Its thick CO$_2$ atmosphere traps heat.}
+\q{Which planet rotates in the retrograde direction and has a day longer than its year?}\sa
+\key{Venus}{243-day rotation, 225-day orbit.}
+\q{What is the name of the largest volcano in the solar system?}\sa
+\key{Olympus Mons}{On Mars, about 22 km high.}
+\accept{Olympus}
+\q{The dark, smooth regions of the Moon are made mostly of:}
+\mc{Ice}{Basalt}{Granite}{Iron}
+\key{X}{Ancient lava flows.}
+\q{Which planet is locked in a 3:2 spin--orbit resonance with the Sun?}
+\mc{Venus}{Earth}{Mercury}{Mars}
+\key{Y}{Three rotations every two orbits.}
+\q{What are the names of Mars's two moons?}\sa
+\key{Phobos and Deimos}{Greek for ``fear'' and ``dread.''}
+\accept{Phobos, Deimos; Deimos and Phobos; Phobos & Deimos}
+\end{quizbox}
+
+\probpage{Problems 3--4: Rocky worlds}
+
+\begin{example}{Example 3 \textperiodcentered{} Calculation}
+Use Kepler's third law ($T^2 = a^3$ in years and AU) to find Mars's orbital period from $a = 1.52$ AU, in days.
+\level{1}
+\hint{$T = 1.52^{3/2}$ years, then multiply by 365.25.}
+\numans[period]{684}{days}
+\end{example}
+\vfill
+\begin{example}{Example 4 \textperiodcentered{} Calculation}
+Radar signals sent from Earth bounce off Venus at its closest approach and return 276 s later. How far away is Venus, in AU? (1 AU $= 1.50\times10^{11}$ m)
+\level{2}
+\hint{The signal travels there and back: $d = ct/2$.}
+\numans[distance]{0.276}{AU}
+\end{example}
+\vfill
+
+\solpage{Solutions 3--4}
+\begin{solbox}{Solution 3}
+$T = 1.52^{1.5} = 1.874$ years $= 684$ days (the measured value is 687).
+\ans{about 685 days}
+\end{solbox}
+\begin{solbox}{Solution 4}
+$d = (3.00\times10^8)(276)/2 = 4.14\times10^{10}$ m $= 0.276$ AU, which matches $1 - 0.72 = 0.28$ AU. Radar ranging to Venus in the 1960s pinned down the length of the AU precisely.
+\ans{0.28 AU}
+\end{solbox}
+\vfill
+
+%==========================================================
+\newpage
+\section{The giant planets and their moons}
+
+\begin{readfor}
+\begin{itemize}[nosep]
+\item What distinguishes gas giants from ice giants?
+\item What are the four Galilean moons, and what is special about each?
+\item Which moons have atmospheres, oceans, or volcanoes?
+\end{itemize}
+\end{readfor}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{lcccl}
+\toprule
+Planet & Distance (AU) & Period (yr) & Diameter (Earth = 1) & Type\\
+\midrule
+Jupiter & 5.2 & 11.9 & 11.2 & gas giant\\
+Saturn & 9.5 & 29.5 & 9.4 & gas giant\\
+Uranus & 19.2 & 84 & 4.0 & ice giant\\
+Neptune & 30.1 & 165 & 3.9 & ice giant\\
+\bottomrule
+\end{tabular}
+\end{center}
+\term{Gas giants} (Jupiter, Saturn) are mostly hydrogen and helium. \term{Ice giants} (Uranus, Neptune) have more water, ammonia, and methane ``ices''; methane absorbs red light, giving them their blue color. All four have rings and many moons.
+
+\subsection{Jupiter}
+The largest planet, more massive than all the others combined. Its \term{Great Red Spot} is a storm larger than Earth that has been watched continuously since the 1830s. Jupiter has the strongest magnetic field of any planet and spins fastest (a 10-hour day), which flattens it visibly. In 1994 the fragments of Comet Shoemaker--Levy 9 slammed into it. Missions: Galileo (1995--2003), Juno (since 2016), and Europa Clipper (launched 2024).
+
+\textbf{The Galilean moons} (discovered by Galileo in 1610), in order from Jupiter:
+\begin{itemize}
+\item \textbf{Io}: the most \textbf{volcanically active} body in the solar system, heated by tidal flexing.
+\item \textbf{Europa}: an icy crust over a global \textbf{saltwater ocean}; a top target in the search for life.
+\item \textbf{Ganymede}: the \textbf{largest moon} in the solar system, bigger than Mercury, and the only moon with its own magnetic field.
+\item \textbf{Callisto}: the most heavily cratered object known; an ancient, inactive surface.
+\end{itemize}
+Memory aid, inner to outer: ``I Eat Green Carrots.''
+
+\subsection{Saturn}
+Famous for its bright \textbf{rings}, made of countless water-ice chunks from dust-sized to house-sized, only tens of meters thick. Saturn is the \textbf{least dense planet}, less dense than water. It has the most known moons of any planet (well over 200).
+\begin{itemize}
+\item \term{Titan}: the second-largest moon and the only one with a \textbf{thick atmosphere} (mostly nitrogen, denser than Earth's), with lakes and rain of liquid \textbf{methane and ethane}. The Huygens probe landed there in 2005; NASA's Dragonfly rotorcraft is planned to follow.
+\item \term{Enceladus}: a small icy moon that sprays water-vapor geysers from its south pole, fed by an underground ocean.
+\item The Cassini mission orbited Saturn from 2004 until it plunged into the planet in 2017.
+\end{itemize}
+
+\subsection{Uranus and Neptune}
+\begin{itemize}
+\item \textbf{Uranus} was the first planet discovered with a telescope, by \term{William Herschel} in 1781. It rotates on its side, with an axial tilt of about 98$^\circ$, probably from an ancient collision, so each pole gets 42 years of daylight. It also rotates retrograde. Its moons are named for Shakespeare and Pope characters (Titania, Oberon, Miranda).
+\item \textbf{Neptune} was the first planet found by mathematical prediction: Urbain Le Verrier (and John Couch Adams) computed its position from wobbles in Uranus's orbit, and Johann Galle found it in 1846. It has the \textbf{fastest winds} in the solar system, about 2000 km/h. Its largest moon, \term{Triton}, orbits \textbf{backward} (retrograde), so it is probably a captured Kuiper Belt object, and it has nitrogen geysers.
+\item \textbf{Voyager 2} is the only spacecraft to visit Uranus (1986) and Neptune (1989).
+\end{itemize}
+
+\begin{recallbox}
+\begin{enumerate}[nosep]
+\item Distinguish gas giants and ice giants. Why are Uranus and Neptune blue?
+\item Give the Galilean moons in order with one fact each.
+\item What is special about Titan and Enceladus? Which planet is less dense than water?
+\item Who discovered Uranus and when? How was Neptune found? What is odd about Uranus's tilt and Triton's orbit?
+\end{enumerate}
+\end{recallbox}
+
+\begin{quizbox}
+\q{Which moon is the most volcanically active body in the solar system?}
+\mc{Europa}{Io}{Titan}{Triton}
+\key{X}{Tidal heating from Jupiter.}
+\q{What is the largest moon in the solar system?}\sa
+\key{Ganymede}{It is larger than Mercury.}
+\q{Which moon has a thick nitrogen atmosphere and lakes of liquid methane?}
+\mc{Ganymede}{Titan}{Enceladus}{Callisto}
+\key{X}{Saturn's largest moon.}
+\q{Which planet has an axial tilt of about 98 degrees, so it rotates on its side?}\sa
+\key{Uranus}{Probably knocked over by a giant impact.}
+\q{Which spacecraft is the only one to have visited Uranus and Neptune?}
+\mc{Voyager 1}{Voyager 2}{Cassini}{New Horizons}
+\key{X}{Flybys in 1986 and 1989.}
+\q{Which planet is less dense than water?}
+\mc{Jupiter}{Saturn}{Uranus}{Neptune}
+\key{X}{About 0.69 g/cm$^3$.}
+\end{quizbox}
+
+\probpage{Problems 5--6: Giant planets}
+
+\begin{example}{Example 5 \textperiodcentered{} Calculation}
+Saturn's mass is $5.68\times10^{26}$ kg and its mean radius is $5.82\times10^7$ m. Find its average density in g/cm$^3$.
+\level{2}
+\hint{$\rho = M/(\tfrac43\pi R^3)$ in kg/m$^3$; divide by 1000 for g/cm$^3$.}
+\numans[density]{0.688}{g/cm$^3$}
+\end{example}
+\vfill
+\begin{example}{Example 6 \textperiodcentered{} Calculation}
+Neptune orbits at 30.1 AU. Find its orbital period. How many orbits has it completed since its discovery in 1846, as of 2026?
+\level{1}
+\hint{$T = a^{3/2}$ years.}
+\numans[period]{165}{years}
+\numans[orbits since 1846]{1.09}{}
+\end{example}
+\vfill
+
+\solpage{Solutions 5--6}
+\begin{solbox}{Solution 5}
+$V = \tfrac43\pi(5.82\times10^7)^3 = 8.26\times10^{23}$ m$^3$, so $\rho = 5.68\times10^{26}/8.26\times10^{23} = 688$ kg/m$^3 = 0.69$ g/cm$^3$. Saturn would float in a big enough bathtub.
+\ans{0.69 g/cm$^3$}
+\end{solbox}
+\begin{solbox}{Solution 6}
+$T = 30.1^{1.5} = 165$ years. From 1846 to 2026 is 180 years, about 1.09 orbits. Neptune completed its first orbit since discovery in 2011.
+\ans{165 years; about 1.1 orbits}
+\end{solbox}
+\vfill
+
+%==========================================================
+\newpage
+\section{Dwarf planets, asteroids, and comets}
+
+\begin{readfor}
+\begin{itemize}[nosep]
+\item What makes something a planet rather than a dwarf planet?
+\item Where are the asteroid belt, the Kuiper Belt, and the Oort Cloud?
+\item What is a comet made of, and which way do its tails point?
+\end{itemize}
+\end{readfor}
+
+\subsection{What counts as a planet}
+In 2006 the \term{International Astronomical Union} (IAU) defined a planet as a body that (1) orbits the Sun, (2) is massive enough to be pulled into a round shape (\term{hydrostatic equilibrium}), and (3) has \textbf{cleared its orbital neighborhood} of other material. Pluto fails rule 3, so it became a \term{dwarf planet}. The five recognized dwarf planets are \textbf{Ceres} (the largest object in the asteroid belt), \textbf{Pluto}, \textbf{Eris} (about Pluto's size and slightly more massive; its discovery in 2005 forced the decision), \textbf{Haumea} (egg-shaped from fast spin), and \textbf{Makemake}. Pluto has five moons; the largest, \term{Charon}, is half Pluto's size. New Horizons flew past Pluto in July 2015, and Dawn orbited Ceres and Vesta.
+
+\subsection{Asteroids}
+Most asteroids orbit in the \term{asteroid belt} between Mars and Jupiter, rocky leftovers that Jupiter's gravity kept from forming a planet. Their total mass is only about 3\% of the Moon's. Gaps in the belt where Jupiter's gravity clears out resonant orbits are called \term{Kirkwood gaps}. \term{Trojan asteroids} share Jupiter's orbit at its L4 and L5 points. Recent missions: OSIRIS-REx returned a sample of asteroid Bennu in 2023, and DART deliberately crashed into the moonlet Dimorphos in 2022, changing its orbit: the first test of planetary defense.
+
+\subsection{The outer reservoirs}
+\begin{itemize}
+\item The \term{Kuiper Belt} (roughly 30--50 AU) is a disk of icy bodies beyond Neptune, including Pluto. It supplies \textbf{short-period comets} (periods under 200 years).
+\item The \term{Oort Cloud} is a vast spherical shell of icy bodies extending perhaps 100{,}000 AU, the source of \textbf{long-period comets}. No object in it has been seen directly.
+\end{itemize}
+
+\subsection{Comets}
+A comet's \term{nucleus} is a ``dirty snowball'' (Fred Whipple's phrase) of ice and dust a few kilometers across. Near the Sun its ices sublimate, forming a glowing \term{coma} and two \textbf{tails that point away from the Sun}, not behind the comet's motion:
+\begin{itemize}
+\item a straight, bluish \term{ion tail} (gas pushed directly outward by the solar wind), and
+\item a curved, yellowish \term{dust tail} (dust pushed by sunlight's radiation pressure).
+\end{itemize}
+\term{Halley's Comet} returns every 76 years (last in 1986, next in 2061). The Rosetta spacecraft orbited comet 67P and dropped the Philae lander on it in 2014.
+
+\subsection{Meteors}
+A \term{meteoroid} is a small rock in space; a \term{meteor} is the streak of light when one burns up in the atmosphere; a \term{meteorite} is a piece that reaches the ground. \term{Meteor showers} happen when Earth crosses a comet's debris trail, so they recur on the same dates: the \textbf{Perseids} (August, from Comet Swift--Tuttle), the \textbf{Leonids} (November, Tempel--Tuttle), and the \textbf{Geminids} (December, from the asteroid Phaethon). A 10 km asteroid that struck near \term{Chicxulub}, Mexico, 66 million years ago ended the age of dinosaurs. The 1908 \term{Tunguska} blast flattened 2000 km$^2$ of Siberian forest; the 2013 Chelyabinsk meteor injured about 1500 people with its shock wave.
+
+\begin{recallbox}
+\begin{enumerate}[nosep]
+\item State the IAU's three criteria for a planet. Which one does Pluto fail? Name the five dwarf planets.
+\item Where is the asteroid belt? What are Kirkwood gaps and Trojans? What did DART and OSIRIS-REx do?
+\item Where are the Kuiper Belt and the Oort Cloud, and which comets come from each?
+\item Describe a comet's parts. Which way do the tails point, and why are there two?
+\item Distinguish meteoroid, meteor, and meteorite. Name three meteor showers with their parents.
+\end{enumerate}
+\end{recallbox}
+
+\begin{quizbox}
+\q{Which criterion for being a planet does Pluto fail?}
+\mc{It doesn't orbit the Sun}{It isn't round}{It hasn't cleared its orbital neighborhood}{It has no moons}
+\key{Y}{It shares its region with many Kuiper Belt objects.}
+\q{What is the largest object in the asteroid belt?}\sa
+\key{Ceres}{Now classified as a dwarf planet.}
+\q{A comet's ion tail points:}
+\mc{Behind the comet along its orbit}{Toward the Sun}{Directly away from the Sun}{Toward Earth}
+\key{Y}{The solar wind pushes it straight outward.}
+\q{Long-period comets are thought to come from the:}
+\mc{Asteroid belt}{Kuiper Belt}{Oort Cloud}{Rings of Saturn}
+\key{Y}{A distant spherical shell of icy bodies.}
+\q{A rock that survives its fall through the atmosphere and reaches the ground is called a:}\sa
+\key{Meteorite}{In space it is a meteoroid; the streak of light is a meteor.}
+\q{The Perseid meteor shower, seen every August, comes from debris of which comet?}
+\mc{Halley}{Swift--Tuttle}{Tempel--Tuttle}{Hale--Bopp}
+\key{X}{Tempel--Tuttle gives the Leonids.}
+\end{quizbox}
+
+\probpage{Problems 7--8: Small bodies}
+
+\begin{example}{Example 7 \textperiodcentered{} Calculation}
+Halley's Comet has a period of 76 years and a perihelion of 0.59 AU. Find (a) its semi-major axis and (b) its aphelion distance.
+\level{3}
+\hint{$a = T^{2/3}$ in AU (years). Then $r_a = 2a - r_p$.}
+\numans[(a) semi-major axis]{17.9}{AU}
+\numans[(b) aphelion]{35.3}{AU}
+\end{example}
+\vfill
+\begin{example}{Example 8 \textperiodcentered{} Calculation}
+A Kuiper Belt object orbits at 44 AU. What is its orbital period?
+\level{1}
+\hint{$T = a^{3/2}$.}
+\numans[period]{292}{years}
+\end{example}
+\vfill
+
+\solpage{Solutions 7--8}
+\begin{solbox}{Solution 7}
+(a) $a = 76^{2/3} = 17.9$ AU. (b) $r_a = 2(17.9) - 0.59 = 35.3$ AU, beyond Neptune. Its eccentricity is $1 - r_p/a = 0.97$.
+\ans{(a) 17.9 AU; (b) 35 AU}
+\end{solbox}
+\begin{solbox}{Solution 8}
+$T = 44^{1.5} = 292$ years.
+\ans{about 290 years}
+\end{solbox}
+\vfill
+
+%==========================================================
+\newpage
+\section{Motions in the sky}
+
+\begin{readfor}
+\begin{itemize}[nosep]
+\item What causes the seasons, and what doesn't?
+\item When do solar and lunar eclipses happen?
+\item What is a synodic period, and why do planets sometimes move backward?
+\end{itemize}
+\end{readfor}
+
+\subsection{Seasons}
+Seasons come from Earth's \textbf{axial tilt} of 23.4$^\circ$, \emph{not} from its distance to the Sun. (Earth is actually closest to the Sun, at \term{perihelion}, in early January, during northern winter.) When a hemisphere tilts toward the Sun, sunlight hits it more directly (more energy per square meter) and for more hours a day. The \term{solstices} (about June 21 and December 21) mark the greatest tilt toward or away; at the \term{equinoxes} (about March 20 and September 22) day and night are nearly equal everywhere. Earth's axis slowly circles every 26{,}000 years (\term{precession}), so Polaris won't always be the North Star.
+
+\subsection{Moon phases and eclipses}
+The Moon's phases cycle every 29.5 days (the \term{synodic month}), longer than its 27.3-day orbit (\term{sidereal month}) because Earth moves along its own orbit meanwhile. A \textbf{solar eclipse} needs a \textbf{new moon} (Moon between Sun and Earth); a \textbf{lunar eclipse} needs a \textbf{full moon} (Earth between). We don't get eclipses every month because the Moon's orbit is tilted about 5$^\circ$ to Earth's. The Sun is 400 times wider than the Moon but also about 400 times farther away, so they look the same size, allowing total solar eclipses. When the Moon is near apogee it looks too small to cover the Sun, giving an \term{annular eclipse} (a ring of fire). Similar eclipses repeat every \term{saros}, about 18 years.
+
+\subsection{Planetary motions}
+\begin{itemize}
+\item \term{Inferior planets} (Mercury, Venus) orbit inside Earth's orbit, never stray far from the Sun in our sky, and show a full set of phases. \textbf{Galileo's observation of Venus's phases} (1610) was strong evidence against the Earth-centered model.
+\item \term{Superior planets} (Mars outward) are brightest at \term{opposition}, when Earth passes between them and the Sun.
+\item \term{Retrograde motion}: around opposition, Earth overtakes an outer planet, so it appears to drift backward (westward) against the stars for a while. Ptolemy explained this with epicycles; Copernicus with a moving Earth.
+\item The \term{synodic period} $S$ is the time between repeats of the same alignment (say, opposition to opposition). For two planets with orbital periods $P_1 < P_2$:
+\[ \frac{1}{S} = \frac{1}{P_1} - \frac{1}{P_2}. \]
+\end{itemize}
+
+\begin{recallbox}
+\begin{enumerate}[nosep]
+\item What causes the seasons? When is Earth at perihelion? Define solstice and equinox.
+\item Why is the synodic month longer than the sidereal month?
+\item Which moon phase goes with each kind of eclipse? Why isn't there an eclipse every month? What is an annular eclipse?
+\item Distinguish inferior and superior planets. Why did Venus's phases matter?
+\item Explain retrograde motion and write the synodic period formula.
+\end{enumerate}
+\end{recallbox}
+
+\begin{quizbox}
+\q{Earth's seasons are caused mainly by:}
+\mc{Changes in Earth's distance from the Sun}{The tilt of Earth's axis}{Changes in the Sun's output}{The Moon's gravity}
+\key{X}{Perihelion is in January, during northern winter.}
+\q{A total solar eclipse can only occur during which moon phase?}\sa
+\key{New moon}{The Moon must be between the Sun and Earth.}
+\accept{new}
+\q{Which observation by Galileo directly contradicted the Ptolemaic (Earth-centered) model?}
+\mc{Sunspots}{The full set of phases of Venus}{Craters on the Moon}{The rings of Saturn}
+\key{X}{Ptolemy's Venus could never appear full.}
+\q{An eclipse in which the Moon appears as a dark disk surrounded by a ring of sunlight is called:}\sa
+\key{Annular eclipse}{From Latin \emph{annulus}, ring.}
+\accept{annular; annular solar eclipse}
+\q{The apparent backward motion of Mars against the stars is called:}
+\mc{Precession}{Nutation}{Retrograde motion}{Libration}
+\key{Y}{Earth overtakes Mars near opposition.}
+\end{quizbox}
+
+\probpage{Problems 9--10: Synodic periods}
+
+\begin{example}{Example 9 \textperiodcentered{} Calculation}
+Mars's orbital period is 1.88 years. How often does Mars reach opposition?
+\level{2}
+\hint{$1/S = 1/1 - 1/1.88$ (years).}
+\numans[synodic period]{2.14}{years}
+\end{example}
+\vfill
+\begin{example}{Example 10 \textperiodcentered{} Calculation}
+The Moon orbits Earth in 27.32 days (sidereal). Use the synodic formula to find the length of the cycle of phases.
+\level{3}
+\hint{Here both bodies circle in the same direction: $1/S = 1/27.32 - 1/365.25$.}
+\numans[synodic month]{29.5}{days}
+\end{example}
+\vfill
+
+\solpage{Solutions 9--10}
+\begin{solbox}{Solution 9}
+$1/S = 1 - 0.532 = 0.468$ per year, so $S = 2.14$ years: Mars oppositions come about every 26 months, which is also how often launch windows to Mars open.
+\ans{about 2.1 years}
+\end{solbox}
+\begin{solbox}{Solution 10}
+$1/S = 0.036603 - 0.002738 = 0.033865$ per day, so $S = 29.53$ days.
+\ans{29.5 days}
+\end{solbox}
+\vfill
+
+%==========================================================
+\newpage
+\section{Summary sheet}
+This page is your notes. Reread it and your starred items before the competition.
+
+\begin{summarybox}[Solar system summary]
+\small
+\textbf{Sun}
+\begin{itemize}[nosep]
+\item G2V, 4.6 Gyr, 99.86\% of mass. Core (15 MK) $\to$ radiative $\to$ convective $\to$ photosphere (5800 K) $\to$ chromosphere $\to$ corona (1--3 MK, heating problem).
+\item Sunspots cooler ($\sim$4000 K), magnetic; 11-yr cycle (22 magnetic); Maunder minimum 1645--1715. Flares, CMEs. Solar wind; heliopause $\sim$120 AU (Voyager 1 2012, V2 2018). Solar constant 1361 W/m$^2$. Light takes 8.3 min.
+\end{itemize}
+\textbf{Rocky worlds}
+\begin{itemize}[nosep]
+\item Mercury: smallest, no atmosphere, 3:2 resonance, MESSENGER. Venus: hottest (465$^\circ$C), CO$_2$ runaway greenhouse, 92 atm, H$_2$SO$_4$ clouds, retrograde, day $>$ year, Magellan.
+\item Mars: iron oxide, Olympus Mons, Valles Marineris, Phobos \& Deimos; Curiosity 2012, Perseverance + Ingenuity 2021.
+\item Moon: giant impact (Theia); tidally locked; maria = basalt; Apollo 11 July 20, 1969; recedes 3.8 cm/yr.
+\end{itemize}
+\textbf{Giants}
+\begin{itemize}[nosep]
+\item Jupiter: largest, Great Red Spot, 10-h day, SL9 1994, Juno. Io (volcanoes), Europa (ocean), Ganymede (largest moon, magnetic field), Callisto (cratered): ``I Eat Green Carrots.''
+\item Saturn: icy rings, least dense, most moons; Titan (N$_2$ atmosphere, methane lakes, Huygens 2005); Enceladus geysers; Cassini 2004--17.
+\item Uranus: Herschel 1781, 98$^\circ$ tilt, retrograde. Neptune: predicted (Le Verrier, Adams), found by Galle 1846; fastest winds; Triton retrograde. Voyager 2: Uranus 1986, Neptune 1989. Methane makes them blue.
+\end{itemize}
+\textbf{Small bodies}
+\begin{itemize}[nosep]
+\item IAU 2006: orbit Sun, round, cleared neighborhood. Dwarfs: Ceres, Pluto, Eris, Haumea, Makemake. Charon; New Horizons 2015; Dawn.
+\item Asteroid belt (Kirkwood gaps), Trojans at L4/L5; OSIRIS-REx (Bennu), DART (Dimorphos 2022). Kuiper Belt 30--50 AU $\to$ short-period comets; Oort Cloud $\to$ long-period.
+\item Comet: nucleus (dirty snowball), coma, ion tail (straight, away from Sun) + dust tail (curved). Halley 76 yr (1986, 2061). Rosetta/Philae.
+\item Meteoroid/meteor/meteorite. Perseids (Aug, Swift--Tuttle), Leonids (Nov, Tempel--Tuttle), Geminids (Dec, Phaethon). Chicxulub 66 Mya; Tunguska 1908; Chelyabinsk 2013.
+\end{itemize}
+\textbf{Sky motions}
+\begin{itemize}[nosep]
+\item Seasons from 23.4$^\circ$ tilt; perihelion early January. Precession 26,000 yr.
+\item Synodic month 29.5 d vs.\ sidereal 27.3 d. Solar eclipse at new moon, lunar at full; 5$^\circ$ tilt; annular; saros 18 yr.
+\item Venus phases (Galileo 1610). Retrograde motion near opposition. $1/S = 1/P_1 - 1/P_2$; Mars 2.14 yr.
+\end{itemize}
+\end{summarybox}
+
+\newpage
+\section{Final quiz}
+Mixed and timed: aim for 7 minutes. Short-answer questions need an exact term or number.
+
+\begin{quizbox}[Final quiz]
+\setcounter{qn}{0}
+\q{Which moon of Jupiter is thought to have a liquid saltwater ocean under its icy crust?}
+\mc{Io}{Europa}{Ganymede}{Callisto}
+\key{X}{Europa Clipper is headed there.}
+\q{Who discovered Uranus in 1781?}\sa
+\key{William Herschel}{The first planet discovered with a telescope.}
+\accept{Herschel}
+\q{What gives Mars its red color?}
+\mc{Copper}{Iron oxide}{Sulfur}{Methane}
+\key{X}{Rust in its dust.}
+\q{Which spacecraft flew past Pluto in 2015?}\sa
+\key{New Horizons}{Launched in 2006.}
+\q{The region of icy bodies beyond Neptune, from 30 to 50 AU, is the:}
+\mc{Oort Cloud}{Kuiper Belt}{Asteroid belt}{Heliopause}
+\key{X}{Pluto lives there.}
+\q{Which planet has the fastest winds in the solar system?}\sa
+\key{Neptune}{About 2000 km/h.}
+\q{A lunar eclipse can only occur during which phase of the Moon?}
+\mc{New}{First quarter}{Full}{Third quarter}
+\key{Y}{Earth must be between the Sun and the Moon.}
+\q{What is the name of Saturn's moon that sprays water geysers from its south pole?}\sa
+\key{Enceladus}{Cassini flew through the plumes.}
+\q{About how many years pass between returns of Halley's Comet?}
+\mc{11}{29}{76}{165}
+\key{Y}{Last seen in 1986; next in 2061.}
+\q{Which layer of the Sun lies directly above the photosphere?}\sa
+\key{Chromosphere}{Then the corona.}
+\q{The giant impact hypothesis explains the origin of:}
+\mc{The asteroid belt}{Earth's Moon}{Saturn's rings}{The Oort Cloud}
+\key{X}{A Mars-sized body called Theia struck the early Earth.}
+\q{Which dwarf planet's discovery in 2005 led the IAU to define ``planet''?}\sa
+\key{Eris}{About Pluto's size and slightly more massive.}
+\q{Which planet is closest to Earth's size?}
+\mc{Mercury}{Venus}{Mars}{Neptune}
+\key{X}{95\% of Earth's diameter.}
+\q{In which month is Earth closest to the Sun?}\sa
+\key{January}{Perihelion falls around January 3.}
+\q{What is the name of the giant storm on Jupiter that has lasted for centuries?}\sa
+\key{Great Red Spot}{Larger than Earth.}
+\accept{Red Spot; the Great Red Spot}
+\end{quizbox}
+
+\end{document}

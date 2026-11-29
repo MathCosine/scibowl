@@ -78,6 +78,13 @@
       "pdf": "BSB_Gravitation_Orbits.pdf"
     },
     {
+      "id": "solarsystem",
+      "file": "solarsystem.tex",
+      "unit": "space",
+      "short": "The Solar System",
+      "isNew": true
+    },
+    {
       "id": "stars",
       "file": "day02.tex",
       "unit": "space",
@@ -89,6 +96,20 @@
           "image": false
         }
       }
+    },
+    {
+      "id": "cosmology",
+      "file": "cosmology.tex",
+      "unit": "space",
+      "short": "Galaxies & Cosmology",
+      "isNew": true
+    },
+    {
+      "id": "geology",
+      "file": "geology.tex",
+      "unit": "space",
+      "short": "Minerals, Rocks & Plates",
+      "isNew": true
     }
   ]
 }

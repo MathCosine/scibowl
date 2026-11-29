@@ -1,0 +1,518 @@
+\newcommand{\dayheader}{Galaxies \& Cosmology}
+\input{sbstyle}
+
+\begin{document}
+
+\begin{tcolorbox}[colback=accent,colframe=accent,arc=2pt,left=10pt,top=8pt,bottom=8pt]
+\color{white}
+{\small EARTH \& SPACE \textperiodcentered{} ASTRONOMY III}\\[2pt]
+{\LARGE\bfseries Galaxies \& Cosmology}\\[3pt]
+{\small The Milky Way \textperiodcentered{} Types of galaxies \textperiodcentered{} The expanding universe \textperiodcentered{} Evidence for the Big Bang \textperiodcentered{} Dark matter \& dark energy}
+\end{tcolorbox}
+
+\textbf{How to use this handout.}
+\begin{enumerate}[nosep]
+\item Read each section with the purple \textbf{Read to answer} questions in mind.
+\item Do the \textbf{Close and recall} box out loud, then the \textbf{Check yourself} questions.
+\item Work the \textbf{problems} before looking at the solutions. Star anything you miss.
+\end{enumerate}
+
+\textbf{Why this matters.} Cosmology questions reward knowing a handful of numbers (13.8 billion years, 2.7 K, 70 km/s/Mpc, 5\%/27\%/68\%), a handful of people (Hubble, Leavitt, Penzias and Wilson, Vera Rubin, Zwicky), and the chain of evidence for the Big Bang. The calculations are mostly Hubble's law and Wien's law. This builds on the Stars handout (Cepheids, Type Ia supernovae, redshift) and Photons (blackbody radiation).
+
+%==========================================================
+\section{The Milky Way}
+
+\begin{readfor}
+\begin{itemize}[nosep]
+\item What is the shape and size of our galaxy, and where are we in it?
+\item How do Population I and Population II stars differ?
+\item What sits at the center of the Milky Way, and how do we know?
+\end{itemize}
+\end{readfor}
+
+The \term{Milky Way} is a \textbf{barred spiral galaxy} about 100{,}000 light-years across, with 100--400 billion stars. The band of light across the night sky is our edge-on view of its disk.
+\begin{itemize}
+\item \textbf{Structure}: a thin \term{disk} with spiral arms (gas, dust, young stars), a central \term{bulge} with a bar, and a faint spherical \term{halo} of old stars, \term{globular clusters}, and dark matter.
+\item \textbf{Our place}: the Sun is about 26{,}000 light-years (8 kpc) from the center, in a minor arm called the \term{Orion Arm} (or Orion Spur). It orbits the center at about 230 km/s, taking roughly 230 million years per lap, a \term{galactic year}.
+\item \textbf{Finding the center}: in 1918 \term{Harlow Shapley} mapped globular clusters and found they center on a point far away in Sagittarius, so the Sun is not at the middle. Dust blocks visible light from the center, so we study it in infrared, radio, and X-rays. Radio astronomers map the spiral arms with the \term{21-cm line} of neutral hydrogen.
+\item \textbf{Stellar populations}: \term{Population I} stars (like the Sun) are young, rich in heavy elements (``metals''), and live in the disk. \term{Population II} stars are old, metal-poor, and live in the halo and globular clusters. Each generation of stars enriches the gas with heavier elements, so metal content tracks age.
+\item \textbf{The center}: \term{Sagittarius A*} is a supermassive black hole of about 4 million solar masses. Reinhard Genzel and Andrea Ghez tracked stars whipping around it (Nobel 2020), and the Event Horizon Telescope imaged its shadow in 2022.
+\end{itemize}
+
+\subsection{The Local Group}
+The Milky Way belongs to the \term{Local Group}, about 80 galaxies within roughly 10 million light-years. The biggest members are the \textbf{Andromeda Galaxy} (M31, 2.5 million light-years away, the most distant object visible to the naked eye), the Milky Way, and the Triangulum Galaxy (M33). The \textbf{Large and Small Magellanic Clouds} are irregular satellite galaxies visible from the Southern Hemisphere. Andromeda is approaching at about 110 km/s and will merge with the Milky Way in about 4.5 billion years.
+
+\begin{recallbox}
+\begin{enumerate}[nosep]
+\item Describe the Milky Way's type, size, parts, and the Sun's location and orbital period.
+\item How did Shapley find the galactic center? How do radio astronomers map the arms?
+\item Contrast Population I and II stars.
+\item What is Sagittarius A*, and who measured its mass?
+\item Name the main Local Group members. What will happen with Andromeda?
+\end{enumerate}
+\end{recallbox}
+
+\begin{quizbox}
+\q{What type of galaxy is the Milky Way?}
+\mc{Elliptical}{Barred spiral}{Irregular}{Lenticular}
+\key{X}{A spiral with a central bar.}
+\q{Old, metal-poor stars found in globular clusters and the galactic halo are called:}
+\mc{Population I}{Population II}{Main-sequence stars}{T Tauri stars}
+\key{X}{They formed early, before the gas was enriched.}
+\q{The supermassive black hole at the center of the Milky Way is called:}\sa
+\key{Sagittarius A*}{About 4 million solar masses.}
+\accept{Sgr A*; Sagittarius A star; Sagittarius A}
+\q{What is the most distant object normally visible to the naked eye?}
+\mc{The Large Magellanic Cloud}{The Orion Nebula}{The Andromeda Galaxy}{The Crab Nebula}
+\key{Y}{About 2.5 million light-years away.}
+\q{Which spectral line of neutral hydrogen is used to map the Milky Way's spiral arms?}\sa
+\key{21-centimeter line}{A spin-flip transition at 1420 MHz.}
+\accept{21 cm; 21-cm line; 21 centimeter; hydrogen line}
+\end{quizbox}
+
+\probpage{Problems 1--2: The Milky Way}
+
+\begin{example}{Example 1 \textperiodcentered{} Calculation}
+The Sun orbits 8.2 kpc ($2.53\times10^{20}$ m) from the galactic center at 230 km/s. Find (a) its orbital period in millions of years and (b) the mass inside its orbit, in solar masses ($M_\odot = 1.99\times10^{30}$ kg).
+\level{3}
+\hint{(a) $T = 2\pi r/v$. One year is $3.16\times10^7$ s.}
+\hint{(b) For a circular orbit, $GM/r^2 = v^2/r$, so $M = v^2r/G$.}
+\numans[(a) period]{218}{million years}
+\numans[(b) mass]{1.0e11}{$M_\odot$}
+\end{example}
+\vfill
+\begin{example}{Example 2 \textperiodcentered{} Calculation}
+Andromeda is 2.5 million light-years away and approaching at 110 km/s. If that speed stayed constant, how long until it arrived? (1 ly $= 9.46\times10^{15}$ m)
+\level{2}
+\hint{$t = d/v$ in seconds, then convert to years.}
+\numans[time]{6.8e9}{years}
+\end{example}
+\vfill
+
+\solpage{Solutions 1--2}
+\begin{solbox}{Solution 1}
+(a) $T = 2\pi(2.53\times10^{20})/(2.30\times10^5) = 6.91\times10^{15}$ s $= 2.2\times10^8$ years. (b) $M = \dfrac{(2.30\times10^5)^2(2.53\times10^{20})}{6.67\times10^{-11}} = 2.0\times10^{41}$ kg $= 1.0\times10^{11}\ M_\odot$. That counts only mass \emph{inside} the Sun's orbit.
+\ans{(a) about 220 million years; (b) about $10^{11}\ M_\odot$}
+\end{solbox}
+\begin{solbox}{Solution 2}
+$d = 2.5\times10^6\times9.46\times10^{15} = 2.37\times10^{22}$ m. $t = 2.37\times10^{22}/1.1\times10^5 = 2.15\times10^{17}$ s $= 6.8\times10^9$ years. Gravity speeds it up as it approaches, so the real merger comes sooner, in about 4.5 billion years.
+\ans{about 7 billion years}
+\end{solbox}
+\vfill
+
+%==========================================================
+\newpage
+\section{Galaxies}
+
+\begin{readfor}
+\begin{itemize}[nosep]
+\item How did we learn that other galaxies exist?
+\item How are galaxies classified?
+\item What are quasars and active galaxies?
+\end{itemize}
+\end{readfor}
+
+\subsection{Island universes}
+In 1920 the \term{Great Debate} pitted Harlow Shapley (spiral ``nebulae'' are inside the Milky Way) against Heber Curtis (they are separate galaxies). In 1923--24 \term{Edwin Hubble} settled it: he found Cepheid variables in the Andromeda ``nebula,'' and Leavitt's period--luminosity relation put it far outside our galaxy.
+
+\subsection{The Hubble sequence}
+Hubble sorted galaxies by shape on his \term{tuning fork diagram} (1926):
+\begin{itemize}
+\item \term{Ellipticals} (E0 to E7, round to elongated): mostly old red stars, little gas or dust, almost no star formation. The largest galaxies (giant ellipticals) sit at the centers of clusters.
+\item \term{Spirals} (Sa, Sb, Sc; barred spirals SBa, SBb, SBc): a disk with arms full of gas, dust, and young blue stars. From a to c, the bulge shrinks and the arms loosen.
+\item \term{Lenticulars} (S0): a disk and bulge but no arms; between ellipticals and spirals.
+\item \term{Irregulars}: no regular shape, often disturbed by interactions (the Magellanic Clouds).
+\end{itemize}
+Hubble thought galaxies evolved along the fork; they don't, but the names stuck. Collisions and mergers are common and can turn spirals into ellipticals.
+
+\subsection{Active galaxies}
+Some galaxies have a tiny, extraordinarily bright core, an \term{active galactic nucleus} (AGN), powered by gas falling into a supermassive black hole. The most luminous are \term{quasars} (``quasi-stellar radio sources''), which look like stars but have enormous redshifts. Maarten Schmidt identified the first, 3C 273, in 1963; it outshines its whole host galaxy by a factor of 100. Other types include \term{Seyfert galaxies} (spirals with bright nuclei) and \term{radio galaxies} with jets and lobes. Quasars were most common billions of years ago, when galaxies had more gas to feed them.
+
+\subsection{Larger structure}
+Galaxies gather into \textbf{groups} and \textbf{clusters} (the Virgo Cluster has over 1000 galaxies), which gather into \term{superclusters}. Our home supercluster is \term{Laniakea}. On the largest scales, matter forms a \term{cosmic web} of filaments and sheets around huge empty \term{voids}.
+
+\begin{recallbox}
+\begin{enumerate}[nosep]
+\item What was the Great Debate, and how did Hubble settle it?
+\item Describe ellipticals, spirals, barred spirals, lenticulars, and irregulars.
+\item What powers an active galactic nucleus? What was the first quasar identified, and by whom?
+\item List the levels of structure from galaxies to the cosmic web.
+\end{enumerate}
+\end{recallbox}
+
+\begin{quizbox}
+\q{Hubble proved that the Andromeda ``nebula'' is a separate galaxy by observing what kind of star in it?}\sa
+\key{Cepheid variables}{Their period--luminosity relation gave the distance.}
+\accept{Cepheids; Cepheid; Cepheid variable stars}
+\q{Which type of galaxy contains mostly old stars and very little gas or dust?}
+\mc{Spiral}{Barred spiral}{Elliptical}{Irregular}
+\key{Y}{Little ongoing star formation.}
+\q{Quasars are powered by:}
+\mc{Nuclear fusion in giant stars}{Matter falling into supermassive black holes}{Supernova chains}{Dark energy}
+\key{X}{Accretion disks around billion-solar-mass black holes.}
+\q{The name of the supercluster that contains the Milky Way is:}\sa
+\key{Laniakea}{Hawaiian for ``immense heaven,'' named in 2014.}
+\end{quizbox}
+
+%==========================================================
+\newpage
+\section{The expanding universe}
+
+\begin{readfor}
+\begin{itemize}[nosep]
+\item What is Hubble's law, and what does the Hubble constant measure?
+\item How does the Hubble constant give an age for the universe?
+\item What does ``space is expanding'' actually mean?
+\end{itemize}
+\end{readfor}
+
+In 1929 Hubble, using distances from Cepheids and redshifts measured by Vesto Slipher, found that more distant galaxies recede faster. (Georges Lema\^itre had derived the same relation in 1927.)
+
+\begin{keybox}[Hubble's law]
+\[ v = H_0\,d \qquad\qquad t_H \approx \frac{1}{H_0} \qquad\qquad z = \frac{\Delta\lambda}{\lambda} \approx \frac{v}{c}\ \ (z \ll 1) \]
+\begin{tabular}{@{}ll}
+$v$ & recession velocity; $d$ = distance\\
+$H_0$ & \term{Hubble constant}, about 70 km/s per megaparsec (1 Mpc = 3.26 million ly)\\
+$t_H$ & \term{Hubble time}, a rough age of the universe; $z$ = \term{redshift}
+\end{tabular}
+\end{keybox}
+
+\textbf{What it says.}
+\begin{itemize}
+\item A galaxy 100 Mpc away recedes at about 7000 km/s; one 200 Mpc away at 14{,}000 km/s. Measure a redshift, divide by $H_0$, and you have a distance.
+\item Run the expansion backward and everything was together at a time $d/v = 1/H_0 \approx 14$ billion years ago. The careful answer, accounting for how the expansion rate changed, is \textbf{13.8 billion years}.
+\item The expansion is \textbf{not} galaxies flying through space from a center. Space itself stretches, carrying galaxies apart, like dots on an inflating balloon: every dot sees all the others receding, with speed proportional to distance, so every observer sees the same Hubble law and there is no center. Light traveling through stretching space is stretched too: the \term{cosmological redshift}.
+\item Gravity holds galaxies, clusters, and the Solar System together, so they don't expand.
+\item The \term{Hubble tension}: measurements from the early universe (the CMB) give $H_0 \approx 67$, while nearby supernovae and Cepheids give about 73. The disagreement is unresolved.
+\end{itemize}
+
+\begin{recallbox}
+\begin{enumerate}[nosep]
+\item State Hubble's law and give $H_0$ with units. Who discovered it, and who predicted it first?
+\item Explain why $1/H_0$ estimates the age of the universe. What is the accepted age?
+\item Use the balloon analogy to explain why there is no center. Why don't galaxies themselves expand?
+\item What is the Hubble tension?
+\end{enumerate}
+\end{recallbox}
+
+\begin{quizbox}
+\q{Hubble's law states that a galaxy's recession velocity is proportional to its:}
+\mc{Mass}{Luminosity}{Distance}{Age}
+\key{Y}{$v = H_0d$.}
+\q{The current best estimate of the age of the universe, in billions of years, is about:}\sa
+\key{13.8}{From the CMB and the expansion history.}
+\accept{13.8 billion; 13.7; 13.8 billion years; 14}
+\q{The units of the Hubble constant are usually given as:}
+\mc{km/s}{km/s per megaparsec}{light-years per second}{megaparsecs per year}
+\key{X}{Speed per unit distance, which is really 1/time.}
+\q{Which Belgian priest and physicist proposed an expanding universe beginning from a ``primeval atom'' before Hubble's 1929 paper?}\sa
+\key{Georges Lema\^itre}{He derived the velocity--distance relation in 1927.}
+\accept{Lemaitre; Lemaître; Georges Lemaitre}
+\end{quizbox}
+
+\probpage{Problems 3--5: Hubble's law}
+
+\begin{example}{Example 3 \textperiodcentered{} Calculation}
+A galaxy recedes at 7000 km/s. Using $H_0 = 70$ km/s/Mpc, how far away is it, in Mpc and in millions of light-years?
+\level{1}
+\hint{$d = v/H_0$; 1 Mpc $= 3.26$ million ly.}
+\numans[distance]{100}{Mpc}
+\numans[distance]{326}{million ly}
+\end{example}
+\vfill
+\begin{example}{Example 4 \textperiodcentered{} Calculation}
+Find the Hubble time $1/H_0$ in billions of years for $H_0 = 70$ km/s/Mpc. (1 Mpc $= 3.086\times10^{19}$ km; 1 yr $= 3.156\times10^7$ s)
+\level{3}
+\hint{Convert $H_0$ to s$^{-1}$: divide 70 km/s by the number of km in a megaparsec.}
+\numans[Hubble time]{13.97}{billion years}
+\end{example}
+\vfill
+\begin{example}{Example 5 \textperiodcentered{} Calculation}
+A galaxy's spectrum shows hydrogen's 656.3 nm line at 689.1 nm. Find (a) its redshift, (b) its recession speed, and (c) its distance ($H_0 = 70$ km/s/Mpc).
+\level{2}
+\hint{$z = \Delta\lambda/\lambda$; for small $z$, $v \approx zc$.}
+\numans[(a) redshift]{0.050}{}
+\numans[(b) speed]{15000}{km/s}
+\numans[(c) distance]{214}{Mpc}
+\end{example}
+\vfill
+
+\solpage{Solutions 3--5}
+\begin{solbox}{Solution 3}
+$d = 7000/70 = 100$ Mpc $= 326$ million light-years.
+\ans{100 Mpc $\approx$ 330 million ly}
+\end{solbox}
+\begin{solbox}{Solution 4}
+$H_0 = 70/(3.086\times10^{19})\text{ s}^{-1} = 2.27\times10^{-18}$ s$^{-1}$. $1/H_0 = 4.41\times10^{17}$ s $= 1.40\times10^{10}$ years, close to the true age of 13.8 billion years.
+\ans{about 14 billion years}
+\end{solbox}
+\begin{solbox}{Solution 5}
+(a) $z = 32.8/656.3 = 0.050$. (b) $v = 0.050\times(3.0\times10^5) = 15{,}000$ km/s. (c) $d = 15{,}000/70 = 214$ Mpc.
+\ans{(a) 0.050; (b) 15,000 km/s; (c) about 210 Mpc}
+\end{solbox}
+\vfill
+
+%==========================================================
+\newpage
+\section{Evidence for the Big Bang}
+
+\begin{readfor}
+\begin{itemize}[nosep]
+\item What are the main pieces of evidence for the Big Bang?
+\item What is the cosmic microwave background, and when was it released?
+\item What happened in the first three minutes, and what is inflation?
+\end{itemize}
+\end{readfor}
+
+The \term{Big Bang theory} says the universe began about 13.8 billion years ago in an extremely hot, dense state and has been expanding and cooling ever since. (Fred Hoyle, who favored the rival \term{steady state theory}, coined the name ``Big Bang'' on BBC radio in 1949, partly as a jab.) Three pillars of evidence:
+
+\subsection{1. The expansion}
+Hubble's law: the universe is expanding, so it was denser and hotter in the past.
+
+\subsection{2. The cosmic microwave background}
+In 1965 \term{Arno Penzias and Robert Wilson} at Bell Labs found a faint microwave hiss coming equally from every direction, which they first blamed on pigeon droppings in their antenna. It was the \term{cosmic microwave background} (CMB), the afterglow of the Big Bang (Nobel 1978).
+\begin{itemize}
+\item About 380{,}000 years after the Big Bang, the universe cooled to about 3000 K, cool enough for electrons and nuclei to combine into neutral atoms (\term{recombination}). Light could then travel freely: the universe became transparent.
+\item That light has been stretched by a factor of about 1100 since, so it now looks like a nearly perfect \textbf{2.725 K blackbody}, peaking at about 1 mm.
+\item It is uniform to 1 part in 100{,}000. The tiny ripples (\term{anisotropies}), mapped by the COBE, WMAP, and Planck satellites, are the seeds of galaxies, and their pattern pins down the universe's age and contents.
+\end{itemize}
+
+\subsection{3. The abundance of light elements}
+In the first few minutes the whole universe was a fusion reactor (\term{Big Bang nucleosynthesis}). The theory predicts that ordinary matter came out about \textbf{75\% hydrogen and 25\% helium by mass}, with traces of deuterium and lithium, matching the oldest stars and gas clouds. Heavier elements were made later, in stars.
+
+\subsection{Timeline}
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{9.0cm}}
+\toprule
+Time & Event\\
+\midrule
+$\sim10^{-36}$--$10^{-32}$ s & \term{Inflation} (Alan Guth, 1980): exponential expansion smooths and flattens the universe\\
+$\sim10^{-6}$ s & quarks combine into protons and neutrons\\
+1 s -- 3 min & Big Bang nucleosynthesis: H, He, traces of D and Li\\
+380{,}000 years & recombination; CMB released\\
+$\sim$100--400 Myr & first stars and galaxies end the cosmic ``dark ages''\\
+9.2 billion years & the Solar System forms (4.6 billion years ago)\\
+13.8 billion years & today\\
+\bottomrule
+\end{tabular}
+\end{center}
+Inflation explains why opposite sides of the sky have the same CMB temperature (the \term{horizon problem}) and why space is so nearly flat (the \term{flatness problem}). The James Webb Space Telescope (launched December 25, 2021) studies the first galaxies in infrared, because their light is strongly redshifted.
+
+\textbf{Olbers' paradox}: if the universe were infinite, eternal, and static, every line of sight would end on a star, and the night sky would be bright. It is dark because the universe has a finite age (light from farther away hasn't reached us) and because expansion redshifts distant light.
+
+\begin{recallbox}
+\begin{enumerate}[nosep]
+\item Name the three pillars of evidence for the Big Bang.
+\item Who discovered the CMB, and how? What is its temperature? When and why was it released?
+\item What did Big Bang nucleosynthesis make, in what proportions?
+\item Give the timeline from inflation to the first stars. What problems does inflation solve?
+\item State and resolve Olbers' paradox. Who named the Big Bang?
+\end{enumerate}
+\end{recallbox}
+
+\begin{quizbox}
+\q{Who discovered the cosmic microwave background in 1965?}\sa
+\key{Penzias and Wilson}{Arno Penzias and Robert Wilson, at Bell Labs.}
+\accept{Arno Penzias and Robert Wilson; Penzias; Wilson; Penzias & Wilson}
+\q{What is the temperature of the cosmic microwave background, to the nearest tenth of a kelvin?}\sa
+\key{2.7 K}{More precisely 2.725 K.}
+\accept{2.7; 2.73; 2.725}
+\q{Big Bang nucleosynthesis produced mainly hydrogen and:}
+\mc{Carbon}{Helium}{Oxygen}{Iron}
+\key{X}{About 25\% helium by mass.}
+\q{The CMB was released when the universe was about how old?}
+\mc{3 minutes}{380,000 years}{100 million years}{1 billion years}
+\key{X}{At recombination, when atoms formed.}
+\q{The period of extremely rapid expansion in the first fraction of a second, proposed by Alan Guth, is called:}\sa
+\key{Inflation}{It solves the horizon and flatness problems.}
+\accept{cosmic inflation; inflationary epoch}
+\q{The question ``why is the night sky dark?'' is known as whose paradox?}
+\mc{Fermi's}{Olbers'}{Zeno's}{Hubble's}
+\key{X}{Heinrich Olbers, 1823.}
+\end{quizbox}
+
+\probpage{Problems 6--7: The CMB}
+
+\begin{example}{Example 6 \textperiodcentered{} Calculation}
+At what wavelength does the 2.725 K cosmic microwave background peak?
+\level{1}
+\hint{Wien's law: $\lambda_{\max} = b/T$ with $b = 2.90\times10^{-3}$ m$\cdot$K.}
+\numans[peak wavelength]{1.06}{mm}
+\end{example}
+\vfill
+\begin{example}{Example 7 \textperiodcentered{} Calculation}
+The CMB temperature scales as $T \propto 1 + z$. If the CMB was released at about 3000 K, what is the redshift of the CMB?
+\level{2}
+\hint{$1 + z = 3000/2.725$.}
+\numans[redshift]{1100}{}
+\end{example}
+\vfill
+
+\solpage{Solutions 6--7}
+\begin{solbox}{Solution 6}
+$\lambda = 2.90\times10^{-3}/2.725 = 1.06\times10^{-3}$ m, about 1 mm, in the microwave band.
+\ans{about 1.1 mm}
+\end{solbox}
+\begin{solbox}{Solution 7}
+$1 + z = 3000/2.725 = 1101$, so $z \approx 1100$. Wavelengths have been stretched 1100 times since recombination.
+\ans{$z \approx 1100$}
+\end{solbox}
+\vfill
+
+%==========================================================
+\newpage
+\section{Dark matter and dark energy}
+
+\begin{readfor}
+\begin{itemize}[nosep]
+\item What evidence shows that most matter is dark?
+\item What is dark energy, and how was it discovered?
+\item What is the universe made of, by percentage?
+\end{itemize}
+\end{readfor}
+
+\subsection{Dark matter}
+\begin{itemize}
+\item In 1933 \term{Fritz Zwicky} found that galaxies in the Coma Cluster move far too fast to be held together by the visible mass. He called the missing mass \emph{dunkle Materie}, dark matter.
+\item In the 1970s \term{Vera Rubin} (with Kent Ford) measured \term{rotation curves} of spiral galaxies. Stars far from the center should orbit slower, as planets do around the Sun, but the curves stay \textbf{flat}: outer stars move just as fast as inner ones. Each galaxy must sit in a huge halo of unseen mass.
+\item \term{Gravitational lensing} measures total mass directly. In the \term{Bullet Cluster}, two colliding clusters, the hot gas (most of the ordinary matter) is slowed in the middle, but the lensing mass passed straight through with the galaxies: dark matter barely interacts except by gravity.
+\item Dark matter is not ordinary matter in disguise: the CMB and nucleosynthesis limit ordinary matter to about 5\% of the total. Candidates include WIMPs (weakly interacting massive particles) and axions; none has been detected.
+\end{itemize}
+
+\subsection{Dark energy}
+In 1998 two teams (led by Saul Perlmutter, and by Brian Schmidt and Adam Riess) used \textbf{Type Ia supernovae} as standard candles to measure the expansion history. Distant supernovae were fainter than expected: the expansion is \textbf{accelerating} (Nobel 2011). Whatever drives it is called \term{dark energy}. The simplest explanation is a \term{cosmological constant}, the term Einstein once added to his equations to keep the universe static and later called his ``biggest blunder.''
+
+\begin{keybox}[What the universe is made of]
+\begin{tabular}{@{}ll}
+dark energy & about 68\%\\
+dark matter & about 27\%\\
+ordinary (baryonic) matter & about 5\%, of which most is gas, not stars
+\end{tabular}
+\end{keybox}
+
+If dark energy stays constant, the universe will expand forever, cooling toward a \term{heat death} (``big freeze''). Measurements show space is very nearly \textbf{flat}: its total density is close to the \term{critical density}.
+
+\begin{recallbox}
+\begin{enumerate}[nosep]
+\item What did Zwicky and Rubin each find? What is a flat rotation curve, and why does it imply dark matter?
+\item How does the Bullet Cluster support dark matter? Name two candidates.
+\item Who discovered the accelerating expansion, how, and when? What is the cosmological constant?
+\item Give the universe's composition. What is its likely fate?
+\end{enumerate}
+\end{recallbox}
+
+\begin{quizbox}
+\q{Whose measurements of flat galaxy rotation curves in the 1970s gave strong evidence for dark matter?}\sa
+\key{Vera Rubin}{The Rubin Observatory is named for her.}
+\accept{Rubin}
+\q{The 1998 discovery that the universe's expansion is accelerating used which standard candles?}
+\mc{Cepheid variables}{RR Lyrae stars}{Type Ia supernovae}{Quasars}
+\key{Y}{Exploding white dwarfs, visible across billions of light-years.}
+\q{Roughly what percentage of the universe's energy content is ordinary matter?}
+\mc{5\%}{27\%}{68\%}{95\%}
+\key{W}{Dark matter is about 27\%, dark energy about 68\%.}
+\q{Which astronomer first proposed dark matter, after studying the Coma Cluster in 1933?}\sa
+\key{Fritz Zwicky}{He also coined the term ``supernova'' with Walter Baade.}
+\accept{Zwicky}
+\end{quizbox}
+
+\probpage{Problem 8: Rotation curves}
+
+\begin{example}{Example 8 \textperiodcentered{} Calculation}
+A star 30 kpc from a galaxy's center orbits at the same 220 km/s as stars at 10 kpc. By what factor is the mass inside 30 kpc larger than the mass inside 10 kpc?
+\level{2}
+\hint{For a circular orbit, $M(r) = v^2r/G$. With $v$ constant, $M \propto r$.}
+\numans[factor]{3}{}
+\end{example}
+\vfill
+
+\solpage{Solution 8}
+\begin{solbox}{Solution 8}
+$M \propto v^2r$ with the same $v$, so the ratio is $30/10 = 3$. Yet almost no light comes from beyond 10 kpc: the extra mass is dark. If all the mass were inside 10 kpc, the speed at 30 kpc would have dropped to $220/\sqrt3 = 127$ km/s.
+\ans{3 times}
+\end{solbox}
+\vfill
+
+%==========================================================
+\newpage
+\section{Summary sheet}
+This page is your notes. Reread it and your starred items before the competition.
+
+\begin{summarybox}[Galaxies \& cosmology summary]
+\small
+\textbf{Milky Way}
+\begin{itemize}[nosep]
+\item Barred spiral, 100,000 ly, 100--400 billion stars; disk, bulge, halo. Sun 26,000 ly out in the Orion Arm, 230 km/s, $\sim$230 Myr galactic year.
+\item Shapley (1918): globular clusters locate center. 21-cm line maps arms. Pop I (young, metal-rich, disk) vs.\ Pop II (old, metal-poor, halo, globulars).
+\item Sgr A*: 4 million $M_\odot$ (Genzel \& Ghez, Nobel 2020; EHT 2022). Local Group: Andromeda (M31, 2.5 Mly, naked-eye, merger in 4.5 Gyr), M33, Magellanic Clouds.
+\end{itemize}
+\textbf{Galaxies}
+\begin{itemize}[nosep]
+\item Great Debate 1920 (Shapley vs.\ Curtis); Hubble found Cepheids in Andromeda (1923--24).
+\item Tuning fork (1926): E0--E7, S0, Sa--Sc, SBa--SBc, irregulars. Ellipticals old/gas-poor; spirals have young blue arms.
+\item AGN: accretion onto supermassive black holes. Quasars (3C 273, Schmidt 1963), Seyferts, radio galaxies. Clusters (Virgo), superclusters (Laniakea), cosmic web, voids.
+\end{itemize}
+\textbf{Expansion}
+\begin{itemize}[nosep]
+\item Hubble (1929; Lema\^itre 1927; Slipher's redshifts): $v = H_0d$, $H_0 \approx 70$ km/s/Mpc. $1/H_0 \approx 14$ Gyr; age 13.8 Gyr. $z = \Delta\lambda/\lambda \approx v/c$.
+\item Space stretches (balloon), no center; bound systems don't expand. Hubble tension 67 vs.\ 73.
+\end{itemize}
+\textbf{Big Bang}
+\begin{itemize}[nosep]
+\item Pillars: expansion, CMB, light elements. Name by Hoyle (1949), rival steady state.
+\item CMB: Penzias \& Wilson 1965; 2.725 K, peak $\sim$1 mm; released at recombination, 380,000 yr, 3000 K, $z \approx 1100$; anisotropies 1 in 100,000 (COBE, WMAP, Planck).
+\item BBN (first 3 min): 75\% H, 25\% He by mass, traces D, Li. Inflation (Guth 1980) solves horizon and flatness problems. First stars 100--400 Myr. JWST (Dec 25, 2021). Olbers' paradox: finite age + redshift.
+\end{itemize}
+\textbf{Dark universe}
+\begin{itemize}[nosep]
+\item Zwicky 1933 (Coma Cluster); Rubin 1970s (flat rotation curves); lensing; Bullet Cluster. WIMPs, axions.
+\item Dark energy: Type Ia supernovae 1998 (Perlmutter, Schmidt, Riess; Nobel 2011); accelerating; cosmological constant. 68\% DE, 27\% DM, 5\% ordinary. Flat; heat death.
+\end{itemize}
+\end{summarybox}
+
+\newpage
+\section{Final quiz}
+Mixed and timed: aim for 6 minutes. Short-answer questions need an exact term or number.
+
+\begin{quizbox}[Final quiz]
+\setcounter{qn}{0}
+\q{What is the name of the galaxy, 2.5 million light-years away, that will eventually merge with the Milky Way?}\sa
+\key{Andromeda}{Also called M31.}
+\accept{Andromeda Galaxy; M31; Messier 31}
+\q{Using $H_0 = 70$ km/s/Mpc, a galaxy 50 Mpc away recedes at:}
+\mc{1400 km/s}{3500 km/s}{7000 km/s}{35,000 km/s}
+\key{X}{$70\times50$.}
+\q{Which satellite, launched in 2009 by the European Space Agency, made the most precise map of the CMB?}\sa
+\key{Planck}{Its predecessors were COBE and WMAP.}
+\accept{Planck satellite; Planck observatory}
+\q{A spiral galaxy with a central bar and tightly wound arms would be classified as:}
+\mc{E3}{S0}{SBa}{Sc}
+\key{Y}{Barred, large bulge, tight arms.}
+\q{The flat rotation curves of spiral galaxies are evidence for:}
+\mc{Dark energy}{Dark matter}{Inflation}{Black holes at their centers}
+\key{X}{Unseen mass in a halo.}
+\q{Which scientist coined the phrase ``Big Bang''?}\sa
+\key{Fred Hoyle}{On BBC radio in 1949; he preferred the steady state theory.}
+\accept{Hoyle}
+\q{Light elements formed in the first few minutes after the Big Bang include all of the following EXCEPT:}
+\mc{Deuterium}{Helium}{Lithium}{Carbon}
+\key{Z}{Carbon was made later in stars.}
+\q{The Sun's position in the Milky Way is closest to:}
+\mc{The galactic center}{The edge of the halo}{About halfway out in the disk}{Inside a globular cluster}
+\key{Y}{About 26,000 of the 50,000 light-year radius.}
+\q{What 1998 discovery won the 2011 Nobel Prize in Physics?}\sa
+\key{The accelerating expansion of the universe}{Found with Type Ia supernovae.}
+\accept{accelerating universe; accelerating expansion; dark energy; expansion is accelerating}
+\q{The universe became transparent to light at recombination, when:}
+\mc{Quarks formed protons}{Electrons combined with nuclei into atoms}{The first stars formed}{Inflation ended}
+\key{X}{Free electrons scatter light; neutral atoms don't.}
+\q{What fraction of the universe is dark energy, to the nearest ten percent?}\sa
+\key{About 70\%}{More precisely 68\%.}
+\accept{70; 68; 68 percent; 70 percent; 0.68; 0.7}
+\q{Hubble's law shows that more distant galaxies have larger:}
+\mc{Blueshifts}{Redshifts}{Masses}{Rotation speeds}
+\key{X}{Recession velocity grows with distance.}
+\end{quizbox}
+
+\end{document}
