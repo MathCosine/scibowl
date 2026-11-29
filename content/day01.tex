@@ -188,9 +188,13 @@ Even a weak laser emits quadrillions of photons each second.
 \begin{recallbox}
 \begin{enumerate}[nosep]
 \item Write $E=hf$ and the 1240 shortcut. What does each symbol mean?
+\ck{Using the shortcut $E \approx 1240/\lambda$, what is the energy of a 400 nm photon?}\numans[energy]{3.1}{eV}\key{}{$1240/400 = 3.1$ eV, at the violet end of the visible range.}
 \item Explain the difference between the \emph{color} and the \emph{brightness} of light in terms of photons.
+\ck{Match each property of a light beam to what it sets.}\cmatch{Color (frequency) :: the energy of each photon; Brightness (intensity) :: the number of photons per second}\key{}{A dim blue beam has fewer photons than a bright red one, but each blue photon carries more energy.}
 \item Where does $p = E/c$ come from?
+\ck{A photon has zero rest mass. Its momentum is:}\cmc{Zero}{$E/c$}{$Ec$}{$E/c^2$}\key{X}{From $E^2 = (pc)^2 + (mc^2)^2$ with $m = 0$, so $p = E/c = h/\lambda$.}
 \item What is an electron-volt, and what is it in joules?
+\cblank{One electron-volt is the energy an electron gains crossing 1 volt, equal to [[1.60e-19|1.6e-19|1.602e-19|1.60x10^-19|1.6x10^-19]] joules.}\key{}{$(1.60\times10^{-19}\text{ C})(1\text{ V})$.}
 \end{enumerate}
 \end{recallbox}
 
@@ -351,10 +355,15 @@ Why does this fix the problem? The available thermal energy per oscillator is ab
 \begin{recallbox}
 \begin{enumerate}[nosep]
 \item Define a blackbody in one sentence.
+\ck{A blackbody is an idealized object that:}\cmc{Reflects all light that hits it}{Absorbs all radiation that falls on it}{Emits only visible light}{Has zero temperature}\key{X}{A perfect absorber is also the most efficient thermal emitter, and its spectrum depends only on temperature.}
 \item State Wien's law in words and as a formula. What must the temperature be measured in?
+\ck{In Wien's law, $\lambda_{\max}T = 2.90\times10^{-3}$ m$\cdot$K, the temperature must be in what unit?}\csa\key{Kelvin}{Never Celsius: doubling a temperature only makes sense on an absolute scale.}\accept{K; kelvins; kelvin scale; absolute temperature}
 \item Stefan--Boltzmann: what happens to the power if $T$ doubles? To a star's luminosity if $R$ doubles?
+\ck{A star's surface temperature doubles while its radius stays the same. Its luminosity is multiplied by:}\cmc{2}{4}{8}{16}\key{Z}{$L \propto R^2T^4$: $2^4 = 16$.}
 \item In two sentences, explain why quantizing energy ($E = nhf$) stops the emission blowing up at short wavelengths.
+\ck{Planck fixed the ultraviolet catastrophe by assuming oscillator energies come in multiples of $hf$. Why does that cut off short-wavelength emission?}\cmc{High-frequency oscillators need one big quantum $hf \gg kT$ to get started, which thermal energy rarely supplies}{Short wavelengths can't fit inside the cavity}{Electrons can't move fast enough}{Ultraviolet light is absorbed by the walls}\key{W}{Low-frequency modes are easy to excite; high-frequency ones are frozen out.}
 \item Where do the Sun, the human body, and the CMB peak?
+\ck{Match each blackbody to the region where its emission peaks.}\cmatch{The Sun, 5800 K :: visible, about 500 nm; The human body, 310 K :: infrared, about 9 $\mu$m; The CMB, 2.7 K :: microwave, about 1 mm}\key{}{$\lambda_{\max} = (2.90\times10^{-3})/T$.}
 \end{enumerate}
 \end{recallbox}
 
@@ -551,10 +560,15 @@ $\phi$ (eV, approx.) & 2.1 & 2.3 & 2.3 & 4.3 & 4.7 & 5.6\\
 \begin{recallbox}
 \begin{enumerate}[nosep]
 \item List the three observations that broke the wave theory, and give the photon explanation for each.
+\ck{Which observation of the photoelectric effect could the wave theory NOT explain?}\cmc{Brighter light ejects more electrons}{Below a threshold frequency, no electrons come out no matter how bright the light}{Electrons are ejected from metals}{The effect works in a vacuum}\key{X}{The other two failures: electron energy depends only on frequency, and emission is instantaneous.}
 \item Explain $K_{\max} = hf - \phi$ term by term. Why ``max''?
+\cblank{In $K_{\max} = hf - \phi$, the symbol $\phi$ is the [[work function]], the minimum energy needed to free an electron from the metal's surface.}\key{}{It's ``max'' because electrons from deeper inside lose extra energy on the way out.}
 \item What does the stopping potential measure, and how is it related to $K_{\max}$?
+\ck{Photoelectrons are stopped by a reverse voltage of 2.5 V. What is their maximum kinetic energy?}\numans[maximum kinetic energy]{2.5}{eV}\key{}{$K_{\max} = eV_s$: in electron-volts it equals the stopping potential in volts.}
 \item On the $K_{\max}$ vs.\ $f$ graph, what are the slope, $x$-intercept, and $y$-intercept?
+\ck{Match each feature of the $K_{\max}$ vs.\ $f$ graph to what it means.}\cmatch{Slope :: Planck's constant $h$; $x$-intercept :: the threshold frequency $f_0$; $y$-intercept :: minus the work function, $-\phi$}\key{}{The line for every metal has the same slope.}
 \item Who explained the effect, what prize did it win, and who confirmed it experimentally?
+\ck{Match each person to their role in the photoelectric effect.}\cmatch{Hertz :: first observed it (1887); Einstein :: explained it with photons (1905), Nobel 1921; Millikan :: confirmed the equation and measured $h$ (1916)}\key{}{Einstein's Nobel was for this, not relativity.}
 \end{enumerate}
 \end{recallbox}
 
@@ -677,9 +691,13 @@ Compton won the 1927 Nobel Prize. His experiment convinced most remaining skepti
 \begin{recallbox}
 \begin{enumerate}[nosep]
 \item Why does the wave theory predict no wavelength shift?
+\ck{Why does classical wave theory predict that scattered X-rays keep the same wavelength?}\cmc{An electron shaken by a wave re-radiates at the same frequency}{Waves have no energy}{Electrons absorb all the X-rays}{X-rays travel slower than light}\key{W}{Only the photon picture, a billiard-ball collision, gives a shift.}
 \item Write the Compton formula. What is the shift at $0^\circ$, $90^\circ$, and $180^\circ$?
+\ck{Put these scattering angles in order of increasing Compton shift.}\corder{$0^\circ$ (no shift); $90^\circ$ (2.43 pm); $180^\circ$ (4.86 pm)}\key{}{$\Delta\lambda = (2.43\text{ pm})(1 - \cos\theta)$.}
 \item Why is the effect only noticeable with X-rays and gamma rays?
+\ck{The Compton shift is easy to see with X-rays but not with visible light because:}\cmc{Visible photons have no momentum}{The shift, at most about 5 pm, is tiny compared with visible wavelengths}{Visible light doesn't scatter off electrons}{The formula only applies to X-rays}\key{X}{5 pm on a 500{,}000 pm wavelength is 0.001\%.}
 \item Where does the energy the photon loses go?
+\ck{The energy a photon loses in Compton scattering goes into:}\cmc{Heating the photon}{The recoiling electron's kinetic energy}{A second photon}{The nucleus}\key{X}{The scattered photon has a longer wavelength, so less energy.}
 \end{enumerate}
 \end{recallbox}
 
@@ -776,9 +794,13 @@ So is light a wave or a particle? It is both, depending on the experiment. \term
 \begin{recallbox}
 \begin{enumerate}[nosep]
 \item What is the threshold for pair production, and why is a nucleus needed?
+\ck{What is the minimum photon energy for electron--positron pair production?}\numans[threshold energy]{1.022}{MeV}\key{}{Twice the electron's rest energy, $2(0.511)$. A nucleus must be nearby to take up recoil momentum.}
 \item What is produced when an electron and positron annihilate at rest?
+\ck{An electron and a positron annihilate at rest. They usually produce:}\cmc{One 1.022 MeV photon}{Two 0.511 MeV photons traveling in opposite directions}{A neutron}{Three neutrinos}\key{X}{Two photons back to back conserve momentum. PET scans detect them.}
 \item Order photoelectric, Compton, and pair production by the photon energy where each dominates.
+\ck{Put these processes in order of the photon energy at which each dominates, lowest first.}\corder{Photoelectric effect; Compton scattering; Pair production}\key{}{Pair production is impossible below 1.022 MeV.}
 \item Name two experiments showing light's wave nature and three showing its particle nature.
+\ck{Match each phenomenon to the nature of light it shows.}\cmatch{Double-slit interference :: wave nature; Diffraction :: wave nature; Photoelectric effect :: particle nature; Compton scattering :: particle nature}\key{}{Light is both; which behavior shows depends on the experiment.}
 \end{enumerate}
 \end{recallbox}
 

@@ -97,10 +97,15 @@ $P$ = power, in watts (1 W = 1 J/s). The last two forms substitute $V = IR$ and 
 \begin{recallbox}
 \begin{enumerate}[nosep]
 \item Define current and give its unit. Which way does conventional current flow, and which way do electrons move?
+\ck{In a metal wire, conventional current flows from $+$ to $-$ through the circuit. The electrons actually move:}\cmc{In the same direction}{In the opposite direction}{Back and forth with no net motion}{Perpendicular to the wire}\key{X}{Franklin chose the sign convention before electrons were known.}
 \item Why is drift speed so slow, yet a lamp turns on instantly?
+\ck{Electrons drift at well under 1 mm/s, yet a lamp lights instantly because:}\cmc{Electrons near the lamp start moving at once, pushed by an electric field that spreads at nearly the speed of light}{Electricity travels on the wire's surface at light speed}{The lamp stores charge}{Drift speed increases when the switch closes}\key{W}{Like water in a hose that is already full.}
 \item Write $R = \rho L/A$ and explain each dependence. What happens to $R$ if a wire is stretched to twice its length?
+\ck{A wire is stretched to three times its length at constant volume. Its resistance is multiplied by:}\numans[factor]{9}{}\key{}{$L$ triples and $A$ drops to a third: $R \propto L/A$ goes up by 9.}
 \item Write the three forms of power. When is $I^2R$ the right one, and when is $V^2/R$?
+\ck{Match each situation to the power formula that makes the comparison easiest.}\cmatch{Resistors in series (same current) :: $P = I^2R$; Resistors in parallel (same voltage) :: $P = V^2/R$}\key{}{In series the bigger resistor runs hotter; in parallel the smaller one does.}
 \item What is a kilowatt-hour in joules? Why are transmission lines high voltage?
+\ck{How many joules are in one kilowatt-hour?}\numans[energy]{3.6e6}{J}\key{}{$1000\text{ W}\times3600\text{ s}$. High-voltage lines cut $I^2R$ losses for the same power.}
 \end{enumerate}
 \end{recallbox}
 
@@ -229,10 +234,15 @@ Signs for the loop rule, walking around the loop in whatever direction you choos
 \begin{recallbox}
 \begin{enumerate}[nosep]
 \item Derive the series and parallel formulas from ``same current'' and ``same voltage.''
+\ck{Match each connection to what its resistors share.}\cmatch{Series :: the same current; Parallel :: the same voltage}\key{}{Series: voltages add, so $R_{\text{eq}} = R_1 + R_2$. Parallel: currents add, so $1/R_{\text{eq}} = 1/R_1 + 1/R_2$.}
 \item Why is a parallel combination smaller than its smallest resistor? Why are houses wired in parallel?
+\ck{Adding one more resistor in parallel to a circuit always makes the equivalent resistance:}\cmc{Larger}{Smaller}{Unchanged}{Equal to the new resistor}\key{X}{Another lane for the current. That's why more appliances on one circuit draw more current.}
 \item Solve the A--B--C bulb puzzle from memory, including what happens when C is removed.
+\ck{Identical bulbs B and C are in parallel, in series with identical bulb A. Bulb A's power is how many times B's?}\numans[ratio]{4}{}\key{}{A carries twice the current, and $P = I^2R$.}
 \item State Kirchhoff's rules and the conservation law behind each. Give the sign rules for resistors and batteries.
+\ck{Match each of Kirchhoff's rules to the conservation law behind it.}\cmatch{Junction rule :: conservation of charge; Loop rule :: conservation of energy}\key{}{Crossing a resistor along the current: $-IR$. Crossing a battery from $-$ to $+$: $+\varepsilon$.}
 \item What does a negative current in your answer mean?
+\ck{Solving a circuit with Kirchhoff's rules, you get $I_3 = -0.6$ A. This means:}\cmc{You made an algebra mistake}{0.6 A flows opposite to the direction you guessed}{No current flows}{The battery is broken}\key{X}{The sign just reports direction.}
 \end{enumerate}
 \end{recallbox}
 
@@ -348,10 +358,15 @@ $r$ & internal resistance; $R$ = external load
 \begin{recallbox}
 \begin{enumerate}[nosep]
 \item What is emf, and why isn't it a force? Write the terminal voltage formula. When does it equal the emf?
+\ck{A battery with emf 12.0 V and internal resistance 0.50 $\Omega$ delivers 4.0 A. What is its terminal voltage?}\numans[terminal voltage]{10.0}{V}\key{}{$\varepsilon - Ir = 12 - 2$. It equals the emf only when no current flows.}
 \item What happens in a short circuit?
+\ck{In a short circuit across a battery, the current is limited only by:}\cmc{The wires' length}{The battery's internal resistance}{The battery's emf alone}{Nothing; it is infinite}\key{X}{$I = \varepsilon/r$, and the power is all dumped inside the battery.}
 \item State the maximum power transfer condition and the efficiency there. How do you prove it?
+\ck{When the load resistance equals the internal resistance (maximum power transfer), the efficiency is:}\numans[efficiency]{50}{\%}\key{}{Half the power is wasted inside the source.}
 \item How is each meter connected, and what is its ideal resistance? How is a galvanometer converted to each?
+\ck{Match each meter to how it is connected and its ideal resistance.}\cmatch{Ammeter :: in series, zero resistance; Voltmeter :: in parallel, infinite resistance}\key{}{A galvanometer becomes an ammeter with a small shunt and a voltmeter with a large series resistor.}
 \item What is the balance condition of a Wheatstone bridge?
+\cblank{A Wheatstone bridge is balanced when no current flows through its galvanometer, which happens when $R_1/R_2 = R_3/$[[R4|R_4|R 4]].}\key{}{Then the two midpoints are at the same potential.}
 \end{enumerate}
 \end{recallbox}
 
@@ -462,9 +477,13 @@ Most capacitor-in-a-circuit questions need only two snapshots: \textbf{just afte
 \begin{recallbox}
 \begin{enumerate}[nosep]
 \item Write the loop equation for a charging RC circuit and solve it for $q(t)$.
+\cblank{A capacitor charging through a resistor holds $q(t) = C\varepsilon(1 - e^{-t/RC})$, where the product $RC$ is called the [[time constant|tau|τ]].}\key{}{It comes from solving $R\,dq/dt = \varepsilon - q/C$.}
 \item What are the units of $RC$? What fraction of the final charge is reached at $t = \tau$ and $t = 5\tau$?
+\ck{After one time constant of charging, a capacitor has about what percentage of its final charge?}\numans[percentage@3]{63}{\%}\key{}{$1 - e^{-1} = 0.632$. After $5\tau$, over 99\%.}
 \item How does an uncharged capacitor act just after a switch closes? A fully charged one?
+\ck{Match each moment to how a capacitor behaves.}\cmatch{Just after the switch closes (uncharged) :: like a plain wire; Long after (fully charged) :: like an open switch}\key{}{An inductor behaves the opposite way.}
 \item Where does half of the battery's energy go during charging?
+\ck{When a battery charges a capacitor through a resistor, half of the battery's energy is stored in the capacitor. The other half:}\cmc{Stays in the battery}{Is turned into heat in the resistor}{Is radiated as light}{Is lost to the magnetic field}\key{X}{Whatever the value of $R$.}
 \end{enumerate}
 \end{recallbox}
 
@@ -557,9 +576,13 @@ So a US outlet actually peaks at about $120\sqrt2 \approx 170$ V. AC won the ``W
 \begin{recallbox}
 \begin{enumerate}[nosep]
 \item What are US household voltage and frequency? What is the peak voltage, and why?
+\ck{US outlets supply 120 V rms. What is the peak voltage?}\numans[peak voltage@3]{170}{V}\key{}{$V_{\text{peak}} = \sqrt2\,V_{\text{rms}}$. US frequency: 60 Hz.}
 \item Why did AC win the War of the Currents?
+\ck{AC won the ``War of the Currents'' mainly because:}\cmc{AC is safer than DC}{Transformers can step AC voltage up for transmission and down for homes}{AC motors were invented first}{DC can't power lights}\key{X}{Transformers need a changing current.}
 \item What do a fuse, a breaker, and a GFCI each do? What actually makes a shock dangerous?
+\ck{Match each device to what it does.}\cmatch{Fuse :: melts when the current is too high; Circuit breaker :: trips and can be reset; GFCI :: cuts power when current leaks to ground}\key{}{It's the current through the body, not the voltage alone, that makes a shock dangerous.}
 \item Match Volta, Galvani, Ohm, Kirchhoff, Onnes, and Bardeen--Brattain--Shockley to their work.
+\ck{Match each scientist to their work.}\cmatch{Volta :: the first battery; Galvani :: ``animal electricity'' in frog legs; Ohm :: $V = IR$; Kirchhoff :: junction and loop rules; Onnes :: superconductivity}\key{}{Bardeen, Brattain, and Shockley invented the transistor (1947).}
 \end{enumerate}
 \end{recallbox}
 
