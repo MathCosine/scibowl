@@ -77,10 +77,15 @@ $r$ = radius; $T$ = period; $f$ = the \term{cyclotron frequency}.
 \begin{recallbox}
 \begin{enumerate}[nosep]
 \item Why are magnetic field lines always closed loops? Which magnetic pole is near Earth's geographic North Pole?
+\ck{Magnetic field lines always form closed loops because:}\cmc{Magnets are always round}{There are no isolated magnetic poles (monopoles)}{The field is zero inside magnets}{Earth's field pulls them around}\key{X}{Cut a magnet and you get two magnets. Near Earth's geographic North Pole sits a magnetic south pole.}
 \item Write $\vec F = q\vec v\times\vec B$. Give the right-hand rule. When is the force zero?
+\ck{A charged particle moves parallel to a uniform magnetic field. The magnetic force on it is:}\cmc{Maximum}{Zero}{Perpendicular to $\vec B$ and $\vec v$, and at its largest}{Along $\vec B$}\key{X}{$F = qvB\sin\theta$, and $\sin0^\circ = 0$.}
 \item Why can't a magnetic force change a particle's speed?
+\cblank{A magnetic force can't change a particle's speed because the force is always [[perpendicular|perpendicular to the velocity|at right angles]] to its velocity, so it does no work.}\key{}{It can only bend the path.}
 \item Derive $r = mv/qB$ and the period. Why doesn't the period depend on speed?
+\ck{A proton circles in a uniform magnetic field. If its speed triples, its period of revolution:}\cmc{Triples}{Drops to one third}{Stays the same}{Increases ninefold}\key{Y}{$T = 2\pi m/qB$: the radius triples instead.}
 \item Explain the velocity selector, the mass spectrometer, and the aurora.
+\ck{A velocity selector has $E = 2.0\times10^4$ V/m and $B = 0.10$ T. What speed passes straight through?}\numans[speed]{2.0e5}{m/s}\key{}{$qE = qvB$, so $v = E/B$ for any charge or mass.}
 \end{enumerate}
 \end{recallbox}
 
@@ -198,9 +203,13 @@ Each wire sits in the magnetic field of the other (Section 3 gives $B = \mu_0I/2
 \begin{recallbox}
 \begin{enumerate}[nosep]
 \item Write the force on a wire. When is it zero?
+\ck{The magnetic force on a current-carrying wire is zero when the wire is:}\cmc{Perpendicular to the field}{Parallel to the field}{At $45^\circ$ to the field}{Carrying a large current}\key{X}{$F = ILB\sin\theta$.}
 \item Write the torque on a loop and define $\mu$. At what orientation is the torque largest?
+\ck{A 50-turn loop of area 0.020 m$^2$ carries 2.0 A. What is its magnetic dipole moment?}\numans[magnetic moment]{2.0}{A$\cdot$m$^2$}\key{}{$\mu = NIA$. The torque $\mu B\sin\theta$ is largest when the loop's plane is parallel to $\vec B$.}
 \item What does a commutator do in a DC motor?
+\ck{In a DC motor, the commutator:}\cmc{Increases the voltage}{Reverses the current in the coil every half turn}{Stores energy}{Cools the motor}\key{X}{So the torque keeps turning the coil the same way.}
 \item Do parallel currents in the same direction attract or repel? How was the ampere once defined?
+\ck{Two long parallel wires carry currents in opposite directions. They:}\cmc{Attract}{Repel}{Feel no force}{Twist}\key{X}{Same direction attracts, opposite repels: the reverse of charges.}
 \end{enumerate}
 \end{recallbox}
 
@@ -311,9 +320,13 @@ Going around a circle of radius $r$ centered on a long wire, $B(2\pi r) = \mu_0I
 \begin{recallbox}
 \begin{enumerate}[nosep]
 \item What did \O{}rsted discover, and when?
+\ck{In 1820, Hans Christian \O{}rsted discovered that:}\cmc{Magnets attract iron}{An electric current deflects a compass needle}{A changing magnetic field makes a current}{Light is an electromagnetic wave}\key{X}{Currents make magnetic fields, linking electricity and magnetism.}
 \item Write the field of a long wire, a loop's center, and a solenoid. Which way do the field lines around a wire go?
+\ck{Match each current shape to its magnetic field.}\cmatch{Long straight wire :: $\mu_0I/2\pi r$, circles around the wire; Center of a circular loop :: $\mu_0NI/2R$; Inside a long solenoid :: $\mu_0nI$, uniform}\key{}{Use the right-hand grip rule: thumb along the current, fingers curl with $\vec B$.}
 \item Use Amp\`ere's law to derive the wire and solenoid fields.
+\ck{Ampère's law relates the line integral of $\vec B$ around a closed path to:}\cmc{The charge enclosed}{The current passing through the path}{The magnetic flux through the path}{The electric field}\key{X}{$\oint\vec B\cdot d\vec\ell = \mu_0I_{\text{enc}}$.}
 \item Define ferro-, para-, and diamagnetism with an example of each. What is the Curie temperature?
+\ck{Match each kind of magnetism to an example.}\cmatch{Ferromagnetic :: iron; Paramagnetic :: aluminum; Diamagnetic :: water}\key{}{Above the Curie temperature, a ferromagnet loses its permanent magnetism.}
 \end{enumerate}
 \end{recallbox}
 
@@ -430,10 +443,15 @@ More turns on the secondary steps the voltage up and the current down. Transform
 \begin{recallbox}
 \begin{enumerate}[nosep]
 \item Define magnetic flux and its unit. State Faraday's law. What are three ways to change flux?
+\ck{A 1.0 m$^2$ loop sits at $60^\circ$ between its normal and a 0.40 T field. What is the flux through it?}\numans[flux]{0.20}{Wb}\key{}{$\Phi = BA\cos\theta = 0.40(1.0)(0.5)$.}
 \item State Lenz's law. Which conservation law is behind it? What happens when you push a north pole into a coil?
+\ck{A bar magnet's north pole is pulled away from a wire loop. The loop's induced current makes the loop:}\cmc{Repel the magnet}{Attract the magnet}{Exert no force}{Heat up the magnet}\key{X}{Lenz's law: it opposes the decrease in flux by attracting the magnet back.}
 \item Derive $\varepsilon = BLv$. Where does the electrical energy come from?
+\ck{A 0.50 m rod slides at 2.0 m/s perpendicular to a 0.60 T field. What emf is induced across it?}\numans[emf]{0.60}{V}\key{}{$\varepsilon = BLv$. The energy comes from the work done pushing the rod.}
 \item Derive the generator's emf. Write the transformer equations. Why must transformers use AC?
+\ck{A transformer has 50 primary turns and 500 secondary turns. With 12 V AC in, what is the output voltage?}\numans[output voltage]{120}{V}\key{}{$V_s/V_p = N_s/N_p$. A steady DC current would make no changing flux, so no output.}
 \item What are eddy currents, and where are they useful or harmful?
+\ck{A magnet falls slowly through a copper pipe because of:}\cmc{Air resistance}{Eddy currents that oppose its motion}{Magnetic attraction to copper}{Static electricity}\key{X}{Eddy currents also power magnetic brakes and induction cooktops.}
 \end{enumerate}
 \end{recallbox}
 
@@ -573,10 +591,15 @@ exactly the measured speed of light. Maxwell concluded that light is an electrom
 \begin{recallbox}
 \begin{enumerate}[nosep]
 \item Define inductance and its unit. Why is an inductor like mass? Write its stored energy and the field's energy density.
+\ck{An inductor resists changes in current the way mass resists changes in:}\cmc{Position}{Velocity}{Temperature}{Charge}\key{X}{Its energy $\tfrac12LI^2$ looks like $\tfrac12mv^2$.}
 \item Write $I(t)$ for an RL circuit and its time constant. How does an inductor act just after a switch closes, and long after?
+\ck{Match each moment to how an inductor behaves in a DC circuit.}\cmatch{Just after the switch closes :: like an open circuit; Long after :: like a plain wire}\key{}{The current rises as $1 - e^{-t/\tau}$ with $\tau = L/R$. The opposite of a capacitor.}
 \item Why does an LC circuit oscillate? Give its frequency.
+\ck{An LC circuit's resonant frequency is $f$. If both $L$ and $C$ are doubled, the new frequency is:}\cmc{$f/4$}{$f/2$}{$2f$}{$4f$}\key{X}{$f = 1/(2\pi\sqrt{LC})$, and $LC$ goes up by 4.}
 \item What is displacement current, and why did Maxwell need it? State the four equations in words.
+\ck{Match each of Maxwell's equations to what it says.}\cmatch{Gauss's law :: electric field lines start and end on charges; Gauss's law for magnetism :: there are no magnetic monopoles; Faraday's law :: a changing magnetic field makes an electric field; Ampère--Maxwell law :: currents and changing electric fields make magnetic fields}\key{}{Maxwell added the displacement current to Ampère's law.}
 \item How did Maxwell predict the speed of light? Who confirmed EM waves, and when?
+\ck{Who first produced and detected electromagnetic (radio) waves in the lab?}\csa\key{Heinrich Hertz}{In 1887, confirming Maxwell's prediction that light is an EM wave with $c = 1/\sqrt{\mu_0\varepsilon_0}$.}\accept{Hertz}
 \end{enumerate}
 \end{recallbox}
 
