@@ -1,0 +1,970 @@
+\newcommand{\dayheader}{Day 1 \textperiodcentered{} Photons \& Quantum Light}
+\input{sbstyle}
+\usetikzlibrary{positioning,shapes.geometric}
+
+\begin{document}
+
+\begin{tcolorbox}[colback=accent,colframe=accent,arc=2pt,left=10pt,top=8pt,bottom=8pt]
+\color{white}
+{\small DAY 1 \textperiodcentered{} FRI NOV 6 \textperiodcentered{} PHYSICS \textperiodcentered{} MODERN PHYSICS I}\\[2pt]
+{\LARGE\bfseries Photons \& Quantum Light}\\[3pt]
+{\small Waves review \textperiodcentered{} The photon \textperiodcentered{} Blackbody radiation \textperiodcentered{} Photoelectric effect \textperiodcentered{} Compton scattering \textperiodcentered{} Pair production}
+\end{tcolorbox}
+
+\textbf{How to use this handout (no notes needed).}
+\begin{enumerate}[nosep]
+\item Before each section, glance at the purple \textbf{Read to answer} box so you read with a target.
+\item Read the section once. Don't take notes.
+\item Cover the page and do the \textbf{Close and recall} box out loud. Check anything you blanked on.
+\item Do the \textbf{Check yourself} questions. Mark every miss with a star in the margin.
+\item The \textbf{summary sheet} near the end is your notes. Before the competition, reread it and your starred items only.
+\end{enumerate}
+
+\textbf{Why this matters.} Modern physics is one of the most common sources of physics questions in Science Bowl, because the formulas are short and the facts (who discovered what, which experiment showed what) make fast toss-ups. Today's ideas are also the foundation for the later handouts on atoms, nuclear physics, and particle physics.
+
+%==========================================================
+\section{Background: light as a wave}
+
+\begin{readfor}
+\begin{itemize}[nosep]
+\item How are wavelength, frequency, and the speed of light related?
+\item What is the order of the electromagnetic spectrum?
+\end{itemize}
+\end{readfor}
+
+Before 1900, physicists were confident that light was a \term{wave}: a traveling disturbance in electric and magnetic fields, called an \term{electromagnetic (EM) wave}. To talk about photons we first need the vocabulary of waves.
+
+\begin{center}
+\begin{tikzpicture}
+\draw[-{Stealth}] (0,0) -- (9,0) node[right,font=\footnotesize]{direction of travel};
+\draw[thick,accent,domain=0:8.4,samples=120] plot (\x,{0.8*sin(\x*180/1.4*1)});
+\draw[{Stealth}-{Stealth}] (0.7,1.15) -- (3.5,1.15) node[midway,above,font=\footnotesize]{wavelength $\lambda$};
+\draw[dashed,gray] (0.7,0.8) -- (0.7,1.25); \draw[dashed,gray] (3.5,0.8) -- (3.5,1.25);
+\draw[{Stealth}-{Stealth}] (5.6,0) -- (5.6,0.8) node[midway,right,font=\footnotesize]{amplitude};
+\end{tikzpicture}
+\end{center}
+
+\begin{itemize}
+\item \term{Wavelength} $\lambda$ (Greek ``lambda''): the distance from one crest to the next. Measured in meters; for light we usually use nanometers (1 nm $=10^{-9}$ m).
+\item \term{Frequency} $f$ (sometimes written $\nu$, ``nu''): how many crests pass a fixed point each second. Measured in hertz (1 Hz = 1 per second).
+\item \term{Amplitude}: how tall the wave is. For light, a bigger amplitude means a brighter beam (higher \term{intensity}).
+\end{itemize}
+
+All EM waves travel through vacuum at the same speed, the \term{speed of light} $c = 3.00\times10^{8}$ m/s. Because a wave moves forward one wavelength every time one crest passes, speed = (distance per crest) $\times$ (crests per second):
+
+\begin{keybox}[The wave equation]
+\[ c = f\lambda \]
+$c$ = speed of light, $f$ = frequency, $\lambda$ = wavelength. Since $c$ is fixed, $f$ and $\lambda$ are \textbf{inversely proportional}: double the frequency and the wavelength halves.
+\end{keybox}
+
+The full range of EM waves is the \term{electromagnetic spectrum}. Visible light is a tiny slice of it, from about 700 nm (red) to 400 nm (violet).
+
+\begin{center}
+\begin{tikzpicture}[x=1.85cm]
+\foreach \i/\n/\c in {0/Radio/red!15,1/Microwave/orange!15,2/Infrared/red!25,3/Visible/yellow!40,4/Ultraviolet/violet!20,5/X-ray/blue!15,6/Gamma ray/blue!30}{
+  \fill[\c] (\i,0) rectangle (\i+1,0.6);
+  \node[font=\footnotesize] at (\i+0.5,0.3) {\n};
+}
+\draw (0,0) rectangle (7,0.6);
+\draw[-{Stealth}] (0,-0.3) -- (7,-0.3) node[right,font=\footnotesize]{higher $f$};
+\draw[-{Stealth}] (7,0.9) -- (0,0.9) node[left,font=\footnotesize]{longer $\lambda$};
+\end{tikzpicture}
+\end{center}
+
+\begin{tipbox}
+Memorize the order of the spectrum: \textbf{R}adio, \textbf{M}icrowave, \textbf{I}nfrared, \textbf{V}isible, \textbf{U}ltraviolet, \textbf{X}-ray, \textbf{G}amma (``Raging Martians Invaded Venus Using X-ray Guns''). Within visible light the order is ROYGBIV from long to short wavelength. Questions like ``which has the highest frequency?'' or ``which has the longest wavelength?'' are free points.
+\end{tipbox}
+
+\begin{recallbox}
+\begin{enumerate}[nosep]
+\item Write $c=f\lambda$. If the frequency doubles, what happens to the wavelength, and why?
+\item List the EM spectrum from longest to shortest wavelength.
+\item Which visible color has the highest frequency? Which has the longest wavelength?
+\end{enumerate}
+\end{recallbox}
+
+\begin{quizbox}
+\q{Which of the following types of electromagnetic radiation has the longest wavelength?}
+\mc{Ultraviolet}{X-rays}{Microwaves}{Infrared}
+\q{A radio station broadcasts at 100 MHz ($1.00\times10^{8}$ Hz). What is the wavelength of its signal?}
+\mc{0.3 m}{3 m}{30 m}{300 m}
+\q{Within visible light, which color has the highest frequency?}
+\mc{Red}{Yellow}{Green}{Violet}
+\end{quizbox}
+
+\probpage{Problems 1--2: Waves}
+\begin{example}{Example 1 \textperiodcentered{} Calculation}
+A microwave oven runs at 2.45 GHz. What is the wavelength of its microwaves, in centimeters?
+\level{1}
+\hint{$\lambda = c/f$. Remember 1 GHz $= 10^9$ Hz.}
+\numans[wavelength]{12.2}{cm}
+\end{example}
+\vfill
+\begin{example}{Example 2 \textperiodcentered{} Calculation}
+A green laser pointer emits light of wavelength 532 nm. What is its frequency?
+\level{1}
+\hint{$f = c/\lambda$ with $\lambda$ in meters.}
+\numans[frequency]{5.64e14}{Hz}
+\end{example}
+\vfill
+
+\solpage{Solutions 1--2}
+\begin{solbox}{Solution 1}
+$\lambda = c/f = (3.00\times10^8)/(2.45\times10^9) = 0.122$ m $= 12.2$ cm. (That's why the standing-wave hot spots in a microwave are about 6 cm apart: half a wavelength.)
+\ans{12.2 cm}
+\end{solbox}
+\begin{solbox}{Solution 2}
+$f = c/\lambda = (3.00\times10^8)/(532\times10^{-9}) = 5.64\times10^{14}$ Hz.
+\ans{$5.64\times10^{14}$ Hz}
+\end{solbox}
+\vfill
+
+
+%==========================================================
+\section{The photon: light comes in packets}
+
+\begin{readfor}
+\begin{itemize}[nosep]
+\item What sets the energy of a single photon?
+\item What does making light brighter actually change?
+\item Why does a massless photon still have momentum?
+\end{itemize}
+\end{readfor}
+
+\subsection{The idea}
+The wave picture explains a lot (interference, diffraction), but around 1900--1905 several experiments gave results that a wave simply cannot produce. The fix, proposed by Max Planck (1900) and taken seriously by Albert Einstein (1905), is that light energy is not spread smoothly through the wave. It is delivered in tiny indivisible packets called \term{photons}. You can have 1 photon or 2 photons, but never 1.5 photons.
+
+The key rule is that \emph{the energy of one photon depends only on its frequency}:
+
+\begin{keybox}[Photon energy]
+\[ E = hf = \frac{hc}{\lambda} \]
+\begin{tabular}{@{}ll}
+$E$ & energy of \emph{one} photon (joules, J)\\
+$h$ & \term{Planck's constant}, $6.63\times10^{-34}$ J$\cdot$s, a fundamental constant of nature\\
+$f$ & frequency of the light (Hz)\\
+$\lambda$ & wavelength (m); the second form comes from substituting $f = c/\lambda$
+\end{tabular}
+\end{keybox}
+
+\textbf{What the formula says.} Each photon of high-frequency light (UV, X-ray) carries a big chunk of energy; each photon of low-frequency light (radio, infrared) carries a tiny chunk. Planck's constant is the ``exchange rate'' between frequency and energy. Because $h$ is so small, a single photon of visible light carries only about $4\times10^{-19}$ J, which is why everyday light seems continuous: a light bulb emits around $10^{20}$ photons per second.
+
+\textbf{Brightness vs.\ color.} This is the single most important idea of the day:
+\begin{itemize}
+\item The \term{color} (frequency) of light sets the energy \emph{per photon}.
+\item The \term{brightness} (intensity) of light sets \emph{how many} photons arrive per second.
+\end{itemize}
+A dim blue beam has fewer photons than a bright red beam, but each blue photon is more energetic than each red photon.
+
+\subsection{The electron-volt}
+Joules are awkwardly large for single photons and atoms, so physicists use the \term{electron-volt} (eV): the energy an electron gains when it is pushed through a voltage difference of 1 volt. Since energy = charge $\times$ voltage and the electron's charge is $e = 1.60\times10^{-19}$ C,
+\[ 1\text{ eV} = (1.60\times10^{-19}\text{ C})(1\text{ V}) = 1.60\times10^{-19}\text{ J}. \]
+Visible photons have energies of roughly 1.8 eV (red) to 3.1 eV (violet). X-ray photons are thousands of eV (keV); gamma rays are millions (MeV).
+
+\begin{keybox}[The most useful shortcut of the day]
+Converting $hc$ into eV and nm gives $hc \approx 1240$ eV$\cdot$nm. So
+\[ E\,(\text{in eV}) \approx \frac{1240}{\lambda\,(\text{in nm})} \]
+This turns most photon problems into one division. Example: 500 nm light $\to$ $1240/500 \approx 2.5$ eV per photon.
+\end{keybox}
+
+\subsection{Photon momentum}
+Photons have \term{zero rest mass}, yet they carry \term{momentum}. (Momentum is ``how hard something hits.'') Einstein's relativity gives the relation $E^2 = (pc)^2 + (mc^2)^2$ for any particle; you will see it in the relativity handout. With $m = 0$ this reduces to $E = pc$. Substituting $E = hc/\lambda$:
+
+\begin{keybox}[Photon momentum]
+\[ p = \frac{E}{c} = \frac{h}{\lambda} \]
+$p$ = momentum (kg$\cdot$m/s). Shorter wavelength means more momentum. This is why light can push on things (\term{radiation pressure}), which is the principle of solar sails.
+\end{keybox}
+
+\begin{exbox}
+\textbf{Problem.} A 1.0 mW red laser pointer emits light of wavelength 650 nm. How many photons does it emit per second?
+
+\textbf{Solution.} Energy per photon: $E = 1240/650 \approx 1.91$ eV $= 1.91 \times 1.60\times10^{-19} \approx 3.06\times10^{-19}$ J. The laser emits $1.0\times10^{-3}$ J every second, so the number of photons per second is
+\[ N = \frac{1.0\times10^{-3}\text{ J/s}}{3.06\times10^{-19}\text{ J}} \approx 3.3\times10^{15}\text{ photons/s}. \]
+Even a weak laser emits quadrillions of photons each second.
+\end{exbox}
+
+\begin{recallbox}
+\begin{enumerate}[nosep]
+\item Write $E=hf$ and the 1240 shortcut. What does each symbol mean?
+\item Explain the difference between the \emph{color} and the \emph{brightness} of light in terms of photons.
+\item Where does $p = E/c$ come from?
+\item What is an electron-volt, and what is it in joules?
+\end{enumerate}
+\end{recallbox}
+
+\begin{quizbox}
+\q{Which of the following has the greatest energy per photon?}
+\mc{Red light}{Infrared}{Ultraviolet}{Microwaves}
+\q{Approximately what is the energy, in electron-volts, of a 620 nm photon?}
+\mc{0.5}{2.0}{3.1}{6.2}
+\q{If a photon's wavelength is halved, its momentum:}
+\mc{Halves}{Stays the same}{Doubles}{Quadruples}
+\q{Which is a correct SI unit for Planck's constant?}
+\mc{J/s}{J$\cdot$s}{W}{N/m}
+\q{Making a beam of green light brighter without changing its color increases:}
+\mc{The energy of each photon}{The number of photons per second}{The frequency of the light}{The speed of the photons}
+\end{quizbox}
+
+\probpage{Problems 3--5: Photons}
+\begin{example}{Example 3 \textperiodcentered{} Calculation}
+A 60 W sodium lamp converts 10\% of its power into yellow light of wavelength 589 nm. How many 589 nm photons does it emit per second?
+\level{2}
+\hint{Energy per photon from the 1240 shortcut, converted to joules. Visible power is 6.0 W.}
+\hint{Photons per second $=$ (power in that light) / (energy per photon).}
+\numans[photons per second]{1.78e19}{s$^{-1}$}
+\end{example}
+\vfill
+\begin{example}{Example 4 \textperiodcentered{} Calculation}
+Sunlight of intensity 1.0 kW/m$^2$ falls straight onto a 10 m$^2$ solar sail. Find the force on the sail if (a) it absorbs all the light, (b) it reflects all the light straight back.
+\level{3}
+\hint{Each photon carries momentum $p = E/c$, so a beam of power $P$ delivers momentum at a rate $P/c$. Force is the rate of momentum change.}
+\hint{A reflected photon reverses its momentum, so the change is twice as big.}
+\numans[(a) absorbing]{3.33e-5}{N}
+\numans[(b) reflecting]{6.67e-5}{N}
+\end{example}
+\vfill
+\begin{example}{Example 5 \textperiodcentered{} Calculation}
+What is the momentum of a 10.0 keV X-ray photon?
+\level{2}
+\hint{$p = E/c$. Convert keV to joules with $1\text{ eV} = 1.60\times10^{-19}$ J.}
+\numans[momentum]{5.33e-24}{kg$\cdot$m/s}
+\end{example}
+\vfill
+
+\solpage{Solutions 3--5}
+\begin{solbox}{Solution 3}
+$E = 1240/589 = 2.11$ eV $= 2.11\times1.60\times10^{-19} = 3.37\times10^{-19}$ J. The lamp puts $0.10\times60 = 6.0$ W into this light, so $N = 6.0/(3.37\times10^{-19}) = 1.78\times10^{19}$ photons per second.
+\ans{$1.8\times10^{19}$ photons/s}
+\end{solbox}
+\begin{solbox}{Solution 4}
+The beam carries power $P = IA = (1000)(10) = 1.0\times10^4$ W. Momentum arrives at rate $P/c$, so (a) $F = P/c = 10^4/(3.00\times10^8) = 3.3\times10^{-5}$ N. (b) Reflection reverses each photon's momentum, doubling the change: $F = 2P/c = 6.7\times10^{-5}$ N. Tiny, but it acts continuously and needs no fuel.
+\ans{(a) $3.3\times10^{-5}$ N; (b) $6.7\times10^{-5}$ N}
+\end{solbox}
+\begin{solbox}{Solution 5}
+$E = 1.00\times10^4\times1.60\times10^{-19} = 1.60\times10^{-15}$ J, so $p = E/c = 1.60\times10^{-15}/(3.00\times10^8) = 5.33\times10^{-24}$ kg$\cdot$m/s.
+\ans{$5.3\times10^{-24}$ kg$\cdot$m/s}
+\end{solbox}
+\vfill
+
+
+%==========================================================
+\section{Blackbody radiation}
+
+\begin{readfor}
+\begin{itemize}[nosep]
+\item What is a blackbody, and why does its spectrum depend only on temperature?
+\item Which two features of the spectrum change as temperature rises, and which law describes each?
+\item What was the ultraviolet catastrophe, and how did Planck fix it?
+\end{itemize}
+\end{readfor}
+
+\subsection{Everything glows}
+Every object above absolute zero emits electromagnetic radiation, because the charged particles inside it are constantly jiggling with thermal energy, and accelerating charges emit EM waves. This is \term{thermal radiation}. At room temperature it is invisible infrared (thermal cameras see it). Heat a piece of iron and it glows dull red, then orange, then yellow-white: as temperature rises, the light shifts toward shorter wavelengths and gets much brighter.
+
+A \term{blackbody} is an idealized object that \emph{absorbs all radiation} that falls on it, reflecting nothing. A good absorber is also a good emitter, so a blackbody is the most efficient possible thermal emitter, and its emitted spectrum depends \emph{only on its temperature}, not on what it is made of. The classic lab version is a hollow box with a tiny hole: light that enters the hole bounces around inside and is absorbed before it can escape. Stars, glowing coals, and even your body are good approximations.
+
+\subsection{The blackbody spectrum}
+If you measure how much energy a blackbody emits at each wavelength, you get a characteristic hump-shaped curve:
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=11cm,height=6cm,xmin=0,xmax=3,ymin=0,ymax=1.12,
+  xlabel={wavelength ($\mu$m)},ylabel={intensity emitted},yticklabels={},ytick=\empty,
+  axis lines=left,samples=160,domain=0.15:3,legend style={font=\footnotesize,draw=none},legend pos=north east]
+\fill[yellow!25] (axis cs:0.38,0) rectangle (axis cs:0.75,1.12);
+\addplot[thick,blue!70!black] {x^(-5)/(exp(14388/(x*6000))-1)*3.8};
+\addplot[thick,orange!80!black] {x^(-5)/(exp(14388/(x*5000))-1)*3.8};
+\addplot[thick,red!75!black] {x^(-5)/(exp(14388/(x*4000))-1)*3.8};
+\legend{6000 K,5000 K,4000 K}
+\draw[dashed,gray] (axis cs:0.483,0) -- (axis cs:0.483,1.016);
+\draw[dashed,gray] (axis cs:0.58,0) -- (axis cs:0.58,0.408);
+\draw[dashed,gray] (axis cs:0.725,0) -- (axis cs:0.725,0.134);
+\node[font=\scriptsize] at (axis cs:0.565,1.06) {visible};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+Two features of this graph are each captured by a law:
+\begin{enumerate}
+\item \textbf{The peak moves left as the temperature rises} (dashed lines). Hotter objects emit most strongly at shorter wavelengths. $\to$ \emph{Wien's law}.
+\item \textbf{The whole curve gets much taller} as the temperature rises. The total energy emitted (the area under the curve) grows very fast with temperature. $\to$ \emph{Stefan--Boltzmann law}.
+\end{enumerate}
+
+\subsection{Wien's displacement law}
+\begin{keybox}[Wien's displacement law]
+\[ \lambda_{\max}\, T = b, \qquad b = 2.90\times10^{-3}\text{ m}\cdot\text{K} \]
+\begin{tabular}{@{}ll}
+$\lambda_{\max}$ & wavelength at which the emission is strongest (the peak of the curve), in meters\\
+$T$ & temperature in \textbf{kelvin} (K $=$ $^\circ$C $+ 273$); never use Celsius here\\
+$b$ & Wien's constant
+\end{tabular}
+\end{keybox}
+
+\textbf{What the formula says.} Peak wavelength and temperature are inversely proportional: double the temperature and the peak wavelength halves. This is how astronomers measure the temperature of a star from millions of light-years away: find the color where the star is brightest, then $T = b/\lambda_{\max}$.
+
+\begin{exbox}
+\textbf{Problem.} The Sun's surface is about 5800 K. Where does its spectrum peak? What about a human body at 310 K?
+
+\textbf{Solution.} Sun: $\lambda_{\max} = 2.90\times10^{-3}/5800 = 5.0\times10^{-7}$ m $= 500$ nm, in the green part of the visible spectrum. (Our eyes evolved to be most sensitive near here.) Human: $\lambda_{\max} = 2.90\times10^{-3}/310 \approx 9.4\times10^{-6}$ m $= 9.4\ \mu$m, deep infrared. That's why night-vision thermal cameras are infrared cameras.
+\end{exbox}
+
+\subsection{Stefan--Boltzmann law}
+\begin{keybox}[Stefan--Boltzmann law]
+\[ P = \varepsilon\,\sigma A T^4, \qquad \sigma = 5.67\times10^{-8}\ \text{W}/(\text{m}^2\cdot\text{K}^4) \]
+\begin{tabular}{@{}ll}
+$P$ & total power radiated, in watts (energy per second, all wavelengths combined)\\
+$\varepsilon$ & \term{emissivity}, from 0 to 1; equal to 1 for a perfect blackbody\\
+$\sigma$ & Stefan--Boltzmann constant (``sigma'')\\
+$A$ & surface area of the object (m$^2$)\\
+$T$ & absolute temperature (K)
+\end{tabular}
+\end{keybox}
+
+\textbf{What the formula says.} Power depends on the \emph{fourth power} of temperature, which is an extremely strong dependence. Double the temperature and the power goes up by $2^4 = 16$. Triple it and the power goes up by $3^4 = 81$. Area matters linearly: twice the surface, twice the power.
+
+For a star, which is a sphere of radius $R$ with $\varepsilon \approx 1$, the area is $4\pi R^2$, giving the star's \term{luminosity} (total power output):
+\[ L = 4\pi R^2 \sigma T^4 \qquad\Rightarrow\qquad L \propto R^2 T^4 . \]
+
+\begin{exbox}
+\textbf{Problem.} Star A has the same surface temperature as the Sun but 10 times its radius. Star B has the Sun's radius but twice its temperature. Which is more luminous?
+
+\textbf{Solution.} Using $L \propto R^2 T^4$: Star A has $10^2 = 100$ times the Sun's luminosity. Star B has $2^4 = 16$ times. Star A wins. (Plugging the Sun's real values, $R = 6.96\times10^8$ m and $T = 5778$ K, into $L = 4\pi R^2\sigma T^4$ gives $L_\odot \approx 3.8\times10^{26}$ W, the measured solar luminosity.)
+\end{exbox}
+
+\subsection{The ultraviolet catastrophe and Planck's fix}
+Classical physics tried to predict the blackbody curve. Its result, the \term{Rayleigh--Jeans law}, says intensity grows like $1/\lambda^4$. It matches the data at long wavelengths, but as $\lambda \to 0$ it shoots off to infinity, predicting that every warm object should blast out infinite energy in the ultraviolet and beyond. This absurd prediction was nicknamed the \term{ultraviolet catastrophe}.
+
+In 1900 \term{Max Planck} found a formula that matched the data perfectly, but only by making a strange assumption: the oscillating charges in the walls can only have energies in whole-number multiples of $hf$,
+\[ E = nhf, \qquad n = 0, 1, 2, 3, \ldots \]
+Why does this fix the problem? The available thermal energy per oscillator is about $kT$ ($k$ is Boltzmann's constant; at room temperature $kT \approx 0.025$ eV). Low-frequency oscillators have small quanta $hf$ that are easy to excite. High-frequency oscillators need a single large quantum $hf \gg kT$ just to start vibrating, and they almost never get it. So the high-frequency (short-wavelength) emission is cut off, and the curve comes back down to zero instead of exploding. This was the birth of \term{quantum theory}, and it is why $h$ is named after Planck. He won the 1918 Nobel Prize.
+
+\begin{tipbox}
+\begin{itemize}
+\item Reference temperatures and peaks: Sun $\approx$ 5800 K $\to$ 500 nm; human $\approx$ 310 K $\to$ 9.4 $\mu$m (IR); \term{cosmic microwave background (CMB)} $\approx$ 2.7 K $\to$ about 1 mm (microwave). The CMB is the most perfect blackbody ever measured.
+\item Star colors run from blue-white (hottest, $>$ 10{,}000 K) to red (coolest, $\sim$3000 K). This is the opposite of the ``red hot / blue cold'' convention on faucets.
+\item Always convert to kelvin. ``Doubling'' a temperature only makes sense in kelvin.
+\end{itemize}
+\end{tipbox}
+
+\begin{recallbox}
+\begin{enumerate}[nosep]
+\item Define a blackbody in one sentence.
+\item State Wien's law in words and as a formula. What must the temperature be measured in?
+\item Stefan--Boltzmann: what happens to the power if $T$ doubles? To a star's luminosity if $R$ doubles?
+\item In two sentences, explain why quantizing energy ($E = nhf$) stops the emission blowing up at short wavelengths.
+\item Where do the Sun, the human body, and the CMB peak?
+\end{enumerate}
+\end{recallbox}
+
+\begin{quizbox}
+\q{If the absolute temperature of a blackbody doubles, its total radiated power is multiplied by:}
+\mc{2}{4}{8}{16}
+\q{A star's emission peaks at 290 nm. Its surface temperature is closest to:}
+\mc{1{,}000 K}{5{,}800 K}{10{,}000 K}{29{,}000 K}
+\q{Which star color indicates the hottest surface?}
+\mc{Red}{Orange}{Yellow}{Blue-white}
+\q{Planck resolved the ultraviolet catastrophe by assuming:}
+\mc{Light is a transverse wave}{Oscillator energy comes in multiples of $hf$}{Electrons orbit in fixed shells}{The speed of light is constant}
+\q{What is the name of the classical law that incorrectly predicted infinite emission at short wavelengths?}\sa\accept{Rayleigh-Jeans; Rayleigh Jeans law; Rayleigh-Jeans formula}
+\end{quizbox}
+
+\probpage{Problems 6--8: Blackbody radiation}
+\begin{example}{Example 6 \textperiodcentered{} Calculation}
+A star's spectrum peaks at 725 nm. Estimate its surface temperature.
+\level{1}
+\hint{Wien's law: $T = b/\lambda_{\max}$ with $b = 2.90\times10^{-3}$ m$\cdot$K.}
+\numans[temperature]{4000}{K}
+\end{example}
+\vfill
+\begin{example}{Example 7 \textperiodcentered{} Calculation}
+A tungsten filament is heated from 2000 K to 3000 K. By what factor does the power it radiates increase? (Assume its area and emissivity stay the same.)
+\level{1}
+\hint{$P \propto T^4$, so the factor is $(T_2/T_1)^4$.}
+\numans[factor]{5.06}{}
+\end{example}
+\vfill
+\begin{example}{Example 8 \textperiodcentered{} Calculation}
+Treat Earth as a blackbody with no atmosphere and no reflection, at distance $d = 1.50\times10^{11}$ m from the Sun ($L_\odot = 3.8\times10^{26}$ W). Earth absorbs sunlight on its cross-section $\pi R^2$ and radiates from its whole surface $4\pi R^2$. Find Earth's equilibrium temperature.
+\level{3}
+\hint{Sunlight intensity at Earth: $I = L/(4\pi d^2)$. Power absorbed $= I\pi R^2$.}
+\hint{Set absorbed power equal to emitted power $4\pi R^2\sigma T^4$. The radius cancels.}
+\numans[temperature]{278}{K}
+\end{example}
+\vfill
+
+\solpage{Solutions 6--8}
+\begin{solbox}{Solution 6}
+$T = (2.90\times10^{-3})/(725\times10^{-9}) = 4.0\times10^3$ K, an orange K-type star.
+\ans{4000 K}
+\end{solbox}
+\begin{solbox}{Solution 7}
+$(3000/2000)^4 = 1.5^4 = 5.06$. A 50\% rise in temperature gives five times the power.
+\ans{about 5.1}
+\end{solbox}
+\begin{solbox}{Solution 8}
+Absorbed: $\dfrac{L}{4\pi d^2}\pi R^2$. Emitted: $4\pi R^2\sigma T^4$. Setting them equal, $R$ cancels:
+\[ T = \left(\frac{L}{16\pi\sigma d^2}\right)^{1/4} = \left(\frac{3.8\times10^{26}}{16\pi(5.67\times10^{-8})(1.50\times10^{11})^2}\right)^{1/4} \approx 278\text{ K}. \]
+That's about $5^\circ$C. The real average is about 288 K: Earth reflects 30\% of sunlight (cooling it) but the greenhouse effect warms it more.
+\ans{about 278 K}
+\end{solbox}
+\vfill
+
+
+%==========================================================
+\section{The photoelectric effect}
+
+\begin{readfor}
+\begin{itemize}[nosep]
+\item Which observations could the wave theory not explain?
+\item How does the photon picture explain each one?
+\item What do the slope and intercepts of the $K_{\max}$ vs.\ $f$ graph mean?
+\end{itemize}
+\end{readfor}
+
+\subsection{The experiment}
+When light shines on a clean metal surface, it can knock electrons out of the metal. This is the \term{photoelectric effect}, and the ejected electrons are \term{photoelectrons}. It was first noticed by Heinrich Hertz in 1887 and studied carefully by Philipp Lenard around 1902.
+
+The standard setup is a vacuum tube with two metal plates:
+
+\begin{center}
+\begin{tikzpicture}
+\draw[rounded corners=12pt,thick,gray] (0,0) rectangle (6,2.6);
+\node[font=\scriptsize,gray] at (3,2.35) {vacuum tube};
+\fill[gray!60] (0.6,0.4) rectangle (0.85,2.0); \node[font=\footnotesize,left] at (0.6,1.2) {\shortstack{metal\\(cathode)}};
+\fill[gray!60] (5.15,0.4) rectangle (5.4,2.0); \node[font=\footnotesize,right] at (5.4,1.2) {\shortstack{collector\\(anode)}};
+\draw[decorate,decoration={snake,amplitude=1.5pt,segment length=6pt},-{Stealth},violet,thick] (2.5,3.6) -- (0.95,1.8);
+\draw[decorate,decoration={snake,amplitude=1.5pt,segment length=6pt},-{Stealth},violet,thick] (3.1,3.6) -- (0.95,1.3);
+\node[violet,font=\footnotesize] at (3.5,3.85) {light, frequency $f$};
+\foreach \y in {0.8,1.2,1.6}{\fill[blue] (1.4+\y,\y) circle (1.6pt); \draw[-{Stealth},blue] (1.55+\y,\y) -- (2.2+\y,\y);}
+\node[blue,font=\footnotesize] at (3.4,0.45) {photoelectrons};
+\draw (0.72,0.4) -- (0.72,-0.8) -- (1.6,-0.8);
+\draw (1.6,-1.05) -- (1.6,-0.55); \draw (1.8,-0.95) -- (1.8,-0.65); % battery
+\node[font=\footnotesize,below] at (1.7,-1.05) {variable voltage $V$};
+\draw (1.8,-0.8) -- (3.8,-0.8);
+\draw (4.1,-0.8) circle (0.3) node{\footnotesize A};
+\draw (4.4,-0.8) -- (5.27,-0.8) -- (5.27,0.4);
+\node[font=\footnotesize,below] at (4.3,-1.1) {ammeter};
+\end{tikzpicture}
+\end{center}
+
+Light hits the metal (cathode). Ejected electrons fly across the vacuum to the collector (anode) and complete the circuit, so the ammeter reads a \term{photocurrent}. The voltage $V$ can be turned up to help the electrons across or reversed to push them back. If we reverse the voltage enough, even the fastest electrons are turned back before reaching the collector, and the current drops to zero. That reverse voltage is the \term{stopping potential} $V_s$. It is the experiment's way of measuring the electrons' maximum kinetic energy: an electron crossing a voltage $V_s$ loses energy $eV_s$, so
+\[ K_{\max} = eV_s . \]
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=9cm,height=5cm,axis lines=middle,xmin=-2.6,xmax=4,ymin=0,ymax=1.25,
+  xlabel={$V$},ylabel={photocurrent},ylabel style={font=\footnotesize},xlabel style={font=\footnotesize},xtick={-1.5,-2.2},xticklabels={$-V_{s1}$,$-V_{s2}$},ytick=\empty,
+  tick label style={font=\scriptsize},legend style={font=\scriptsize,draw=none,fill=none,at={(0.98,0.05)},anchor=south east}]
+\addplot[thick,accent,domain=-1.5:4,samples=60] {1.0*(1-exp(-1.6*(x+1.5)))};
+\addplot[thick,accent!50,dashed,domain=-1.5:4,samples=60] {0.55*(1-exp(-1.6*(x+1.5)))};
+\addplot[thick,red!70!black,domain=-2.2:4,samples=60] {0.35*(1-exp(-1.4*(x+2.2)))};
+\node[font=\scriptsize,accent,above] at (axis cs:2.8,1.0) {bright light};
+\node[font=\scriptsize,accent!60,above] at (axis cs:2.8,0.55) {dim light, same $f$};
+\node[font=\scriptsize,red!70!black,above] at (axis cs:2.8,0.35) {higher $f$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+{\small Brighter light raises the current (more electrons) but has the \emph{same} stopping potential. Higher-frequency light needs a \emph{larger} stopping potential (faster electrons).}
+
+\subsection{What the wave theory predicted, and what happened}
+If light were only a wave, its energy would be spread continuously over the metal surface, and electrons would slowly soak up energy until they escaped. That makes clear predictions, all of which failed:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.44\linewidth}>{\raggedright\arraybackslash}p{0.44\linewidth}}
+\toprule
+\textbf{Wave theory predicted} & \textbf{Experiments showed}\\
+\midrule
+Any frequency works if the light is bright enough. & Below a \term{threshold frequency} $f_0$, \emph{no} electrons come out, no matter how bright.\\
+Brighter light $\Rightarrow$ faster electrons. & Electron energy depends only on \emph{frequency}. Brighter light gives \emph{more} electrons, not faster ones.\\
+Dim light needs time to build up energy. & Emission is \emph{instantaneous} (under $10^{-9}$ s), even in very dim light.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Einstein's explanation (1905)}
+Einstein proposed that light arrives as photons, each with energy $hf$, and that \emph{one photon gives all of its energy to one electron}. Inside the metal, electrons are held in place; it costs a minimum energy, called the \term{work function} $\phi$ (``phi''), to pull an electron out through the surface. Whatever energy is left over becomes the electron's kinetic energy. Energy conservation then gives:
+
+\begin{keybox}[Einstein's photoelectric equation]
+\[ K_{\max} = hf - \phi \qquad\qquad eV_s = K_{\max} \qquad\qquad \phi = hf_0 \]
+\begin{tabular}{@{}ll}
+$K_{\max}$ & maximum kinetic energy of an ejected electron\\
+$hf$ & energy delivered by one photon\\
+$\phi$ & work function: minimum energy needed to free an electron from that metal\\
+$V_s$ & stopping potential; $e$ is the electron's charge\\
+$f_0$ & threshold frequency: the frequency at which $hf$ exactly equals $\phi$
+\end{tabular}
+\end{keybox}
+
+\textbf{What the equation says, piece by piece.}
+\begin{itemize}
+\item It is just energy bookkeeping: \emph{energy in} ($hf$) $=$ \emph{cost to escape} ($\phi$) $+$ \emph{energy left over} ($K_{\max}$).
+\item Why ``max''? The work function is the cost for the most loosely held electrons at the surface. Electrons deeper inside lose extra energy on the way out, so they come out slower. $K_{\max}$ is the best case.
+\item If $hf < \phi$, the right side is negative: no electron can escape. That is the threshold. Setting $K_{\max} = 0$ gives $hf_0 = \phi$.
+\item Intensity does not appear in the equation at all. Brighter light means more photons, hence more single photon--electron events, hence more current, but each event is the same.
+\item One photon is absorbed instantly by one electron, so there is no waiting time.
+\end{itemize}
+
+Every one of the wave theory's failures is explained. Einstein received the \term{1921 Nobel Prize} specifically for this, \emph{not} for relativity. \term{Robert Millikan}, who expected to disprove Einstein, instead confirmed the equation precisely in 1916 and measured $h$ from it.
+
+\subsection{The $K_{\max}$ vs.\ $f$ graph}
+Because $K_{\max} = hf - \phi$ has the form $y = mx + b$, plotting $K_{\max}$ against $f$ gives a straight line:
+\begin{center}
+\begin{tikzpicture}
+\draw[-{Stealth}] (0,0) -- (6,0) node[right,font=\footnotesize]{frequency $f$};
+\draw[-{Stealth}] (0,-1.4) -- (0,3) node[above,font=\footnotesize]{$K_{\max}$};
+\draw[thick,accent] (0,-1.1) -- (5,2.6);
+\draw[thick,red!70!black] (1.3,-1.1) -- (5.4,1.93);
+\fill (1.49,0) circle (1.5pt) node[below right,font=\scriptsize]{$f_0$};
+\node[left,font=\scriptsize] at (0,-1.1) {$-\phi$};
+\node[font=\scriptsize,accent,right] at (5,2.6) {metal 1};
+\node[font=\scriptsize,red!70!black,right] at (5.4,1.93) {metal 2 (larger $\phi$)};
+\node[font=\scriptsize,accent] at (1.6,1.6) {slope $= h$};
+\end{tikzpicture}
+\end{center}
+\begin{itemize}
+\item \textbf{Slope} $= h$, the same for every metal (lines are parallel).
+\item \textbf{$x$-intercept} $= f_0$, the threshold frequency.
+\item \textbf{$y$-intercept} $= -\phi$ (extend the line backward).
+\end{itemize}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{lcccccc}
+\toprule
+Metal & Cesium & Potassium & Sodium & Zinc & Copper & Platinum\\
+\midrule
+$\phi$ (eV, approx.) & 2.1 & 2.3 & 2.3 & 4.3 & 4.7 & 5.6\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small Alkali metals (Cs, K, Na) have the lowest work functions, so visible light can eject their electrons; that's why cesium is used in light sensors.}
+
+\begin{exbox}
+\textbf{Problem.} Sodium ($\phi = 2.3$ eV) is lit with 400 nm violet light. Find (a) the maximum kinetic energy of the photoelectrons, (b) the stopping potential, and (c) the threshold wavelength.
+
+\textbf{Solution.} (a) Photon energy $= 1240/400 = 3.1$ eV, so $K_{\max} = 3.1 - 2.3 = 0.8$ eV. (b) $eV_s = 0.8$ eV, so $V_s = 0.8$ V. (Working in eV, the stopping potential in volts is numerically equal to $K_{\max}$ in eV.) (c) At threshold, photon energy $= \phi$: $\lambda_0 = 1240/2.3 \approx 540$ nm. Any light with a wavelength longer than 540 nm (green, yellow, red) ejects nothing.
+\end{exbox}
+
+\begin{recallbox}
+\begin{enumerate}[nosep]
+\item List the three observations that broke the wave theory, and give the photon explanation for each.
+\item Explain $K_{\max} = hf - \phi$ term by term. Why ``max''?
+\item What does the stopping potential measure, and how is it related to $K_{\max}$?
+\item On the $K_{\max}$ vs.\ $f$ graph, what are the slope, $x$-intercept, and $y$-intercept?
+\item Who explained the effect, what prize did it win, and who confirmed it experimentally?
+\end{enumerate}
+\end{recallbox}
+
+\begin{quizbox}
+\q{For light above threshold at fixed frequency, increasing the intensity:}
+\mc{Increases the maximum kinetic energy}{Increases the number of electrons ejected per second}{Lowers the threshold frequency}{Increases the work function}
+\q{A metal with work function 2.0 eV is lit by 3.5 eV photons. What is the stopping potential?}
+\mc{1.5 V}{2.0 V}{3.5 V}{5.5 V}
+\q{On a graph of $K_{\max}$ (in joules) versus frequency, the slope equals:}
+\mc{The work function}{Planck's constant}{The threshold frequency}{The electron charge}
+\q{Einstein's 1921 Nobel Prize in Physics was awarded for:}
+\mc{Special relativity}{General relativity}{The photoelectric effect}{Brownian motion}
+\q{What is the threshold wavelength for a metal with work function 2.48 eV?}
+\mc{250 nm}{400 nm}{500 nm}{620 nm}
+\q{What American physicist experimentally confirmed Einstein's photoelectric equation in 1916?}\sa\accept{Millikan; Robert A. Millikan}
+\end{quizbox}
+
+\probpage{Problems 9--11: The photoelectric effect}
+\begin{example}{Example 9 \textperiodcentered{} Calculation}
+Light of wavelength 250 nm ejects photoelectrons from a metal, and the stopping potential is 1.90 V. Find (a) the work function and (b) the threshold wavelength.
+\level{2}
+\hint{Photon energy from $1240/\lambda$. Then $\phi = hf - eV_s$ (in eV, $eV_s$ is numerically $V_s$).}
+\hint{At threshold the photon energy equals $\phi$: $\lambda_0 = 1240/\phi$.}
+\numans[(a) work function]{3.06}{eV}
+\numans[(b) threshold wavelength]{405}{nm}
+\end{example}
+\vfill
+\begin{example}{Example 10 \textperiodcentered{} Calculation}
+In a photoelectric experiment, $K_{\max} = 0.50$ eV at $f = 7.0\times10^{14}$ Hz and $K_{\max} = 1.32$ eV at $f = 9.0\times10^{14}$ Hz. From these two points find (a) Planck's constant in eV$\cdot$s and (b) the work function.
+\level{3}
+\hint{$K_{\max} = hf - \phi$ is a straight line. The slope between the two points is $h$.}
+\numans[(a) $h$]{4.1e-15}{eV$\cdot$s}
+\numans[(b) work function]{2.37}{eV}
+\end{example}
+\vfill
+\begin{example}{Example 11 \textperiodcentered{} Calculation}
+Photoelectrons have $K_{\max} = 0.80$ eV. What is their maximum speed? ($m_e = 9.11\times10^{-31}$ kg)
+\level{2}
+\hint{Convert to joules, then $v = \sqrt{2K/m}$. The speed is far below $c$, so this is fine.}
+\numans[maximum speed]{5.30e5}{m/s}
+\end{example}
+\vfill
+
+\solpage{Solutions 9--11}
+\begin{solbox}{Solution 9}
+(a) $E = 1240/250 = 4.96$ eV; $\phi = 4.96 - 1.90 = 3.06$ eV. (b) $\lambda_0 = 1240/3.06 = 405$ nm. Violet light just below 405 nm still works; anything redder doesn't.
+\ans{(a) 3.06 eV; (b) 405 nm}
+\end{solbox}
+\begin{solbox}{Solution 10}
+(a) Slope $= \Delta K/\Delta f = (1.32 - 0.50)/(2.0\times10^{14}) = 4.1\times10^{-15}$ eV$\cdot$s. (Accepted: $4.14\times10^{-15}$.) (b) $\phi = hf - K = (4.1\times10^{-15})(7.0\times10^{14}) - 0.50 = 2.87 - 0.50 = 2.37$ eV. This is exactly how Millikan measured $h$.
+\ans{(a) $4.1\times10^{-15}$ eV$\cdot$s; (b) 2.4 eV}
+\end{solbox}
+\begin{solbox}{Solution 11}
+$K = 0.80\times1.60\times10^{-19} = 1.28\times10^{-19}$ J. $v = \sqrt{2(1.28\times10^{-19})/(9.11\times10^{-31})} = \sqrt{2.81\times10^{11}} = 5.3\times10^5$ m/s.
+\ans{$5.3\times10^5$ m/s}
+\end{solbox}
+\vfill
+
+
+%==========================================================
+\section{Compton scattering}
+
+\begin{readfor}
+\begin{itemize}[nosep]
+\item Why do scattered X-rays come out with a longer wavelength?
+\item What does this prove about photons?
+\end{itemize}
+\end{readfor}
+
+\subsection{The experiment}
+If photons carry momentum $p = h/\lambda$, they should be able to collide with particles like billiard balls, transferring momentum and energy. In 1923 \term{Arthur Compton} tested this by shining X-rays (wavelength about 0.07 nm) on a block of graphite and measuring the X-rays that bounced off at different angles. The scattered X-rays had \emph{longer} wavelengths than the incoming ones, and the shift grew with the scattering angle.
+
+A classical wave cannot do this: when a wave makes an electron oscillate, the electron re-radiates at the \emph{same} frequency, so the scattered light should have the same wavelength. The particle picture explains it naturally.
+
+\begin{center}
+\begin{tikzpicture}
+\draw[decorate,decoration={snake,amplitude=1.5pt,segment length=6pt},-{Stealth},violet,thick] (-3.4,0) -- (-0.15,0);
+\node[violet,font=\footnotesize,above] at (-1.8,0.15) {incident photon, $\lambda$};
+\fill[blue] (0,0) circle (2.5pt); \node[blue,font=\footnotesize] at (-0.9,-0.5) {electron (at rest)};
+\draw[decorate,decoration={snake,amplitude=1.5pt,segment length=8pt},-{Stealth},violet!70!red,thick] (0.1,0.07) -- (35:3.2);
+\node[violet!70!red,font=\footnotesize] at (35:3.8) {scattered photon, $\lambda' > \lambda$};
+\draw[-{Stealth},blue,thick] (0.1,-0.05) -- (-30:2.5) node[right,font=\footnotesize]{recoiling electron};
+\draw[dashed,gray] (0,0) -- (3.2,0);
+\draw (0.9,0) arc (0:35:0.9); \node[font=\footnotesize] at (17:1.2) {$\theta$};
+\end{tikzpicture}
+\end{center}
+
+\subsection{The Compton formula}
+Treat the collision like any elastic collision: the photon comes in with energy $hc/\lambda$ and momentum $h/\lambda$, hits a free electron at rest, and leaves at angle $\theta$. Conserving both energy and momentum (with relativistic formulas for the electron) gives:
+
+\begin{keybox}[Compton shift]
+\[ \Delta\lambda = \lambda' - \lambda = \frac{h}{m_e c}\,\bigl(1-\cos\theta\bigr) \]
+\begin{tabular}{@{}ll}
+$\lambda,\ \lambda'$ & wavelength before and after scattering\\
+$\theta$ & angle between the photon's old and new directions\\
+$m_e$ & electron mass, $9.11\times10^{-31}$ kg\\
+$h/(m_e c)$ & the \term{Compton wavelength} of the electron, $= 2.43\times10^{-12}$ m $= 2.43$ pm
+\end{tabular}
+\end{keybox}
+
+\textbf{What the formula says.}
+\begin{itemize}
+\item The shift depends \emph{only on the angle}, not on the incoming wavelength or on the material.
+\item $\theta = 0^\circ$ (photon goes straight through, $\cos\theta = 1$): no shift, no collision.
+\item $\theta = 90^\circ$ ($\cos\theta = 0$): shift $= 2.43$ pm, exactly one Compton wavelength.
+\item $\theta = 180^\circ$ (photon bounces straight back, $\cos\theta = -1$): shift $= 2 \times 2.43 = 4.86$ pm, the maximum possible.
+\item A longer wavelength means a lower-energy photon. The energy it lost went into the recoiling electron's kinetic energy.
+\end{itemize}
+
+\textbf{Why X-rays?} The shift is at most about 5 pm. For visible light ($\lambda \approx 500{,}000$ pm) that is a change of 0.001\%, undetectable. For X-rays of 71 pm, a 90$^\circ$ shift of 2.43 pm is about 3.4\%, easy to measure. Compton scattering matters only for short-wavelength, high-energy photons.
+
+\begin{exbox}
+\textbf{Problem.} A 71.0 pm X-ray scatters straight backward ($\theta = 180^\circ$) off an electron. Find the new wavelength and the kinetic energy given to the electron.
+
+\textbf{Solution.} $\Delta\lambda = 2.43(1-(-1)) = 4.86$ pm, so $\lambda' = 75.9$ pm. Photon energies (using 1240 eV$\cdot$nm with 71.0 pm = 0.0710 nm): before, $1240/0.0710 \approx 17{,}460$ eV; after, $1240/0.0759 \approx 16{,}340$ eV. The electron gains the difference, about 1{,}120 eV $\approx$ 1.1 keV.
+\end{exbox}
+
+Compton won the 1927 Nobel Prize. His experiment convinced most remaining skeptics that photons are real particles carrying both energy and momentum.
+
+\begin{recallbox}
+\begin{enumerate}[nosep]
+\item Why does the wave theory predict no wavelength shift?
+\item Write the Compton formula. What is the shift at $0^\circ$, $90^\circ$, and $180^\circ$?
+\item Why is the effect only noticeable with X-rays and gamma rays?
+\item Where does the energy the photon loses go?
+\end{enumerate}
+\end{recallbox}
+
+\begin{quizbox}
+\q{Compared with the incident X-ray, a Compton-scattered X-ray has:}
+\mc{A shorter wavelength}{A longer wavelength}{The same wavelength}{A higher frequency}
+\q{At what scattering angle is the Compton wavelength shift greatest?}
+\mc{$0^\circ$}{$45^\circ$}{$90^\circ$}{$180^\circ$}
+\q{The Compton shift for a photon scattered at $90^\circ$ off an electron is approximately:}
+\mc{0 pm}{1.21 pm}{2.43 pm}{4.86 pm}
+\q{The Compton effect is the most direct evidence that photons carry:}
+\mc{Charge}{Rest mass}{Momentum}{Magnetic dipole moment}
+\q{Why is the Compton effect not noticeable with visible light?}
+\mc{Visible photons have no momentum}{The shift is tiny compared with visible wavelengths}{Visible light does not interact with electrons}{Visible light only shows wave behavior}
+\end{quizbox}
+
+\probpage{Problems 12--13: Compton scattering}
+\begin{example}{Example 12 \textperiodcentered{} Calculation}
+An X-ray of wavelength 50.0 pm scatters off a free electron at $60.0^\circ$. Find (a) the scattered wavelength and (b) the kinetic energy given to the electron, in eV.
+\level{2}
+\hint{$\Delta\lambda = (2.43\text{ pm})(1-\cos\theta)$, and $\cos 60^\circ = 0.5$.}
+\hint{Photon energies from $E = 1240/\lambda$ with $\lambda$ in nm (50.0 pm $= 0.0500$ nm). The electron gets the difference.}
+\numans[(a) scattered wavelength]{51.2}{pm}
+\numans[(b) electron kinetic energy@4]{589}{eV}
+\end{example}
+\vfill
+\begin{example}{Example 13 \textperiodcentered{} Calculation}
+At what scattering angle is the Compton shift exactly 1.00 pm?
+\level{3}
+\hint{Solve $1 - \cos\theta = \Delta\lambda/(2.43\text{ pm})$ for $\theta$.}
+\numans[angle]{53.9}{degrees}
+\end{example}
+\vfill
+
+\solpage{Solutions 12--13}
+\begin{solbox}{Solution 12}
+(a) $\Delta\lambda = 2.43(1 - 0.500) = 1.22$ pm, so $\lambda' = 51.2$ pm. (b) Before: $1240/0.0500 = 24{,}800$ eV. After: $1240/0.05122 = 24{,}210$ eV. The electron gains about 590 eV.
+\ans{(a) 51.2 pm; (b) about 590 eV}
+\end{solbox}
+\begin{solbox}{Solution 13}
+$1 - \cos\theta = 1.00/2.43 = 0.412$, so $\cos\theta = 0.588$ and $\theta = 54^\circ$.
+\ans{$54^\circ$}
+\end{solbox}
+\vfill
+
+
+%==========================================================
+\section{Pair production and the big picture}
+
+\begin{readfor}
+\begin{itemize}[nosep]
+\item How can a photon turn into matter, and what is the minimum energy?
+\item When does light act as a wave, and when as a particle?
+\end{itemize}
+\end{readfor}
+
+\subsection{Pair production}
+A photon with enough energy can turn into matter. Near an atomic nucleus, a high-energy gamma-ray photon can disappear and create an \term{electron} and its antiparticle, the \term{positron} (same mass, positive charge). This is \term{pair production}, and it is Einstein's $E = mc^2$ in action: photon energy becomes rest mass.
+
+The photon must supply at least the rest energy of both particles. The electron's rest energy is $m_ec^2 = 0.511$ MeV, so
+\[ E_{\text{photon}} \ge 2m_ec^2 = 1.022 \text{ MeV}. \]
+Any extra energy becomes the particles' kinetic energy. A nearby nucleus is required because a lone photon cannot convert into a pair while conserving both energy and momentum; the nucleus absorbs a little recoil momentum. The reverse process, \term{annihilation}, happens when an electron meets a positron: both vanish and produce (usually two) gamma rays of 0.511 MeV each. PET scans in hospitals detect exactly these photons.
+
+\subsection{How photons interact with matter}
+\begin{center}
+\begin{tikzpicture}
+\draw[-{Stealth},thick] (0,0) -- (12,0) node[right,font=\footnotesize]{photon energy};
+\foreach \x/\l in {0.4/eV,4/keV,8/MeV}{\draw (\x,0.1) -- (\x,-0.1) node[below,font=\scriptsize]{\l};}
+\fill[violet!15] (0.4,0.3) rectangle (4.2,1.1); \node[font=\footnotesize] at (2.3,0.7) {photoelectric effect};
+\fill[blue!12] (4.2,0.3) rectangle (8.2,1.1); \node[font=\footnotesize] at (6.2,0.7) {Compton scattering};
+\fill[red!12] (8.2,0.3) rectangle (11.8,1.1); \node[font=\footnotesize] at (10,0.7) {pair production};
+\node[font=\scriptsize] at (2.3,1.35) {photon absorbed};
+\node[font=\scriptsize] at (6.2,1.35) {photon scattered};
+\node[font=\scriptsize] at (10,1.35) {photon $\to e^- + e^+$};
+\end{tikzpicture}
+\end{center}
+{\small Rough guide: which process dominates depends on photon energy (and on the material). Pair production is impossible below 1.022 MeV.}
+
+\subsection{Wave--particle duality}
+So is light a wave or a particle? It is both, depending on the experiment. \term{Wave behavior} shows up in interference and diffraction (Young's double-slit experiment, 1801). \term{Particle behavior} shows up when light exchanges energy and momentum with matter: blackbody radiation, the photoelectric effect, Compton scattering, pair production. Neither picture alone is complete. In the atoms handout you will see that electrons have the same dual nature.
+
+\begin{tipbox}[Timeline and names to know]
+\begin{itemize}
+\item 1887 \textbf{Hertz} first observes the photoelectric effect.
+\item 1900 \textbf{Planck} quantizes energy, $E = nhf$ (Nobel 1918).
+\item 1905 \textbf{Einstein} proposes photons, explains the photoelectric effect (Nobel 1921).
+\item 1916 \textbf{Millikan} confirms Einstein's equation, measures $h$ (Nobel 1923, also for the oil-drop experiment).
+\item 1923 \textbf{Compton} scattering (Nobel 1927).
+\item 1924 \textbf{de Broglie} proposes matter waves (atoms handout).
+\item 1926 \textbf{Gilbert N. Lewis} coins the word ``photon.'' Photons are bosons with spin 1 and are the carriers of the electromagnetic force (particle physics handout).
+\end{itemize}
+\end{tipbox}
+
+\begin{recallbox}
+\begin{enumerate}[nosep]
+\item What is the threshold for pair production, and why is a nucleus needed?
+\item What is produced when an electron and positron annihilate at rest?
+\item Order photoelectric, Compton, and pair production by the photon energy where each dominates.
+\item Name two experiments showing light's wave nature and three showing its particle nature.
+\end{enumerate}
+\end{recallbox}
+
+\begin{quizbox}
+\q{What is the minimum photon energy, in MeV, needed to produce an electron--positron pair?}\sa\accept{1.02 MeV; 1.022}
+\q{When an electron and a positron at rest annihilate, they usually produce:}
+\mc{One 1.022 MeV photon}{Two 0.511 MeV photons}{A neutron}{Two neutrinos}
+\q{Which of the following demonstrates the \emph{wave} nature of light?}
+\mc{Photoelectric effect}{Compton scattering}{Double-slit interference}{Pair production}
+\end{quizbox}
+
+\probpage{Problems 14--15: Pair production}
+\begin{example}{Example 14 \textperiodcentered{} Calculation}
+A 3.00 MeV gamma ray produces an electron--positron pair near a nucleus. What is the total kinetic energy of the pair? (Ignore the nucleus's recoil.)
+\level{1}
+\hint{The photon pays for two rest energies of 0.511 MeV each. The rest is kinetic energy.}
+\numans[total kinetic energy]{1.978}{MeV}
+\end{example}
+\vfill
+\begin{example}{Example 15 \textperiodcentered{} Calculation}
+An electron and positron annihilate at rest, producing two photons. What is the wavelength of each photon, in picometers?
+\level{2}
+\hint{Each photon carries 0.511 MeV. Use $\lambda = (1240\text{ eV}\cdot\text{nm})/E$.}
+\numans[wavelength]{2.43}{pm}
+\end{example}
+\vfill
+
+\solpage{Solutions 14--15}
+\begin{solbox}{Solution 14}
+$K = 3.00 - 2(0.511) = 1.98$ MeV, shared between the electron and positron.
+\ans{1.98 MeV}
+\end{solbox}
+\begin{solbox}{Solution 15}
+$\lambda = 1240/511{,}000 = 2.43\times10^{-3}$ nm $= 2.43$ pm. It's exactly the electron's Compton wavelength, $h/m_ec$, because $E = m_ec^2$ gives $\lambda = hc/m_ec^2 = h/m_ec$.
+\ans{2.43 pm}
+\end{solbox}
+\vfill
+
+
+\newpage
+\section{Summary sheet}
+This page is your notes. Star or circle anything you missed in the questions; reread only those lines before the competition.
+
+\begin{summarybox}[Day 1 summary: Photons \& Quantum Light]
+\small
+\textbf{Waves}
+\begin{itemize}[nosep]
+\item $c = f\lambda$, $c = 3.00\times10^8$ m/s. Spectrum (long $\to$ short $\lambda$): radio, micro, IR, visible, UV, X-ray, gamma. Visible 700 nm (red) to 400 nm (violet).
+\end{itemize}
+\textbf{Photons}
+\begin{itemize}[nosep]
+\item $E = hf = hc/\lambda$; $E(\text{eV}) \approx 1240/\lambda(\text{nm})$; $h = 6.63\times10^{-34}$ J$\cdot$s; 1 eV $= 1.60\times10^{-19}$ J.
+\item $p = h/\lambda = E/c$; zero rest mass; spin 1 boson.
+\item Color $\to$ energy per photon. Brightness $\to$ number of photons.
+\end{itemize}
+\textbf{Blackbody}
+\begin{itemize}[nosep]
+\item Wien: $\lambda_{\max}T = 2.90\times10^{-3}$ m$\cdot$K (kelvin only). Hotter $\to$ bluer.
+\item Stefan--Boltzmann: $P = \varepsilon\sigma AT^4$; star $L = 4\pi R^2\sigma T^4$. $2\times T \to 16\times P$.
+\item Peaks: Sun 5800 K $\to$ 500 nm; human 310 K $\to$ 9.4 $\mu$m; CMB 2.7 K $\to$ $\sim$1 mm.
+\item UV catastrophe (Rayleigh--Jeans) fixed by Planck, $E = nhf$ (1900, Nobel 1918).
+\end{itemize}
+\textbf{Photoelectric effect}
+\begin{itemize}[nosep]
+\item $K_{\max} = hf - \phi$; $eV_s = K_{\max}$; $\phi = hf_0$. Graph: slope $h$, $x$-int $f_0$, $y$-int $-\phi$.
+\item Threshold frequency; $K_{\max}$ depends on $f$ only; intensity $\to$ current only; instant.
+\item Einstein 1905 (Nobel 1921). Millikan confirmed 1916. Lowest $\phi$: alkali metals (Cs $\approx$ 2.1 eV).
+\end{itemize}
+\textbf{Compton scattering} (1923)
+\begin{itemize}[nosep]
+\item $\Delta\lambda = \frac{h}{m_ec}(1-\cos\theta)$, $h/m_ec = 2.43$ pm. Max $4.86$ pm at $180^\circ$. Proves photon momentum.
+\end{itemize}
+\textbf{Pair production \& duality}
+\begin{itemize}[nosep]
+\item $\gamma \to e^- + e^+$ needs $\ge 1.022$ MeV and a nucleus. Annihilation $\to$ two 0.511 MeV photons (PET).
+\item Dominant process by energy: photoelectric $<$ Compton $<$ pair production.
+\item Wave: interference, diffraction. Particle: blackbody, photoelectric, Compton, pair production.
+\item Timeline: Hertz 1887, Planck 1900, Einstein 1905, Millikan 1916, Compton 1923, de Broglie 1924, ``photon'' (Lewis) 1926.
+\end{itemize}
+\end{summarybox}
+\newpage
+%==========================================================
+\section{Final quiz}
+Mixed and timed: aim for 6 minutes. Short-answer questions need an exact term or number.
+
+\begin{quizbox}[Final quiz]
+\setcounter{qn}{0}
+\q{What constant has the value $6.63\times10^{-34}$ J$\cdot$s?}\sa\accept{h; Planck constant; Planck's constant h}
+\q{The energy of a 1240 nm photon is closest to:}
+\mc{0.1 eV}{1 eV}{10 eV}{1240 eV}
+\q{What is the name for the minimum energy needed to remove an electron from a metal's surface?}\sa\accept{work function; phi; work function phi}
+\q{A human body at about 310 K emits most strongly in which region?}
+\mc{Ultraviolet}{Visible}{Infrared}{Gamma}
+\q{In the photoelectric effect, which quantity does \emph{not} depend on light intensity?}
+\mc{Photocurrent}{Number of photoelectrons per second}{Maximum kinetic energy of photoelectrons}{Rate of photon arrival}
+\q{Star A has the same surface temperature as star B but 3 times the radius. What is $L_A/L_B$?}
+\mc{3}{9}{27}{81}
+\q{Which scientist first proposed that oscillator energies are quantized, in 1900?}\sa\accept{Planck; Max Planck}
+\q{Which phenomenon shows that photons carry momentum?}
+\mc{Thin-film interference}{Compton scattering}{Diffraction}{Polarization}
+\q{The stopping potential in a photoelectric experiment is 1.2 V. What is the maximum kinetic energy of the photoelectrons in electron-volts?}\sa
+\q{The momentum of a photon with energy $E$ is:}
+\mc{$E/c$}{$Ec$}{$E/c^2$}{$Ec^2$}
+\q{Light of wavelength 300 nm hits a metal with work function 4.3 eV. What is $K_{\max}$, in eV, of the photoelectrons?}\sa\key{0 (no electrons are ejected)}{$1240/300 = 4.13$ eV is below the 4.3 eV work function, so no photoelectrons come out and $K_{\max} = 0$. A classic trap.}\accept{none; no electrons; zero; no photoelectrons; nothing}
+\q{If the Kelvin temperature of a blackbody is tripled, by what factor does its peak wavelength change?}
+\mc{Multiplied by 3}{Divided by 3}{Divided by 9}{Divided by 81}
+\q{Which of the following metals has the lowest work function?}
+\mc{Platinum}{Copper}{Zinc}{Cesium}
+\q{What is the Compton wavelength of the electron, to three significant figures, in picometers?}\sa
+\q{The cosmic microwave background has a blackbody temperature of approximately:}
+\mc{0.27 K}{2.7 K}{27 K}{270 K}
+\end{quizbox}
+
+\newpage
+%==========================================================
+\section*{\color{accent}Answer key}
+
+\begin{multicols}{2}
+\small
+\textbf{\S1 Waves}
+\begin{enumerate}
+\item Y. Microwaves have the longest wavelength of these.
+\item X. $\lambda = c/f = 3\times10^8/10^8 = 3$ m.
+\item Z. Violet has the shortest wavelength, so the highest frequency.
+\end{enumerate}
+
+\textbf{\S2 Photons}
+\begin{enumerate}[resume*]
+\item Y. UV has the highest frequency of the four.
+\item X. $1240/620 = 2.0$ eV.
+\item Y. $p = h/\lambda$, so halving $\lambda$ doubles $p$.
+\item X. $h = E/f$ has units J$\cdot$s.
+\item X. Brightness = number of photons; energy per photon is set by color.
+\end{enumerate}
+
+\textbf{\S3 Blackbody}
+\begin{enumerate}[resume*]
+\item Z. $2^4 = 16$.
+\item Y. $2.90\times10^{-3}/(290\times10^{-9}) \approx 10{,}000$ K.
+\item Z. Blue-white stars are hottest.
+\item X. Energy quantized as $nhf$.
+\item Rayleigh--Jeans law.
+\end{enumerate}
+
+\textbf{\S4 Photoelectric}
+\begin{enumerate}[resume*]
+\item X. More photons, more electrons; each still has the same $K_{\max}$.
+\item W. $3.5 - 2.0 = 1.5$ eV, so $V_s = 1.5$ V.
+\item X. $K_{\max} = hf - \phi$ is a line with slope $h$. (If $K$ is in eV, slope is $h/e$.)
+\item Y. Photoelectric effect.
+\item Y. $\lambda_0 = 1240/2.48 = 500$ nm.
+\item Robert Millikan.
+\end{enumerate}
+
+\columnbreak
+\textbf{\S5 Compton}
+\begin{enumerate}[resume*]
+\item X. The photon loses energy to the electron.
+\item Z. $1-\cos\theta$ is largest (2) at $180^\circ$.
+\item Y. $1-\cos 90^\circ = 1$, so $\Delta\lambda = 2.43$ pm.
+\item Y. Momentum.
+\item X. A $\sim$5 pm shift on $\sim$500{,}000 pm is negligible.
+\end{enumerate}
+
+\textbf{\S6 Pair production}
+\begin{enumerate}[resume*]
+\item 1.022 MeV ($2\times0.511$).
+\item X. Two photons, back to back, to conserve momentum.
+\item Y. Interference is a wave effect.
+\end{enumerate}
+
+\textbf{Final quiz}
+\begin{enumerate}
+\item Planck's constant ($h$).
+\item X. $1240/1240 = 1$ eV.
+\item Work function ($\phi$).
+\item Y. $2.9\times10^{-3}/310 \approx 9.4\ \mu$m, infrared.
+\item Y. $K_{\max}$ depends only on $f$ and $\phi$.
+\item X. $L \propto R^2T^4$, so $3^2 = 9$.
+\item Max Planck.
+\item X. Compton scattering.
+\item 1.2 eV.
+\item W. $p = E/c$.
+\item $1240/300 = 4.13$ eV $< 4.3$ eV: below threshold, so no electrons are ejected ($K_{\max} = 0$). A classic trap.
+\item X. $\lambda_{\max} \propto 1/T$.
+\item Z. Cesium (about 2.1 eV).
+\item 2.43 pm.
+\item X. About 2.7 K.
+\end{enumerate}
+\end{multicols}
+
+\end{document}

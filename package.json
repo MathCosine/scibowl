@@ -1,0 +1,13 @@
+{
+  "name": "scibowl",
+  "private": true,
+  "type": "module",
+  "description": "Interactive Science Bowl practice site built from LaTeX handouts",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "serve": "python3 -m http.server 8080 --directory docs"
+  },
+  "devDependencies": {
+    "katex": "0.16.22"
+  }
+}

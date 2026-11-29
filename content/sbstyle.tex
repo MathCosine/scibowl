@@ -1,0 +1,87 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{decorations.pathmorphing,arrows.meta,calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{multicol}
+\usepackage{needspace}
+\usepackage{array}
+\usepackage{booktabs}
+
+\definecolor{accent}{HTML}{1F4E79}
+\definecolor{tipc}{HTML}{B45309}
+\definecolor{exc}{HTML}{166534}
+\definecolor{qc}{HTML}{4B5563}
+
+\titleformat{\section}{\Large\bfseries\color{accent}}{\thesection}{0.6em}{}[\vspace{-0.4em}\textcolor{accent!40}{\rule{\linewidth}{0.6pt}}]
+\titleformat{\subsection}{\large\bfseries\color{accent!85!black}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{1.4em}{0.7em}
+\titlespacing*{\subsection}{0pt}{1.0em}{0.4em}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{qc}Berkeley Science Bowl Prep}
+\rhead{\small\color{qc}\dayheader}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\newtcolorbox{keybox}[1][Key equations]{colback=accent!5,colframe=accent,boxrule=0.7pt,arc=2pt,
+  fonttitle=\bfseries\small,title=#1,left=7pt,right=7pt,top=5pt,bottom=5pt}
+\newtcolorbox{tipbox}[1][Science Bowl tip]{colback=tipc!6,colframe=tipc,boxrule=0.7pt,arc=2pt,breakable,
+  fonttitle=\bfseries\small,title=#1,left=7pt,right=7pt,top=5pt,bottom=5pt}
+\newtcolorbox{exbox}[1][Worked example]{colback=exc!5,colframe=exc,boxrule=0.7pt,arc=2pt,breakable,
+  fonttitle=\bfseries\small,title=#1,left=7pt,right=7pt,top=5pt,bottom=5pt}
+\newtcolorbox{quizbox}[1][Check yourself]{colback=qc!4,colframe=qc,boxrule=0.6pt,arc=2pt,breakable,
+  fonttitle=\bfseries\small,title=#1,left=7pt,right=7pt,top=5pt,bottom=5pt}
+
+\newcounter{qn}
+\newcommand{\q}[1]{\stepcounter{qn}\par\needspace{4.5\baselineskip}\smallskip\noindent\textbf{\theqn.}~#1\par}
+\newcommand{\mc}[4]{\par\hspace{1.4em}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.43\linewidth}>{\raggedright\arraybackslash}p{0.43\linewidth}@{}}W)~#1 & X)~#2\\Y)~#3 & Z)~#4\end{tabular}\par}
+\newcommand{\sa}{\par\hspace{1.4em}\textit{Short answer:}~\rule{5cm}{0.4pt}\par}
+\newcommand{\term}[1]{\textbf{#1}}
+
+\setlist{itemsep=2pt,topsep=3pt,leftmargin=1.4em}
+\setlength{\parindent}{0pt}\setlength{\parskip}{0.55em}
+
+\definecolor{rc}{HTML}{6D28D9}
+\newtcolorbox{readfor}{colback=rc!4,colframe=rc!70!black,boxrule=0.6pt,arc=2pt,
+  fonttitle=\bfseries\small,title=Read to answer,left=7pt,right=7pt,top=3pt,bottom=3pt}
+\newtcolorbox{recallbox}{colback=white,colframe=rc!70!black,boxrule=0.6pt,arc=2pt,breakable,
+  fonttitle=\bfseries\small,title={Close the handout and recall (say it out loud, then check)},left=7pt,right=7pt,top=4pt,bottom=4pt}
+\newtcolorbox{summarybox}[1][]{colback=white,colframe=accent,boxrule=0.8pt,arc=2pt,breakable,
+  fonttitle=\bfseries,title=#1,left=8pt,right=8pt,top=5pt,bottom=5pt}
+
+% ---------------------------------------------------------------------------
+% Practice problems with solutions on a later page (shared by all handouts).
+\newtcolorbox{example}[1]{colback=white,colframe=exc,boxrule=0.7pt,arc=2pt,
+  fonttitle=\bfseries\small,title=#1,left=7pt,right=7pt,top=5pt,bottom=5pt}
+\newtcolorbox{solbox}[1]{colback=exc!4,colframe=exc,boxrule=0.6pt,arc=2pt,breakable,
+  fonttitle=\bfseries\small,title=#1,left=7pt,right=7pt,top=4pt,bottom=4pt}
+\newcommand{\probpage}[1]{\newpage{\large\bfseries\color{exc}#1}\par{\small\color{qc}Work in the space below each problem. Solutions are on the next page; don't flip until you've tried all of them.}\par\medskip}
+\newcommand{\solpage}[1]{\newpage{\large\bfseries\color{exc}#1}\par\medskip}
+\newcommand{\ans}[1]{\par\textbf{Answer: #1}}
+
+% ---------------------------------------------------------------------------
+% Website extensions. These print nothing in the PDF; the site build reads them.
+%   \hint{text}                     hint shown on the site before the solution
+%   \numans[label@tol%]{value}{unit} auto-checked numeric answer (value like 2.26e8; default tolerance 2%)
+%   \level{1|2|3}                   1 = toss-up, 2 = bonus, 3 = AP Physics C level
+%   \key{W|X|Y|Z or answer}{why}    inline answer for the preceding \q (instead of an answer key)
+%   \accept{alt; alt}               other accepted short answers for the preceding \q
+%   \sitefig{name} / \widget{name}  hand-drawn or interactive figure on the site
+\newcommand{\hint}[1]{}
+\newcommand{\numans}[3][]{}
+\newcommand{\level}[1]{}
+\newcommand{\key}[2]{}
+\newcommand{\accept}[1]{}
+\newcommand{\sitefig}[1]{}
+\newcommand{\widget}[1]{}

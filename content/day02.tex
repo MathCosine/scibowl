@@ -1,0 +1,882 @@
+\newcommand{\dayheader}{Day 2 \textperiodcentered{} Stars}
+\input{sbstyle}
+\usetikzlibrary{positioning,shapes.geometric}
+
+\begin{document}
+
+\begin{tcolorbox}[colback=accent,colframe=accent,arc=2pt,left=10pt,top=8pt,bottom=8pt]
+\color{white}
+{\small DAY 2 \textperiodcentered{} EARTH \& SPACE \textperiodcentered{} ASTRONOMY I}\\[2pt]
+{\LARGE\bfseries Stars: Measuring, Classifying, and Life Cycles}\\[3pt]
+{\small What a star is \textperiodcentered{} Distance \& brightness \textperiodcentered{} Spectral classes \textperiodcentered{} The HR diagram \textperiodcentered{} Stellar evolution \textperiodcentered{} Stellar remnants}
+\end{tcolorbox}
+
+\textbf{How to use this handout (no notes needed).}
+\begin{enumerate}[nosep]
+\item Before each section, glance at the purple \textbf{Read to answer} box so you read with a target.
+\item Read the section once. Don't take notes.
+\item Cover the page and do the \textbf{Close and recall} box out loud. Check anything you blanked on.
+\item Do the \textbf{Check yourself} questions. Mark every miss with a star in the margin.
+\item The \textbf{summary sheet} near the end is your notes. Before the competition, reread it and your starred items only.
+\end{enumerate}
+
+\textbf{Why this matters.} Stars are the single biggest source of astronomy questions in Science Bowl's Earth \& Space category. The questions are mostly vocabulary and facts (``What spectral class is the Sun?'', ``What is the maximum mass of a white dwarf called?''), so a few hours of study turns into many easy toss-ups.
+
+%==========================================================
+\section{What is a star?}
+
+\begin{readfor}
+\begin{itemize}[nosep]
+\item What keeps a star from collapsing?
+\item Where does a star's energy come from, and how does it get out?
+\end{itemize}
+\end{readfor}
+
+A \term{star} is a huge ball of hot, ionized gas (\term{plasma}) held together by its own gravity and powered by \term{nuclear fusion} in its core. The Sun is a fairly ordinary star: about $1.4$ million km across, $2\times10^{30}$ kg, roughly 73\% hydrogen and 25\% helium by mass, and about 4.6 billion years old.
+
+\subsection{The balancing act: hydrostatic equilibrium}
+Gravity pulls every bit of a star inward. If nothing resisted, the star would collapse in under an hour. What holds it up is \term{pressure}: the hot gas inside pushes outward. A stable star sits in \term{hydrostatic equilibrium}, where at every depth the outward pressure exactly balances the inward pull of gravity.
+
+\begin{center}
+\begin{tikzpicture}
+\shade[ball color=orange!60!yellow] (0,0) circle (1.6);
+\fill[yellow!80!white] (0,0) circle (0.45); \node[font=\scriptsize] at (0,0) {core};
+\foreach \a in {0,45,...,315}{
+  \draw[-{Stealth},thick,blue!70!black] (\a:2.5) -- (\a:1.75);
+  \draw[-{Stealth},thick,red!70!black] (\a+22.5:0.6) -- (\a+22.5:1.45);
+}
+\node[blue!70!black,font=\footnotesize,right] at (2.6,0.6) {gravity (inward)};
+\node[red!70!black,font=\footnotesize,right] at (2.6,-0.2) {gas \& radiation pressure (outward)};
+\end{tikzpicture}
+\end{center}
+
+The pressure exists because the gas is hot, and it stays hot because fusion in the core keeps releasing energy. This balance is the key to a star's whole life: a star changes stage every time one fuel runs out and the balance has to be re-established.
+
+\subsection{Where the energy comes from: fusion}
+In the core, temperatures reach about 15 million K in the Sun. At that temperature hydrogen nuclei (protons) move fast enough to overcome their electric repulsion and fuse. The net result is
+\[ 4\,{}^1\text{H} \;\longrightarrow\; {}^4\text{He} + \text{energy} \]
+The helium nucleus has about 0.7\% less mass than the four protons that made it, and that missing mass becomes energy through $E = mc^2$. The Sun converts about 4 million tonnes of mass into energy every second.
+
+\begin{itemize}
+\item In the Sun and smaller stars, hydrogen fuses by the \term{proton--proton (p--p) chain}.
+\item In stars more massive than about 1.3 Suns, the \term{CNO cycle} dominates; carbon, nitrogen, and oxygen act as catalysts and are not used up.
+\item Energy leaves the core first by \term{radiation} (photons bouncing around for over 100{,}000 years) and then, in the Sun's outer third, by \term{convection} (boiling motion of hot gas). This is why the Sun's surface looks grainy (\term{granulation}).
+\end{itemize}
+
+\begin{tipbox}
+\begin{itemize}
+\item Fusing hydrogen in the core is what defines the \term{main sequence} stage. A star spends about 90\% of its life there.
+\item \term{Hans Bethe} (Nobel 1967) worked out the p--p chain and CNO cycle.
+\item Neutrinos from fusion escape the Sun's core directly in about 2 seconds, so they let us ``see'' the core today. Sunlight from the surface reflects energy made long ago.
+\end{itemize}
+\end{tipbox}
+
+\begin{recallbox}
+\begin{enumerate}[nosep]
+\item Explain hydrostatic equilibrium in your own words.
+\item Write the net fusion reaction. Where does the released energy come from?
+\item Which stars use the p--p chain, and which use the CNO cycle?
+\item How does energy travel from the Sun's core to its surface?
+\end{enumerate}
+\end{recallbox}
+
+\begin{quizbox}
+\q{The balance between inward gravity and outward pressure in a stable star is called:}
+\mc{Thermal equilibrium}{Hydrostatic equilibrium}{Radiative balance}{Virial collapse}
+\q{What is the main fusion process that powers the Sun?}
+\mc{CNO cycle}{Triple-alpha process}{Proton--proton chain}{Carbon burning}
+\q{Which element makes up most of the Sun's mass?}\sa\accept{H; hydrogen gas}
+\end{quizbox}
+
+%==========================================================
+\section{Measuring stars: distance and brightness}
+
+\begin{readfor}
+\begin{itemize}[nosep]
+\item How do we measure a star's distance?
+\item What is the difference between how bright a star looks and how bright it really is?
+\item How does the magnitude scale work?
+\end{itemize}
+\end{readfor}
+
+Every star is a point of light; to learn anything we need two numbers: \emph{how far away} it is and \emph{how much light it really gives off}.
+
+\subsection{Distance units}
+\begin{itemize}
+\item \term{Astronomical unit (AU)}: the average Earth--Sun distance, $1.5\times10^{8}$ km. Good for the solar system.
+\item \term{Light-year (ly)}: the distance light travels in one year, $9.46\times10^{12}$ km. It is a \emph{distance}, not a time.
+\item \term{Parsec (pc)}: $1\text{ pc} = 3.26\text{ ly}$. This is the unit astronomers actually use. Its definition comes from parallax.
+\end{itemize}
+
+\subsection{Parallax}
+Hold a finger in front of your face and close one eye, then the other: your finger seems to jump against the background. Nearby stars do the same thing as Earth moves around the Sun. Viewing a star six months apart (from opposite sides of Earth's orbit), it shifts slightly against far-away background stars. Half of that total shift is the \term{parallax angle} $p$.
+
+\begin{center}
+\begin{tikzpicture}
+\draw[dashed,gray] (0,0) ellipse (1.6 and 0.45);
+\fill[orange] (0,0) circle (3pt) node[below=2pt,font=\scriptsize]{Sun};
+\fill[blue] (-1.6,0) circle (2pt) node[left,font=\scriptsize]{Earth (Jan)};
+\fill[blue] (1.6,0) circle (2pt) node[right,font=\scriptsize]{Earth (Jul)};
+\fill (0,4) circle (2pt) node[right,font=\scriptsize]{nearby star};
+\draw (-1.6,0) -- (0,4) -- (1.6,0);
+\draw[dashed] (0,0) -- (0,4);
+\draw (0,3.3) arc (-90:-68:0.7); \node[font=\scriptsize] at (0.35,3.05) {$p$};
+\draw[{Stealth}-{Stealth}] (0.1,0.25) -- (1.6,0.25) node[midway,above,font=\scriptsize]{1 AU};
+\node[font=\scriptsize] at (-0.55,2) {$d$};
+\end{tikzpicture}
+\end{center}
+
+\begin{keybox}[Parallax distance]
+\[ d\,(\text{pc}) = \frac{1}{p\,(\text{arcsec})} \]
+$d$ = distance in parsecs, $p$ = parallax angle in \term{arcseconds} (1 arcsecond = 1/3600 of a degree).
+\end{keybox}
+
+\textbf{What the formula says.} A \textbf{parsec} is defined as the distance at which a star has a parallax of exactly 1 arcsecond (\textbf{par}allax of one \textbf{sec}ond). Farther stars shift less, so distance and parallax are inversely proportional. A star with $p = 0.1''$ is 10 pc away; one with $p = 0.01''$ is 100 pc away. Parallax only works for relatively nearby stars (the \emph{Gaia} spacecraft measures it out to thousands of parsecs).
+
+The nearest star to the Sun, \term{Proxima Centauri}, has $p = 0.77''$, so $d = 1/0.77 = 1.3$ pc $= 4.2$ ly.
+
+\subsection{Luminosity vs.\ apparent brightness}
+\begin{itemize}
+\item \term{Luminosity} $L$: the total power a star emits, in watts. It is a property of the star itself. The Sun's is $L_\odot = 3.8\times10^{26}$ W.
+\item \term{Apparent brightness} $b$ (also called flux): how much of that power reaches each square meter here at Earth. It depends on distance.
+\end{itemize}
+A star's light spreads out over a sphere of area $4\pi d^2$ as it travels, so:
+
+\begin{keybox}[Inverse-square law and luminosity]
+\[ b = \frac{L}{4\pi d^2} \qquad\qquad L = 4\pi R^2 \sigma T^4 \]
+$b$ = apparent brightness (W/m$^2$), $d$ = distance, $R$ = star's radius, $T$ = surface temperature (K), $\sigma$ = Stefan--Boltzmann constant.
+\end{keybox}
+
+\textbf{What the formulas say.} Move a star twice as far away and it looks $2^2 = 4$ times dimmer. Its luminosity depends on its size ($R^2$, more surface to glow from) and very strongly on temperature ($T^4$). A huge cool star can outshine a small hot one: that is how red giants are so luminous despite being cool.
+
+\subsection{The magnitude system}
+Astronomers still use a brightness scale invented by the Greek astronomer \term{Hipparchus} around 130 BC, who ranked stars from 1st magnitude (brightest) to 6th magnitude (faintest visible). The modern version keeps two quirks:
+\begin{enumerate}
+\item \textbf{Smaller (or more negative) numbers are brighter.} A magnitude $-1$ star is brighter than a magnitude $+2$ star.
+\item \textbf{It is logarithmic.} A difference of \textbf{5 magnitudes is exactly a factor of 100} in brightness. So 1 magnitude is a factor of $100^{1/5} \approx 2.512$.
+\end{enumerate}
+
+There are two kinds of magnitude:
+\begin{itemize}
+\item \term{Apparent magnitude} $m$: how bright the star \emph{looks} from Earth.
+\item \term{Absolute magnitude} $M$: how bright it \emph{would} look from a standard distance of \textbf{10 parsecs}. This measures true luminosity, so it lets us compare stars fairly.
+\end{itemize}
+
+\begin{keybox}[Distance modulus]
+\[ m - M = 5\log_{10}\!\left(\frac{d}{10\text{ pc}}\right) \]
+The quantity $m - M$ is called the \term{distance modulus}. If a star is exactly 10 pc away, $m = M$. Each factor of 10 in distance adds 5 to $m - M$.
+\end{keybox}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{lcl}
+\toprule
+Object & Apparent mag.\ $m$ & Note\\
+\midrule
+Sun & $-26.7$ & absolute magnitude $M = +4.8$\\
+Full Moon & $-12.7$ & \\
+Venus (at brightest) & $-4.6$ & brightest planet\\
+Sirius & $-1.46$ & brightest star in the night sky\\
+Vega & $\phantom{-}0.0$ & historical zero point of the scale\\
+Polaris & $+2.0$ & North Star; \emph{not} especially bright\\
+Naked-eye limit & $+6$ & dark sky\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{exbox}
+\textbf{Problem 1.} Star A has $m = 1$, star B has $m = 6$. How many times brighter does A appear?
+
+\textbf{Solution.} The difference is 5 magnitudes, which is exactly a factor of 100. A appears 100 times brighter. (A 10-magnitude difference would be $100^2 = 10{,}000$.)
+
+\textbf{Problem 2.} A star has absolute magnitude $M = 0$ and apparent magnitude $m = 5$. How far away is it?
+
+\textbf{Solution.} $m - M = 5 = 5\log_{10}(d/10)$, so $\log_{10}(d/10) = 1$, $d/10 = 10$, $d = 100$ pc.
+\end{exbox}
+
+\subsection{Standard candles}
+For stars too far for parallax, astronomers use \term{standard candles}: objects whose luminosity is known. Measure the apparent brightness, compare to the known luminosity, and the inverse-square law gives distance.
+\begin{itemize}
+\item \term{Cepheid variables}: pulsating giant stars whose \emph{period} of brightening and dimming is tied to their luminosity (longer period = more luminous). This \term{period--luminosity relation} was discovered by \term{Henrietta Leavitt} in 1912. Edwin Hubble used Cepheids to show the Andromeda ``nebula'' is a separate galaxy. Polaris is a Cepheid.
+\item \term{RR Lyrae} variables: shorter-period pulsating stars, all with about the same luminosity.
+\item \term{Type Ia supernovae}: exploding white dwarfs (Section 5), used for very distant galaxies.
+\end{itemize}
+
+\begin{recallbox}
+\begin{enumerate}[nosep]
+\item Define the AU, light-year, and parsec. How many light-years are in a parsec?
+\item State the parallax formula. Why do farther stars shift less?
+\item Luminosity vs.\ apparent brightness: which depends on distance, and how?
+\item Magnitudes: is a smaller number brighter or dimmer? How much brighter is 5 magnitudes?
+\item Apparent vs.\ absolute magnitude: what is special about 10 pc?
+\item Name three standard candles and who discovered the Cepheid relation.
+\end{enumerate}
+\end{recallbox}
+
+\begin{quizbox}
+\q{A star has a parallax of 0.05 arcseconds. How far away is it?}
+\mc{0.05 pc}{5 pc}{20 pc}{50 pc}
+\q{One parsec is approximately how many light-years?}
+\mc{0.31}{1}{3.26}{9.46}
+\q{Star X has apparent magnitude 2 and star Y has apparent magnitude 7. Which statement is true?}
+\mc{X appears 5 times brighter}{X appears 100 times brighter}{Y appears 100 times brighter}{Y appears 5 times brighter}
+\q{Absolute magnitude is defined as the apparent magnitude a star would have at a distance of:}
+\mc{1 AU}{1 light-year}{1 parsec}{10 parsecs}
+\q{If a star were moved to 3 times its current distance, its apparent brightness would be multiplied by:}
+\mc{1/3}{1/9}{3}{9}
+\q{Who discovered the period--luminosity relation for Cepheid variables?}\sa\accept{Leavitt; Henrietta Leavitt; Henrietta Swan Leavitt}
+\end{quizbox}
+
+\probpage{Problems 1--4: Distance and brightness}
+\begin{example}{Example 1 \textperiodcentered{} Calculation}
+A star has a parallax of 0.0040 arcseconds. How far away is it, in parsecs and in light-years?
+\level{1}
+\hint{$d = 1/p$ in parsecs. Then 1 pc $= 3.26$ ly.}
+\numans[distance]{250}{pc}
+\numans[distance]{815}{ly}
+\end{example}
+\vfill
+\begin{example}{Example 2 \textperiodcentered{} Calculation}
+Sirius has apparent magnitude $-1.46$ and lies 2.64 pc away. Find its absolute magnitude.
+\level{2}
+\hint{$M = m - 5\log_{10}(d/10\text{ pc})$. Since $d < 10$ pc, the log is negative.}
+\numans[absolute magnitude]{1.43}{}
+\end{example}
+\vfill
+\begin{example}{Example 3 \textperiodcentered{} Calculation}
+Star A appears 40 times brighter than star B. What is the difference in their apparent magnitudes?
+\level{2}
+\hint{$\Delta m = 2.5\log_{10}(b_A/b_B)$, since 5 magnitudes is a factor of 100.}
+\numans[magnitude difference]{4.0}{}
+\end{example}
+\vfill
+\begin{example}{Example 4 \textperiodcentered{} Calculation}
+Above the atmosphere, sunlight delivers 1360 W/m$^2$ at Earth, $1.50\times10^{11}$ m from the Sun. Find the Sun's luminosity.
+\level{1}
+\hint{Invert the inverse-square law: $L = 4\pi d^2 b$.}
+\numans[luminosity]{3.85e26}{W}
+\end{example}
+\vfill
+
+\solpage{Solutions 1--4}
+\begin{solbox}{Solution 1}
+$d = 1/0.0040 = 250$ pc $= 250\times3.26 = 815$ ly.
+\ans{250 pc $\approx$ 815 ly}
+\end{solbox}
+\begin{solbox}{Solution 2}
+$M = -1.46 - 5\log_{10}(0.264) = -1.46 - 5(-0.578) = -1.46 + 2.89 = +1.43$. Sirius looks brilliant mostly because it is close.
+\ans{$M \approx +1.4$}
+\end{solbox}
+\begin{solbox}{Solution 3}
+$\Delta m = 2.5\log_{10}40 = 2.5(1.60) = 4.0$ magnitudes, with A having the smaller number.
+\ans{4.0}
+\end{solbox}
+\begin{solbox}{Solution 4}
+$L = 4\pi(1.50\times10^{11})^2(1360) = 3.85\times10^{26}$ W.
+\ans{$3.8\times10^{26}$ W}
+\end{solbox}
+\vfill
+
+
+%==========================================================
+\section{Classifying stars by their spectra}
+
+\begin{readfor}
+\begin{itemize}[nosep]
+\item How are stars classified from their light?
+\item What does the Sun's label G2V mean?
+\end{itemize}
+\end{readfor}
+
+\subsection{Spectral lines}
+Pass a star's light through a prism and you get a rainbow crossed by dark lines, called \term{absorption lines}. Each element absorbs at its own set of wavelengths (the upcoming atoms handout explains why), so the lines are a fingerprint of the star's outer layers. Surprisingly, which lines appear depends mostly on the star's \textbf{temperature}, not its composition: most stars are made of nearly the same stuff, but temperature controls which atoms are in the right state to absorb.
+
+\subsection{The OBAFGKM sequence}
+In the early 1900s, a team of women at Harvard Observatory (the ``Harvard computers'') classified hundreds of thousands of stars. \term{Annie Jump Cannon} arranged them into the sequence still used today, from hottest to coolest:
+
+\begin{center}
+\begin{tikzpicture}
+\foreach \i/\l/\c/\t in {0/O/blue!55/{$>$30{,}000},1/B/blue!30/{10{,}000--30{,}000},2/A/blue!10/{7{,}500--10{,}000},3/F/yellow!15/{6{,}000--7{,}500},4/G/yellow!45/{5{,}200--6{,}000},5/K/orange!45/{3{,}700--5{,}200},6/M/red!45/{2{,}400--3{,}700}}{
+  \fill[\c] (\i*2,0) rectangle (\i*2+2,1);
+  \node[font=\Large\bfseries] at (\i*2+1,0.6) {\l};
+  \node[font=\tiny] at (\i*2+1,0.18) {\t\,K};
+}
+\draw (0,0) rectangle (14,1);
+\draw[-{Stealth}] (0,-0.3) -- (14,-0.3) node[midway,below,font=\footnotesize]{hotter $\longrightarrow$ cooler};
+\end{tikzpicture}
+\end{center}
+
+\begin{itemize}
+\item Memory aid: \textbf{``Oh Be A Fine Girl/Guy, Kiss Me.''}
+\item Each class is split into subclasses 0--9 (0 hottest). The Sun is a \textbf{G2} star.
+\item Colors: O and B are blue, A is white, F is yellow-white, G is yellow, K is orange, M is red.
+\item The coolest objects get extra classes \textbf{L, T, Y}, mostly \term{brown dwarfs} (Section 5).
+\item Hydrogen lines (the \term{Balmer lines}) are strongest in \textbf{A} stars. O stars show ionized helium lines; M stars show molecular bands like titanium oxide.
+\item \term{Cecilia Payne-Gaposchkin} showed in her 1925 thesis that stars are made mostly of hydrogen and helium, overturning the belief that they matched Earth's composition.
+\end{itemize}
+
+\subsection{Luminosity classes}
+Two stars of the same temperature can have very different sizes. Giant stars have thin, low-pressure outer layers, which makes their spectral lines narrower. This gives a second label, a Roman numeral:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{cl}
+\toprule
+Class & Type of star\\
+\midrule
+I (Ia, Ib) & Supergiants\\
+II & Bright giants\\
+III & Giants\\
+IV & Subgiants\\
+V & Main-sequence stars (``dwarfs'')\\
+\bottomrule
+\end{tabular}
+\end{center}
+The Sun's full classification is \textbf{G2V}: a G2 main-sequence star. Betelgeuse is M1--M2 Ia (a red supergiant). This combined scheme is the \term{Morgan--Keenan (MK) system}.
+
+\begin{tipbox}
+\begin{itemize}
+\item ``Dwarf'' in class V just means ``main-sequence''; the Sun is technically a yellow dwarf. Do not confuse with \emph{white} dwarfs or \emph{brown} dwarfs, which are different objects.
+\item The most common stars in the galaxy are \textbf{M dwarfs} (red dwarfs), about three-quarters of all stars. None are visible to the naked eye.
+\end{itemize}
+\end{tipbox}
+
+\begin{recallbox}
+\begin{enumerate}[nosep]
+\item Recite OBAFGKM. Give the color and rough temperature of each end, and the Sun's class.
+\item Why do a star's spectral lines depend mostly on temperature rather than composition?
+\item What do luminosity classes I through V mean?
+\item What did Annie Jump Cannon and Cecilia Payne-Gaposchkin each contribute?
+\end{enumerate}
+\end{recallbox}
+
+\begin{quizbox}
+\q{What is the spectral class of the Sun (letter and number)?}\sa\accept{G2V; G2 V; G2 5}
+\q{Which spectral class has the hottest stars?}
+\mc{A}{B}{M}{O}
+\q{Which class of stars shows the strongest hydrogen Balmer absorption lines?}
+\mc{O}{A}{G}{M}
+\q{In the Morgan--Keenan system, a luminosity class of V indicates a:}
+\mc{Supergiant}{Giant}{Main-sequence star}{White dwarf}
+\q{Who established that stars are composed mostly of hydrogen and helium?}
+\mc{Annie Jump Cannon}{Henrietta Leavitt}{Cecilia Payne-Gaposchkin}{Jocelyn Bell Burnell}
+\end{quizbox}
+
+%==========================================================
+\section{The Hertzsprung--Russell diagram}
+
+\begin{readfor}
+\begin{itemize}[nosep]
+\item What are the main groups of stars on the HR diagram?
+\item Why does mass control everything about a main-sequence star?
+\end{itemize}
+\end{readfor}
+
+Around 1910, \term{Ejnar Hertzsprung} and \term{Henry Norris Russell} independently plotted stars' luminosities against their temperatures. Instead of a random scatter, stars fell into a few distinct groups. This plot, the \term{HR diagram}, is the most important graph in stellar astronomy.
+
+\begin{center}
+\begin{tikzpicture}[x=1.2cm,y=0.8cm]
+% axes: x from 0 (hot, left) to 8 (cool, right); y from -4 to 6 (log L)
+\fill[black!3] (0,-4) rectangle (8,6);
+\draw[-{Stealth}] (0,-4) -- (0,6.4) node[above,font=\footnotesize]{luminosity ($L_\odot$)};
+\draw[-{Stealth}] (0,-4) -- (8.4,-4);
+\foreach \y/\l in {-4/$10^{-4}$,-2/$10^{-2}$,0/$1$,2/$10^{2}$,4/$10^{4}$,6/$10^{6}$}{\draw (0.08,\y) -- (-0.08,\y) node[left,font=\scriptsize]{\l};}
+\foreach \x/\l/\c in {0.6/O/blue!60,1.7/B/blue!35,2.8/A/blue!10,3.9/F/yellow!25,5/G/yellow!60,6.1/K/orange!60,7.2/M/red!60}{
+  \fill[\c] (\x-0.3,-4.75) rectangle (\x+0.3,-4.25); \node[font=\scriptsize] at (\x,-4.5) {\l};}
+\node[font=\footnotesize] at (4,-5.3) {surface temperature (hot $\longleftarrow$ $\longrightarrow$ cool) \;/\; spectral class};
+% main sequence
+\draw[line width=14pt,blue!25,line cap=round,opacity=0.9] plot[smooth,tension=0.4] coordinates {(0.6,5.0) (1.7,3.1) (2.8,1.5) (3.9,0.65) (5,0) (6.1,-1.1) (7.3,-3.2)};
+\node[font=\footnotesize,rotate=-28] at (3.7,1.75) {main sequence};
+% giants
+\fill[orange!35] (6.3,2) ellipse (1.0 and 0.75); \node[font=\footnotesize] at (6.3,2) {giants};
+% supergiants
+\fill[red!25] (4.2,5.2) ellipse (3.2 and 0.5); \node[font=\footnotesize] at (4.2,5.2) {supergiants};
+% white dwarfs
+\fill[gray!35] (2.2,-2.9) ellipse (1.0 and 0.45); \node[font=\footnotesize] at (2.2,-2.9) {white dwarfs};
+% sun
+\fill[orange] (5,0) circle (3pt); \node[font=\scriptsize,right] at (5.1,0.2) {Sun};
+% example stars
+\fill (7.0,5.3) circle (1.6pt) node[right,font=\scriptsize]{Betelgeuse};
+\fill (1.5,5.0) circle (1.6pt) node[left,font=\scriptsize]{Rigel};
+\fill (2.5,1.3) circle (1.6pt) node[right,font=\scriptsize]{Sirius A};
+\fill (2.6,-2.6) circle (1.6pt) node[right,font=\scriptsize]{Sirius B};
+\fill (7.2,-3.0) circle (1.6pt) node[right,font=\scriptsize]{Proxima};
+% radius lines
+\draw[dashed,gray] (0.5,-3.8) -- (7.9,5.6); \node[gray,font=\tiny,rotate=36] at (7.1,4.2) {larger radius $\nearrow$};
+\end{tikzpicture}
+\end{center}
+
+\textbf{How to read it.}
+\begin{itemize}
+\item \textbf{Vertical axis:} luminosity (or absolute magnitude). Up = more luminous. It is logarithmic: each tick is a factor of 100.
+\item \textbf{Horizontal axis:} surface temperature or spectral class, with \textbf{hot on the left} and cool on the right. This backward convention is a classic Science Bowl question.
+\item \textbf{Size:} because $L \propto R^2T^4$, stars in the upper right (luminous but cool) must be enormous, and stars in the lower left (dim but hot) must be tiny. Radius increases toward the upper right.
+\end{itemize}
+
+\textbf{The main groups.}
+\begin{itemize}
+\item \term{Main sequence}: the diagonal band from hot--bright (upper left) to cool--dim (lower right). About 90\% of stars, all fusing hydrogen in their cores. A star's position on the main sequence is set by its \textbf{mass}: massive stars are hot and luminous (upper left), low-mass stars are cool and dim (lower right).
+\item \term{Giants} and \term{supergiants}: upper right. Cool but very luminous because they are huge. These are stars late in life.
+\item \term{White dwarfs}: lower left. Hot but dim because they are tiny (about Earth-sized). These are dead cores of Sun-like stars.
+\end{itemize}
+
+\subsection{Mass controls everything on the main sequence}
+\begin{keybox}[Main-sequence relations (approximate)]
+\[ L \propto M^{3.5} \qquad\qquad t_{\text{MS}} \approx 10^{10}\text{ yr}\times\left(\frac{M}{M_\odot}\right)^{-2.5} \]
+$L$ = luminosity, $M$ = mass, $t_{\text{MS}}$ = time spent on the main sequence, $M_\odot$ = one solar mass.
+\end{keybox}
+
+\textbf{What the formulas say.} The first is the \term{mass--luminosity relation}: a star with twice the Sun's mass is about $2^{3.5} \approx 11$ times as luminous. The second follows from it: a star's fuel is proportional to $M$, and it burns that fuel at a rate proportional to $L \propto M^{3.5}$, so its lifetime goes like $M/M^{3.5} = M^{-2.5}$. \textbf{Massive stars live fast and die young.} The Sun's main-sequence life is about 10 billion years (it is about halfway through). A 10-solar-mass star lasts only about $10^{10}\times10^{-2.5} \approx 30$ million years. A 0.1-solar-mass red dwarf lasts trillions of years, longer than the current age of the universe.
+
+\begin{tipbox}
+\begin{itemize}
+\item Star masses range from about \textbf{0.08} $M_\odot$ (below this, no hydrogen fusion: a brown dwarf) up to roughly 150 $M_\odot$ or more.
+\item A \term{star cluster} has stars that all formed at the same time. The point where its main sequence ``turns off'' toward the giants (the \term{turnoff point}) tells the cluster's age: the lower the turnoff, the older the cluster.
+\end{itemize}
+\end{tipbox}
+
+\begin{recallbox}
+\begin{enumerate}[nosep]
+\item Sketch the HR diagram from memory: axes, which way temperature runs, and where the main sequence, giants, supergiants, white dwarfs, and Sun sit.
+\item Why must stars in the upper right be huge and stars in the lower left be tiny?
+\item State the mass--luminosity relation and explain why lifetime goes as $M^{-2.5}$.
+\item What does a cluster's turnoff point tell you?
+\end{enumerate}
+\end{recallbox}
+
+\begin{quizbox}
+\q{On a standard HR diagram, surface temperature:}
+\mc{Increases to the right}{Increases to the left}{Increases upward}{Is not shown}
+\q{Stars located in the lower left of the HR diagram are:}
+\mc{Red giants}{Supergiants}{White dwarfs}{Red dwarfs}
+\q{What single property mainly determines where a star sits on the main sequence?}\sa\accept{its mass; stellar mass; initial mass}
+\q{A main-sequence star has 4 times the Sun's mass. Approximately how long is its main-sequence lifetime compared with the Sun's?}
+\mc{4 times longer}{The same}{1/4 as long}{1/32 as long}
+\q{Two stars have the same surface temperature, but star A is 100 times more luminous than star B. How do their radii compare?}
+\mc{$R_A = R_B$}{$R_A = 10R_B$}{$R_A = 100R_B$}{$R_A = 10{,}000R_B$}
+\end{quizbox}
+
+\probpage{Problems 5--7: The HR diagram and mass}
+\begin{example}{Example 5 \textperiodcentered{} Calculation}
+A star is twice as hot as the Sun and 64 times as luminous. What is its radius in solar radii?
+\level{2}
+\hint{$L \propto R^2T^4$, so $R/R_\odot = \sqrt{(L/L_\odot)/(T/T_\odot)^4}$.}
+\numans[radius]{2}{$R_\odot$}
+\end{example}
+\vfill
+\begin{example}{Example 6 \textperiodcentered{} Calculation}
+Estimate the main-sequence lifetime of a 3.0 $M_\odot$ star.
+\level{1}
+\hint{$t \approx 10^{10}\text{ yr}\times(M/M_\odot)^{-2.5}$.}
+\numans[lifetime]{6.4e8}{years}
+\end{example}
+\vfill
+\begin{example}{Example 7 \textperiodcentered{} Calculation}
+The Sun's luminosity is $3.8\times10^{26}$ W. How much mass does it convert to energy each second?
+\level{2}
+\hint{$E = mc^2$ per second: $\Delta m/\Delta t = L/c^2$.}
+\numans[mass per second]{4.2e9}{kg/s}
+\end{example}
+\vfill
+
+\solpage{Solutions 5--7}
+\begin{solbox}{Solution 5}
+$R^2 = 64/2^4 = 4$, so $R = 2R_\odot$.
+\ans{$2R_\odot$}
+\end{solbox}
+\begin{solbox}{Solution 6}
+$10^{10}\times3^{-2.5} = 10^{10}/15.6 = 6.4\times10^8$ years, about 640 million years.
+\ans{$6.4\times10^8$ years}
+\end{solbox}
+\begin{solbox}{Solution 7}
+$\Delta m = L/c^2 = 3.8\times10^{26}/(9.0\times10^{16}) = 4.2\times10^9$ kg every second, about 4 million tonnes.
+\ans{$4.2\times10^9$ kg/s}
+\end{solbox}
+\vfill
+
+
+%==========================================================
+\section{The life cycle of a star}
+
+\begin{readfor}
+\begin{itemize}[nosep]
+\item How does a star's mass decide its life and death?
+\item Why does fusion stop at iron?
+\end{itemize}
+\end{readfor}
+
+A star's life is a sequence of collapses and new fuels. Its \textbf{mass} decides the whole story: the dividing line is about 8 solar masses.
+
+\begin{center}
+\begin{tikzpicture}[
+  st/.style={draw,rounded corners=3pt,fill=#1,font=\footnotesize,align=center,minimum height=0.85cm,text width=3.0cm},
+  st/.default=white, ar/.style={-{Stealth},thick}]
+\node[st=gray!15] (neb) at (0,0) {nebula\\(gas \& dust)};
+\node[st=gray!15] (pro) at (0,-1.6) {protostar};
+\node[st=yellow!40] (ms) at (0,-3.2) {main sequence\\(H $\to$ He in core)};
+\node[font=\scriptsize,gray] at (-3.6,-4.25) {low mass ($<8\,M_\odot$)};
+\node[font=\scriptsize,gray] at (3.6,-4.25) {high mass ($>8\,M_\odot$)};
+\node[st=orange!40] (rg) at (-3.6,-5.3) {red giant\\(H shell burning)};
+\node[st=orange!25] (hb) at (-3.6,-7.2) {He core burning\\(horizontal branch)};
+\node[st=orange!30] (agb) at (-3.6,-9.0) {asymptotic giant\\branch (AGB)};
+\node[st=violet!20] (pn) at (-3.6,-10.8) {planetary nebula\\(outer layers lost)};
+\node[st=gray!30] (wd) at (-3.6,-12.5) {\textbf{white dwarf}\\(C/O core)};
+\node[st=red!30] (rsg) at (3.6,-5.3) {red supergiant\\(shells up to Fe)};
+\node[st=red!45] (sn) at (3.6,-7.4) {core collapse:\\\textbf{Type II supernova}};
+\node[st=blue!20] (ns) at (1.9,-9.8) {\textbf{neutron star}\\(core $<\sim$3 $M_\odot$)};
+\node[st=black!75,text=white] (bh) at (5.4,-9.8) {\textbf{black hole}\\(core $>\sim$3 $M_\odot$)};
+\draw[ar] (neb) -- node[right,font=\scriptsize]{gravity collapses} (pro);
+\draw[ar] (pro) -- node[right,font=\scriptsize]{fusion ignites} (ms);
+\draw[ar] (ms) -- (rg); \draw[ar] (ms) -- (rsg);
+\draw[ar] (rg) -- node[right,font=\scriptsize]{helium ignites*} (hb);
+\draw[ar] (hb) -- (agb); \draw[ar] (agb) -- (pn); \draw[ar] (pn) -- (wd);
+\draw[ar] (rsg) -- node[right,font=\scriptsize]{iron core} (sn);
+\draw[ar] (sn) -- (ns); \draw[ar] (sn) -- (bh);
+\end{tikzpicture}
+\end{center}
+{\small *The helium flash occurs in stars below about 2 $M_\odot$. Stars below about 0.5 $M_\odot$ (red dwarfs) never become giants at all; they slowly fade into white dwarfs (after trillions of years).}
+
+\subsection{Birth}
+Stars form in cold, dense clouds of gas and dust called \term{nebulae} (specifically \term{molecular clouds}; the Orion Nebula is a famous stellar nursery). A disturbance, such as a nearby supernova shock wave, makes a clump collapse under its own gravity. As it shrinks, gravitational energy turns into heat and the center warms up, forming a \term{protostar}. Young stars still contracting and flickering are called \term{T Tauri stars}. When the core reaches about 10 million K, hydrogen fusion ignites, the outward pressure stops the collapse, and the star \textbf{joins the main sequence}.
+
+If the clump is less than about 0.08 $M_\odot$ ($\approx$ 80 Jupiter masses), the core never gets hot enough to fuse ordinary hydrogen. It becomes a \term{brown dwarf}, a ``failed star'' that glows dimly in infrared as it slowly cools.
+
+\subsection{Low-mass stars (like the Sun)}
+\begin{enumerate}
+\item \textbf{Main sequence.} Hydrogen fuses into helium in the core for about 10 billion years.
+\item \textbf{Red giant.} When the core's hydrogen runs out, the core (now helium) stops making energy and contracts under gravity, heating up. Hydrogen keeps fusing in a \textbf{shell} around the core. This extra energy puffs the outer layers to 100 times their old size; the surface cools and reddens. The Sun will swallow Mercury, Venus, and possibly Earth in about 5 billion years.
+\item \textbf{Helium ignition.} At about 100 million K, the core begins fusing helium into carbon by the \term{triple-alpha process} (three helium-4 nuclei, called alpha particles, make one carbon-12). Some carbon captures another helium to make oxygen. In stars like the Sun the core is so dense that it ignites in a sudden runaway, the \term{helium flash}.
+\item \textbf{Asymptotic giant branch.} When core helium runs out, the star has a carbon--oxygen core with helium and hydrogen burning in shells. It swells again and pulses, shedding its outer layers.
+\item \textbf{Planetary nebula.} The ejected layers form a glowing shell lit by the hot exposed core. (Nothing to do with planets; the name comes from how they looked in early telescopes.) The Ring Nebula is an example.
+\item \textbf{White dwarf.} The leftover core, mostly carbon and oxygen, about the size of Earth but with roughly 0.6 $M_\odot$ of mass. A teaspoon would weigh tons. It no longer fuses anything; it simply cools over billions of years (a fully cooled one would be a theoretical \term{black dwarf}; none exist yet because the universe is too young).
+\end{enumerate}
+
+\subsection{High-mass stars ($>8\,M_\odot$)}
+\begin{enumerate}
+\item \textbf{Main sequence}, fusing hydrogen mostly by the CNO cycle, for only millions of years.
+\item \textbf{Red supergiant.} After hydrogen, the core is hot enough to fuse helium, then carbon, neon, oxygen, and silicon, each stage faster than the last (silicon burning lasts about a day). The core becomes layered like an onion, with \textbf{iron} at the center.
+\item \textbf{Why iron is the end.} Fusing elements lighter than iron releases energy. Iron (and nickel) have the most tightly bound nuclei of all, so fusing iron \emph{absorbs} energy instead of releasing it. With no energy source, nothing holds the core up.
+\item \textbf{Core collapse.} When the iron core exceeds about 1.4 $M_\odot$, it collapses in under a second. Electrons are squeezed into protons, making neutrons and a flood of neutrinos. The collapse halts suddenly when the core becomes neutron-packed, and the infalling outer layers rebound in a \term{Type II supernova}, briefly outshining an entire galaxy. Elements heavier than iron are forged in such explosions and in neutron-star mergers.
+\item \textbf{Remnant.} If the leftover core is below roughly 2--3 $M_\odot$, it becomes a \term{neutron star}. Above that, nothing can stop the collapse and it becomes a \term{black hole}.
+\end{enumerate}
+
+\begin{exbox}[Worked example: comparing fates]
+\textbf{Problem.} Three stars have masses 0.2, 1, and 20 $M_\odot$. Order them by main-sequence lifetime and state each one's final remnant.
+
+\textbf{Solution.} Lifetime goes like $M^{-2.5}$, so the order from longest to shortest is $0.2 > 1 > 20$ $M_\odot$. Their lifetimes are roughly 560 billion, 10 billion, and 6 million years ($10^{10}\times 0.2^{-2.5} \approx 5.6\times10^{11}$; $10^{10}\times20^{-2.5} \approx 5.6\times10^{6}$). Fates: the 0.2 $M_\odot$ red dwarf eventually becomes a helium white dwarf; the Sun becomes a carbon--oxygen white dwarf after a planetary nebula; the 20 $M_\odot$ star explodes as a Type II supernova and leaves a neutron star or black hole.
+\end{exbox}
+
+\begin{recallbox}
+\begin{enumerate}[nosep]
+\item Redraw the life-cycle flowchart from memory, with the 8 $M_\odot$ split.
+\item Why does a star swell into a red giant when core hydrogen runs out?
+\item What is the triple-alpha process, and what is the helium flash?
+\item Why does iron end fusion, and what happens to the core next?
+\item What is a brown dwarf, and what is its mass cutoff?
+\end{enumerate}
+\end{recallbox}
+
+\begin{quizbox}
+\q{What process fuses three helium nuclei into carbon?}\sa\accept{triple alpha; triple alpha process; triple-alpha reaction; 3 alpha process}
+\q{Why can't a massive star gain energy by fusing iron?}
+\mc{Iron is too rare}{Iron nuclei are the most tightly bound, so fusing them absorbs energy}{Iron is radioactive}{The core is too cool for iron fusion}
+\q{The glowing shell of gas ejected by a dying Sun-like star is called a:}
+\mc{Supernova remnant}{Planetary nebula}{Molecular cloud}{H II region}
+\q{What is the minimum mass, in solar masses, for an object to fuse ordinary hydrogen?}
+\mc{0.008}{0.08}{0.8}{8}
+\q{Young, still-contracting stars with irregular brightness are called:}
+\mc{T Tauri stars}{Cepheids}{Wolf--Rayet stars}{RR Lyrae stars}
+\end{quizbox}
+
+%==========================================================
+\section{Stellar remnants and their limits}
+
+\begin{readfor}
+\begin{itemize}[nosep]
+\item What holds up a dead star, and how massive can each type be?
+\item How do Type Ia and Type II supernovae differ?
+\end{itemize}
+\end{readfor}
+
+When fusion stops, gravity wins unless something else pushes back. For remnants that something is \term{degeneracy pressure}: a quantum effect (from the \term{Pauli exclusion principle}) that stops identical particles like electrons or neutrons from being squeezed into the same state. It does not depend on temperature, so it holds a dead star up forever, but only up to a maximum mass.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{5.2cm}}
+\toprule
+Remnant & Held up by & Typical size & Mass limit\\
+\midrule
+White dwarf & electron degeneracy pressure & $\sim$Earth ($\sim$10{,}000 km) & \term{Chandrasekhar limit}: $1.4\,M_\odot$\\
+Neutron star & neutron degeneracy pressure (and nuclear forces) & $\sim$20 km across & \term{Tolman--Oppenheimer--Volkoff (TOV) limit}: $\sim$2--3 $M_\odot$\\
+Black hole & nothing & event horizon: $\sim$3 km per $M_\odot$ & none\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{White dwarfs and Type Ia supernovae}
+\term{Subrahmanyan Chandrasekhar} (Nobel 1983) showed that electron degeneracy pressure cannot support more than about \textbf{1.4 solar masses}. Usually that doesn't matter. But a white dwarf in a binary system can steal gas from its companion. If it creeps up to the Chandrasekhar limit, carbon fusion ignites all at once and the whole white dwarf explodes in a \term{Type Ia supernova}, leaving no remnant. Because they all explode at about the same mass, Type Ia supernovae have nearly the same peak luminosity: they are standard candles. Observations of them in 1998 revealed that the universe's expansion is \textbf{accelerating} (dark energy; Nobel 2011).
+
+\begin{tipbox}[Type Ia vs.\ Type II supernovae]
+\textbf{Type Ia}: exploding white dwarf in a binary; \textbf{no hydrogen lines} in its spectrum; no remnant; standard candle.\\
+\textbf{Type II}: core collapse of a single massive star; \textbf{hydrogen lines present}; leaves a neutron star or black hole.\\
+(Types Ib and Ic are also core-collapse supernovae of massive stars that lost their hydrogen envelopes.)
+\end{tipbox}
+
+\subsection{Neutron stars and pulsars}
+A neutron star packs 1--2 solar masses into a ball about the size of a city; a teaspoon would weigh about a billion tonnes. Collapse spins it up enormously (like a figure skater pulling in her arms) and concentrates its magnetic field. Beams of radiation from its magnetic poles sweep around like a lighthouse. If a beam crosses Earth, we see regular pulses: a \term{pulsar}. Pulsars were discovered in 1967 by graduate student \term{Jocelyn Bell Burnell} (the first one was jokingly labeled ``LGM-1,'' for ``Little Green Men''). The \term{Crab Pulsar} sits in the Crab Nebula, the remnant of a supernova recorded by Chinese astronomers in \textbf{1054 AD}. A neutron star with an extremely strong magnetic field is a \term{magnetar}.
+
+\subsection{Black holes}
+A \term{black hole} is a region where gravity is so strong that not even light can escape. Its boundary is the \term{event horizon}, whose radius for a non-rotating black hole is the \term{Schwarzschild radius}:
+
+\begin{keybox}[Schwarzschild radius]
+\[ R_s = \frac{2GM}{c^2} \approx 3\text{ km} \times \frac{M}{M_\odot} \]
+$G$ = gravitational constant ($6.67\times10^{-11}$ N$\cdot$m$^2$/kg$^2$), $M$ = mass, $c$ = speed of light.
+\end{keybox}
+\textbf{What it says.} The radius is proportional to the mass: a 10 $M_\odot$ black hole has an event horizon about 30 km in radius. If the Sun were somehow compressed to a 3 km radius, it would become a black hole. The center is a \term{singularity}. Black holes are found by their effects: X-rays from gas spiraling in (the first strong candidate was \textbf{Cygnus X-1}), stars orbiting an unseen mass (\textbf{Sagittarius A*} at the center of the Milky Way, about 4 million $M_\odot$), gravitational waves from mergers (first detected by \textbf{LIGO} in 2015), and the Event Horizon Telescope's images (M87*, 2019; Sgr A*, 2022).
+
+\begin{recallbox}
+\begin{enumerate}[nosep]
+\item For white dwarfs, neutron stars, and black holes, give what supports them, their size, and their mass limit.
+\item Contrast Type Ia and Type II supernovae: cause, hydrogen lines, remnant.
+\item What is a pulsar? Who discovered them, and in what year was the Crab supernova seen?
+\item Give the Schwarzschild radius rule of thumb and three ways black holes are detected.
+\end{enumerate}
+\end{recallbox}
+
+\begin{quizbox}
+\q{What is the maximum mass of a white dwarf called?}\sa\accept{Chandrasekhar; Chandrasekhar mass; Chandrasekhar limit}
+\q{White dwarfs are supported against gravity by:}
+\mc{Thermal pressure from fusion}{Electron degeneracy pressure}{Neutron degeneracy pressure}{Radiation pressure}
+\q{Who discovered pulsars in 1967?}
+\mc{Subrahmanyan Chandrasekhar}{Jocelyn Bell Burnell}{Vera Rubin}{Annie Jump Cannon}
+\q{Which type of supernova shows no hydrogen lines and is used as a standard candle?}
+\mc{Type Ia}{Type Ib}{Type Ic}{Type II}
+\q{Approximately what is the Schwarzschild radius of a 5 solar-mass black hole?}
+\mc{1.5 km}{5 km}{15 km}{150 km}
+\q{The Crab Nebula is the remnant of a supernova observed in what year?}\sa\accept{1054}
+\end{quizbox}
+
+\probpage{Problems 8--9: Remnants}
+\begin{example}{Example 8 \textperiodcentered{} Calculation}
+What would Earth's Schwarzschild radius be? ($M_\oplus = 5.97\times10^{24}$ kg)
+\level{2}
+\hint{$R_s = 2GM/c^2$.}
+\numans[Schwarzschild radius]{8.85}{mm}
+\end{example}
+\vfill
+\begin{example}{Example 9 \textperiodcentered{} Calculation}
+A stellar core of radius $7.0\times10^5$ km rotates once every 25 days. It collapses to a neutron star of radius 10 km. Treating both as uniform spheres with no mass loss, find the new rotation period.
+\level{3}
+\hint{Angular momentum $L = I\omega$ is conserved, with $I = \tfrac25MR^2$. So $T \propto R^2$.}
+\numans[new period]{4.4e-4}{s}
+\end{example}
+\vfill
+
+\solpage{Solutions 8--9}
+\begin{solbox}{Solution 8}
+$R_s = 2(6.67\times10^{-11})(5.97\times10^{24})/(3.00\times10^8)^2 = 8.85\times10^{-3}$ m, about 9 mm: Earth would have to be squeezed to the size of a marble.
+\ans{about 9 mm}
+\end{solbox}
+\begin{solbox}{Solution 9}
+$T_2 = T_1(R_2/R_1)^2 = (25\times86{,}400\text{ s})(10/7.0\times10^5)^2 = (2.16\times10^6)(2.04\times10^{-10}) = 4.4\times10^{-4}$ s, about 0.4 ms. Real pulsars spin from milliseconds to seconds.
+\ans{about 0.44 ms}
+\end{solbox}
+\vfill
+
+
+%==========================================================
+\section{Famous stars to know}
+
+\begin{readfor}
+\begin{itemize}[nosep]
+\item Which named stars come up most often?
+\end{itemize}
+\end{readfor}
+
+\begin{tipbox}[Rapid-fire star facts]
+\begin{itemize}
+\item \textbf{Proxima Centauri}: nearest star to the Sun (4.24 ly), an M-type red dwarf in the Alpha Centauri system. Alpha Centauri A and B are a close pair at 4.37 ly.
+\item \textbf{Sirius} (Canis Major, ``Dog Star''): brightest star in the night sky ($m = -1.46$), A-type, 8.6 ly. Its companion \textbf{Sirius B} was the first white dwarf discovered.
+\item \textbf{Canopus}: second-brightest night-sky star. \textbf{Arcturus}: brightest in the northern celestial hemisphere, an orange (K) giant.
+\item \textbf{Betelgeuse} (Orion's shoulder): red supergiant, will go supernova (in astronomical terms, ``soon''); dimmed noticeably in 2019--2020. \textbf{Rigel} (Orion's foot): blue supergiant.
+\item \textbf{Antares} (Scorpius): red supergiant; its name means ``rival of Mars'' because of its color.
+\item \textbf{Polaris}: the North Star, nearly above Earth's north pole; a Cepheid variable; only about the 48th brightest star.
+\item \textbf{Vega}: historical zero of the magnitude scale; will be the North Star in about 12{,}000 years because of \term{precession} of Earth's axis.
+\item \textbf{Summer Triangle}: Vega, Deneb, Altair. \textbf{Winter Hexagon}: Sirius, Procyon, Pollux, Capella, Aldebaran, Rigel.
+\item \textbf{Algol} (``Demon Star''): famous \term{eclipsing binary}; it dims every 2.9 days when one star passes in front of the other.
+\end{itemize}
+\end{tipbox}
+
+%==========================================================
+\begin{recallbox}
+\begin{enumerate}[nosep]
+\item Name the nearest star, the brightest night-sky star, and the two supergiants in Orion.
+\item What is special about Polaris, Vega, and Algol?
+\item Which stars make up the Summer Triangle?
+\end{enumerate}
+\end{recallbox}
+
+\newpage
+\section{Summary sheet}
+This page is your notes. Star or circle anything you missed in the questions; reread only those lines before the competition.
+
+\begin{summarybox}[Day 2 summary: Stars]
+\small
+\textbf{What a star is}
+\begin{itemize}[nosep]
+\item Hydrostatic equilibrium: gravity in = pressure out. Core fusion $4\,^1\text{H}\to{}^4\text{He}$, 0.7\% mass $\to$ energy.
+\item Sun: p--p chain. $>1.3\,M_\odot$: CNO cycle. Sun: radiative inner zone, convective outer third (granulation). 73\% H, 25\% He, 4.6 Gyr old.
+\end{itemize}
+\textbf{Distance \& brightness}
+\begin{itemize}[nosep]
+\item 1 AU $= 1.5\times10^8$ km; 1 pc $= 3.26$ ly; $d(\text{pc}) = 1/p(\text{arcsec})$. Proxima: 1.3 pc $= 4.24$ ly.
+\item $b = L/4\pi d^2$ (inverse square). $L = 4\pi R^2\sigma T^4$. $L_\odot = 3.8\times10^{26}$ W.
+\item Magnitudes: smaller = brighter; 5 mag = $100\times$; 1 mag $\approx 2.512\times$. $M$ = magnitude at 10 pc. $m - M = 5\log_{10}(d/10)$.
+\item Sun $m=-26.7$, $M=+4.8$; Sirius $-1.46$; Vega 0; eye limit $+6$.
+\item Standard candles: Cepheids (Leavitt, period--luminosity), RR Lyrae, Type Ia supernovae.
+\end{itemize}
+\textbf{Spectral classes}
+\begin{itemize}[nosep]
+\item O B A F G K M (hot blue $\to$ cool red); then L, T, Y. Sun = G2V. Balmer lines strongest in A.
+\item Luminosity classes: I supergiant, II bright giant, III giant, IV subgiant, V main sequence.
+\item Cannon (OBAFGKM), Payne-Gaposchkin (stars mostly H/He). M dwarfs are $\sim$75\% of stars.
+\end{itemize}
+\textbf{HR diagram}
+\begin{itemize}[nosep]
+\item Hot on the \textbf{left}; luminosity up. Main sequence diagonal (90\%); giants/supergiants upper right (big); white dwarfs lower left (tiny).
+\item $L \propto M^{3.5}$; $t_{\text{MS}} \approx 10^{10}\text{ yr}\,(M/M_\odot)^{-2.5}$. Massive stars die young. Lower turnoff = older cluster.
+\end{itemize}
+\textbf{Life cycle}
+\begin{itemize}[nosep]
+\item Nebula $\to$ protostar (T Tauri) $\to$ main sequence. $<0.08\,M_\odot$: brown dwarf.
+\item $<8\,M_\odot$: red giant (H shell) $\to$ He core burning (triple-alpha, helium flash) $\to$ AGB $\to$ planetary nebula $\to$ C/O white dwarf.
+\item $>8\,M_\odot$: red supergiant, onion shells to Fe $\to$ Fe core collapse $\to$ Type II supernova $\to$ neutron star or black hole.
+\item Fe/Ni most tightly bound: fusing them absorbs energy.
+\end{itemize}
+\textbf{Remnants}
+\begin{itemize}[nosep]
+\item White dwarf: electron degeneracy, Earth-sized, Chandrasekhar limit 1.4 $M_\odot$.
+\item Neutron star: neutron degeneracy, $\sim$20 km, TOV limit $\sim$2--3 $M_\odot$. Pulsars: Bell Burnell 1967; Crab (SN 1054).
+\item Black hole: $R_s = 2GM/c^2 \approx 3$ km per $M_\odot$. Cygnus X-1, Sgr A*, LIGO 2015, EHT 2019.
+\item Type Ia: white dwarf in binary, no H lines, standard candle, showed accelerating universe. Type II: core collapse, H lines.
+\end{itemize}
+\textbf{Named stars}
+\begin{itemize}[nosep]
+\item Proxima (nearest), Sirius (brightest; Sirius B first white dwarf), Betelgeuse \& Antares (red supergiants), Rigel (blue supergiant), Polaris (Cepheid), Vega (future pole star), Algol (eclipsing binary). Summer Triangle: Vega, Deneb, Altair.
+\end{itemize}
+\end{summarybox}
+\newpage
+\section{Final quiz}
+Mixed and timed: aim for 7 minutes. Short-answer questions need an exact term or number.
+
+\begin{quizbox}[Final quiz]
+\setcounter{qn}{0}
+\q{What is the nearest star to the Sun?}\sa\accept{Proxima; Alpha Centauri C; Proxima Cen}
+\q{Which star is the brightest in Earth's night sky?}
+\mc{Polaris}{Betelgeuse}{Sirius}{Vega}
+\q{A star has parallax 0.25 arcseconds. What is its distance in parsecs?}\sa
+\q{Which list correctly orders spectral classes from hottest to coolest?}
+\mc{M K G F A B O}{O B A F G K M}{O A B F G M K}{B O A F G K M}
+\q{A difference of 10 magnitudes corresponds to a brightness ratio of:}
+\mc{10}{100}{1{,}000}{10{,}000}
+\q{Betelgeuse is best described as a:}
+\mc{Blue supergiant}{Red supergiant}{White dwarf}{Yellow main-sequence star}
+\q{What is the name of the diagram that plots stellar luminosity against surface temperature?}\sa\accept{HR diagram; H-R diagram; Hertzsprung-Russell diagram; Hertzsprung Russell; HR}
+\q{The final remnant of the Sun will be a:}
+\mc{Neutron star}{Black hole}{White dwarf}{Brown dwarf}
+\q{What is the heaviest element produced by fusion in the core of a massive star before core collapse?}\sa\accept{Fe; iron-56; iron 56; nickel; nickel-56}
+\q{In the Sun, energy is carried out of the outer third of the star mainly by:}
+\mc{Conduction}{Radiation}{Convection}{Neutrinos}
+\q{A main-sequence star 9 times as massive as the Sun has a lifetime closest to:}
+\mc{90 billion years}{10 billion years}{1 billion years}{40 million years}
+\q{Pulsars are rapidly rotating:}
+\mc{White dwarfs}{Neutron stars}{Black holes}{Red giants}
+\q{The period--luminosity relation applies to which type of variable star?}
+\mc{Eclipsing binaries}{T Tauri stars}{Cepheids}{Flare stars}
+\q{What is the approximate mass limit of a white dwarf, in solar masses?}\sa
+\q{Stars on the HR diagram that are cool but highly luminous must be:}
+\mc{Very small}{Very large}{Very young}{Very close to Earth}
+\end{quizbox}
+
+\newpage
+%==========================================================
+\section*{\color{accent}Answer key}
+
+\begin{multicols}{2}
+\small
+\textbf{\S1 What is a star}
+\begin{enumerate}
+\item X. Hydrostatic equilibrium.
+\item Y. The p--p chain dominates in the Sun.
+\item Hydrogen (about 73\% by mass).
+\end{enumerate}
+
+\textbf{\S2 Distance \& brightness}
+\begin{enumerate}[resume*]
+\item Y. $d = 1/0.05 = 20$ pc.
+\item Y. 3.26 ly.
+\item X. 5 magnitudes = factor 100; smaller $m$ is brighter.
+\item Z. 10 parsecs.
+\item X. Inverse square: $1/3^2 = 1/9$.
+\item Henrietta (Swan) Leavitt.
+\end{enumerate}
+
+\textbf{\S3 Spectral classes}
+\begin{enumerate}[resume*]
+\item G2 (full class G2V).
+\item Z. O stars are hottest.
+\item X. A stars.
+\item Y. Main sequence.
+\item Y. Cecilia Payne-Gaposchkin.
+\end{enumerate}
+
+\textbf{\S4 HR diagram}
+\begin{enumerate}[resume*]
+\item X. Hot on the left.
+\item Y. White dwarfs: hot but dim, so tiny.
+\item Mass.
+\item Z. $4^{-2.5} = 1/32$.
+\item X. Same $T$, so $L \propto R^2$: $R^2$ ratio 100 means $R$ ratio 10.
+\end{enumerate}
+
+\columnbreak
+\textbf{\S5 Life cycle}
+\begin{enumerate}[resume*]
+\item Triple-alpha process.
+\item X. Iron has the highest binding energy per nucleon.
+\item X. Planetary nebula.
+\item X. About 0.08 $M_\odot$.
+\item W. T Tauri stars.
+\end{enumerate}
+
+\textbf{\S6 Remnants}
+\begin{enumerate}[resume*]
+\item Chandrasekhar limit.
+\item X. Electron degeneracy pressure.
+\item X. Jocelyn Bell Burnell.
+\item W. Type Ia.
+\item Y. $3 \times 5 = 15$ km.
+\item 1054 AD.
+\end{enumerate}
+
+\textbf{Final quiz}
+\begin{enumerate}
+\item Proxima Centauri.
+\item Y. Sirius ($m = -1.46$).
+\item 4 pc ($1/0.25$).
+\item X. O B A F G K M.
+\item Z. $100^2 = 10{,}000$.
+\item X. Red supergiant.
+\item Hertzsprung--Russell (HR) diagram.
+\item Y. White dwarf.
+\item Iron (strictly, iron-peak nuclei such as nickel-56, which decays to iron).
+\item Y. Convection.
+\item Z. $9^{-2.5} = 1/243$; $10^{10}/243 \approx 41$ million years.
+\item X. Neutron stars.
+\item Y. Cepheids.
+\item 1.4 $M_\odot$.
+\item X. $L \propto R^2T^4$: low $T$ but high $L$ requires large $R$.
+\end{enumerate}
+\end{multicols}
+
+\end{document}

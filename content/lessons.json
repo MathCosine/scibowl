@@ -1,0 +1,15 @@
+{
+  "event": { "name": "Berkeley Science Bowl", "date": "2026-12-05" },
+  "units": [
+    { "id": "physics", "name": "Physics" },
+    { "id": "space", "name": "Earth & Space" }
+  ],
+  "lessons": [
+    { "id": "photons", "file": "day01.tex", "unit": "physics", "short": "Photons & Quantum Light", "pdf": "BSB_Day01_Photons.pdf" },
+    { "id": "estat", "file": "day03.tex", "unit": "physics", "short": "Electrostatics", "pdf": "BSB_Day03_Electrostatics.pdf" },
+    { "id": "optics", "file": "optics.tex", "unit": "physics", "short": "Optics", "pdf": "BSB_Optics.pdf" },
+    { "id": "gravity", "file": "gravity.tex", "unit": "physics", "short": "Gravitation & Orbits", "pdf": "BSB_Gravitation_Orbits.pdf" },
+    { "id": "stars", "file": "day02.tex", "unit": "space", "short": "Stars", "pdf": "BSB_Day02_Stars.pdf",
+      "figures": { "stars-5": { "svg": "lifecycle", "image": false } } }
+  ]
+}

@@ -1,0 +1,852 @@
+\newcommand{\dayheader}{Optics}
+\input{sbstyle}
+\usetikzlibrary{positioning,shapes.geometric}
+
+% example, solbox, \probpage, \solpage and \ans now live in sbstyle.tex
+\begin{document}
+
+\begin{tcolorbox}[colback=accent,colframe=accent,arc=2pt,left=10pt,top=8pt,bottom=8pt]
+\color{white}
+{\small PHYSICS \textperiodcentered{} OPTICS \textperiodcentered{} COMPLETE SCIENCE BOWL REVIEW}\\[2pt]
+{\LARGE\bfseries Optics}\\[3pt]
+{\small The nature of light \textperiodcentered{} Plane mirrors \textperiodcentered{} Curved mirrors \textperiodcentered{} Refraction \textperiodcentered{} Lenses, the eye \& instruments \textperiodcentered{} Wave optics \& polarization}
+\end{tcolorbox}
+
+\textbf{How to use this handout.}
+\begin{enumerate}[nosep]
+\item Read each section's theory once, with the purple \textbf{Read to answer} questions in mind. Don't take notes.
+\item Do the \textbf{Close and recall} box out loud.
+\item Turn to the \textbf{example page} and work every problem in the blank space. Annotate freely.
+\item Flip to the \textbf{solutions page} and check. Star anything you missed.
+\item The \textbf{summary sheet} at the end is your notes. Before the competition, reread it and your starred problems.
+\end{enumerate}
+
+\textbf{Why this matters.} Optics questions in Science Bowl fall into a few predictable types: mirror and lens equations, Snell's law and critical angle, ``what kind of image?'' questions, interference and polarization, and history (who measured the speed of light, who did the double slit). Every type is covered below with a worked example.
+
+%==========================================================
+\section{The nature of light}
+
+\begin{readfor}
+\begin{itemize}[nosep]
+\item What is the index of refraction, and what happens to light's speed, wavelength, and frequency in a material?
+\item How was the speed of light measured, and what is the wave vs.\ particle history?
+\end{itemize}
+\end{readfor}
+
+\subsection{Light in materials}
+Light is an electromagnetic wave. In vacuum it travels at $c = 3.00\times10^{8}$ m/s (exactly $299{,}792{,}458$ m/s; since 1983 the meter has been \emph{defined} by this number). In any material it travels slower, because it is repeatedly absorbed and re-emitted by the material's atoms. The \term{index of refraction} measures how much slower:
+
+\begin{keybox}[Index of refraction]
+\[ n = \frac{c}{v} \qquad\qquad \lambda_{\text{medium}} = \frac{\lambda_{\text{vacuum}}}{n} \qquad\qquad f \text{ is unchanged} \]
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.84\linewidth}}
+$n$ & index of refraction (no units, always $\ge 1$)\\
+$v$ & speed of light in the material\\
+$\lambda$ & wavelength; $f$ = frequency
+\end{tabular}
+\end{keybox}
+
+\textbf{What it says.} A material with $n = 1.5$ slows light to $c/1.5 = 2\times10^8$ m/s. When light crosses from one material into another, its \textbf{frequency stays the same} (each incoming crest produces exactly one outgoing crest; nothing can pile up at the boundary). Since $v = f\lambda$ and $v$ drops, the \textbf{wavelength shrinks} by the same factor $n$. Color is set by frequency, so light does not change color when it enters water.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{lcccccc}
+\toprule
+Material & vacuum & air & water & glass (crown) & diamond \\
+\midrule
+$n$ & 1 (exact) & 1.0003 & 1.33 & 1.5 & 2.42\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Measuring the speed of light}
+\begin{itemize}
+\item \term{Galileo} tried with lanterns on hilltops; light was far too fast.
+\item \term{Ole R\o mer} (1676) made the first estimate, from timing eclipses of Jupiter's moon \textbf{Io}: they came late when Earth was farther from Jupiter, because the light had farther to travel.
+\item \term{Fizeau} (1849) used a spinning \textbf{toothed wheel}; \term{Foucault} (1862) a \textbf{rotating mirror}, and showed light is slower in water (evidence for waves).
+\item \term{Albert Michelson} refined the rotating-mirror method (first American science Nobel, 1907). The Michelson--Morley experiment (1887) found no ``ether,'' leading toward relativity.
+\end{itemize}
+
+\subsection{Wave or particle?}
+\term{Isaac Newton} favored a \textbf{corpuscular} (particle) theory of light; \term{Christiaan Huygens} proposed a wave theory, with \term{Huygens' principle}: every point on a wavefront acts as a source of tiny wavelets, and the new wavefront is their envelope. \term{Thomas Young}'s double-slit experiment (1801) and \term{Augustin Fresnel}'s diffraction work convinced physicists that light is a wave. (The \term{Poisson/Arago spot}, a bright spot in the center of a round object's shadow, was predicted by Fresnel's wave theory and confirmed by Arago.) In the 20th century light turned out to also have particle behavior (photons); see the Photons handout.
+
+\begin{recallbox}
+\begin{enumerate}[nosep]
+\item Define $n$. What happens to speed, wavelength, and frequency when light enters glass?
+\item Give $n$ for water, glass, and diamond.
+\item Who first estimated the speed of light, and how? Name two later methods.
+\item Who supported the particle theory, who the wave theory, and which experiment settled it?
+\end{enumerate}
+\end{recallbox}
+
+\probpage{Examples 1--2: The nature of light}
+
+\begin{example}{Example 1 \textperiodcentered{} Calculation}
+Light of vacuum wavelength 600 nm enters water ($n = 1.33$). Find (a) its speed in water, (b) its wavelength in water, and (c) its frequency in water.
+\level{1}
+\hint{The frequency is set by the source and never changes at a boundary. Speed and wavelength both shrink by the factor $n$.}
+\numans[(a) speed in water]{2.26e8}{m/s}
+\numans[(b) wavelength in water]{451}{nm}
+\numans[(c) frequency]{5.0e14}{Hz}
+\end{example}
+\vfill
+\begin{example}{Example 2 \textperiodcentered{} Multiple choice}
+When light passes from air into glass, which of the following stays the same?
+\mc{Speed}{Wavelength}{Frequency}{Direction}
+\level{1}
+\hint{Which property is fixed by the source that emitted the light?}
+\end{example}
+\vfill
+
+\solpage{Solutions 1--2}
+\begin{solbox}{Solution 1}
+(a) $v = c/n = 3.00\times10^8/1.33 = 2.26\times10^8$ m/s.
+(b) $\lambda = 600/1.33 = 451$ nm.
+(c) The frequency doesn't change: $f = c/\lambda_0 = 3.00\times10^8/(600\times10^{-9}) = 5.0\times10^{14}$ Hz, in air and water alike. Check: $v/\lambda_{\text{water}} = 2.26\times10^8/451\times10^{-9} = 5.0\times10^{14}$ Hz.
+\ans{$2.26\times10^8$ m/s; 451 nm; $5.0\times10^{14}$ Hz}
+\end{solbox}
+\begin{solbox}{Solution 2}
+Frequency is set by the source and can't change at a boundary. Speed and wavelength both drop by the factor $n$; direction changes unless the light hits straight on.
+\ans{Y) Frequency}
+\end{solbox}
+\vfill
+
+%==========================================================
+\newpage
+\section{Reflection and plane mirrors}
+
+\begin{readfor}
+\begin{itemize}[nosep]
+\item What is the law of reflection?
+\item What are the properties of the image in a flat mirror?
+\end{itemize}
+\end{readfor}
+
+\subsection{The law of reflection}
+When light bounces off a surface, angles are measured from the \term{normal}, an imaginary line perpendicular to the surface at the point where the ray hits.
+
+\begin{keybox}[Law of reflection]
+\[ \theta_{\text{incidence}} = \theta_{\text{reflection}} \]
+The incident ray, reflected ray, and normal all lie in the same plane.
+\end{keybox}
+
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize]
+\fill[gray!25] (-2.5,-0.25) rectangle (2.5,0); \draw[thick] (-2.5,0) -- (2.5,0);
+\draw[dashed] (0,0) -- (0,2.3) node[above]{normal};
+\draw[-{Stealth},thick,accent] (-1.8,1.9) -- (0,0);
+\draw[-{Stealth},thick,accent] (0,0) -- (1.8,1.9);
+\draw (0,0.8) arc (90:133.5:0.8); \node at (-0.35,1.05) {$\theta_i$};
+\draw (0,0.8) arc (90:46.5:0.8); \node at (0.35,1.05) {$\theta_r$};
+\begin{scope}[xshift=7cm]
+\fill[gray!25] (-2.5,-0.25) rectangle (2.5,0); \draw[thick,decorate,decoration={zigzag,amplitude=1.2pt,segment length=4pt}] (-2.5,0) -- (2.5,0);
+\foreach \x/\a in {-1/115,0/60,1/140}{\draw[-{Stealth},accent] (\x-0.9,1.6) -- (\x,0); \draw[-{Stealth},accent] (\x,0) -- ++(\a:1.4);}
+\node at (0,-0.55) {diffuse reflection (rough surface)};
+\end{scope}
+\node at (0,-0.55) {specular reflection (smooth surface)};
+\end{tikzpicture}
+\end{center}
+
+A smooth surface (mirror, still water) gives \term{specular} reflection: parallel rays stay parallel, so you see an image. A rough surface (paper, a wall) gives \term{diffuse} reflection: each tiny patch obeys the law of reflection, but the patches face random directions, so light scatters everywhere. Diffuse reflection is why you can see non-shiny objects from any angle.
+
+\subsection{Images in a plane mirror}
+Rays from a point on an object reflect off the mirror and spread out; your eye traces them back to a point behind the mirror, where they \emph{seem} to come from. That point is the image. Because no light actually passes behind the mirror, the image is \term{virtual} (it can't be projected on a screen).
+
+A plane mirror's image is:
+\begin{itemize}
+\item \textbf{virtual} and \textbf{upright};
+\item the \textbf{same size} as the object (magnification $m = 1$);
+\item \textbf{as far behind the mirror as the object is in front};
+\item \textbf{reversed front-to-back}. (We usually call this ``left--right reversed'': raise your right hand and the image raises the hand on \emph{its} left. That's why AMBULANCE is printed backward on ambulances.)
+\end{itemize}
+
+\textbf{Three classic results.}
+\begin{enumerate}
+\item \textbf{Minimum mirror height.} To see your whole body, a mirror needs to be only \textbf{half your height}, regardless of how far away you stand. (Light from your feet reflects at a point halfway between your feet and eyes, and similarly for the top of your head.)
+\item \textbf{Rotating a mirror.} If a mirror rotates by angle $\theta$, the reflected ray rotates by $2\theta$ (the normal turns $\theta$, which changes both $\theta_i$ and $\theta_r$ by $\theta$).
+\item \textbf{Two mirrors at an angle $\theta$.} Multiple reflections give $\dfrac{360^\circ}{\theta} - 1$ images (when $360/\theta$ is a whole number). Two mirrors at $90^\circ$ give 3 images; parallel mirrors ($\theta \to 0$) give infinitely many.
+\end{enumerate}
+
+\begin{recallbox}
+\begin{enumerate}[nosep]
+\item State the law of reflection. From what line are angles measured?
+\item Specular vs.\ diffuse: what's the difference and why can you see a wall?
+\item List the four properties of a plane-mirror image.
+\item State the three classic results (mirror height, rotation, two mirrors).
+\end{enumerate}
+\end{recallbox}
+
+\probpage{Examples 3--5: Plane mirrors}
+
+\begin{example}{Example 3 \textperiodcentered{} Calculation}
+A person 1.80 m tall stands 3 m from a wall mirror. What is the shortest mirror in which she can see her entire body? Does it change if she walks back to 6 m?
+\level{1}
+\hint{Follow the ray from your feet to your eyes. It reflects at the point halfway between them in height.}
+\numans[shortest mirror height]{0.90}{m}
+\end{example}
+\vfill
+\begin{example}{Example 4 \textperiodcentered{} Short answer}
+Two plane mirrors meet at an angle of $60^\circ$. How many images of an object placed between them can be seen?
+\level{1}
+\hint{For mirrors at angle $\theta$, the number of images is $360^\circ/\theta - 1$.}
+\numans[number of images]{5}{}
+\end{example}
+\vfill
+\begin{example}{Example 5 \textperiodcentered{} Multiple choice}
+A laser beam reflects off a plane mirror. The mirror is rotated by $15^\circ$ while the laser stays fixed. By how much does the reflected beam rotate?
+\mc{$7.5^\circ$}{$15^\circ$}{$30^\circ$}{$45^\circ$}
+\level{1}
+\hint{Turning the mirror turns the normal by the same angle. How much do $\theta_i$ and $\theta_r$ each change?}
+\end{example}
+\vfill
+
+\solpage{Solutions 3--5}
+\begin{solbox}{Solution 3}
+The mirror must be half her height, $1.80/2 = 0.90$ m, placed with its top halfway between her eyes and the top of her head. Distance doesn't matter: the geometry scales, so at 6 m she still needs 0.90 m.
+\ans{0.90 m; no change}
+\end{solbox}
+\begin{solbox}{Solution 4}
+$360/60 - 1 = 6 - 1 = 5$ images.
+\ans{5}
+\end{solbox}
+\begin{solbox}{Solution 5}
+The reflected ray turns by twice the mirror's rotation: $2\times15^\circ = 30^\circ$.
+\ans{Y) $30^\circ$}
+\end{solbox}
+\vfill
+
+%==========================================================
+\newpage
+\section{Curved mirrors}
+
+\begin{readfor}
+\begin{itemize}[nosep]
+\item How do concave and convex mirrors form images?
+\item How do you use the mirror equation and its sign conventions?
+\item What kind of image does each object position give?
+\end{itemize}
+\end{readfor}
+
+\subsection{Concave and convex}
+A \term{spherical mirror} is a piece of a reflecting sphere.
+\begin{itemize}
+\item A \term{concave} mirror curves inward (like the inside of a spoon). It \textbf{converges} parallel light to a point.
+\item A \term{convex} mirror bulges outward (the back of a spoon). It \textbf{diverges} parallel light, which seems to come from a point behind the mirror.
+\end{itemize}
+The \term{center of curvature} $C$ is the center of the sphere, a distance $R$ (the radius) from the mirror. Rays parallel to the axis reflect through (or appear to come from) the \term{focal point} $F$, halfway between the mirror and $C$:
+\[ f = \frac{R}{2}. \]
+This is only exact for rays near the axis. Rays far from the axis focus slightly closer to the mirror (\term{spherical aberration}); a \term{parabolic} mirror fixes this, which is why telescopes and satellite dishes are parabolic.
+
+\subsection{The mirror equation}
+\begin{keybox}[Mirror equation and magnification]
+\[ \frac{1}{d_o} + \frac{1}{d_i} = \frac{1}{f} \qquad\qquad m = \frac{h_i}{h_o} = -\frac{d_i}{d_o} \]
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.84\linewidth}}
+$d_o$ & object distance from the mirror\\
+$d_i$ & image distance from the mirror\\
+$f$ & focal length\\
+$m$ & magnification; $h_o, h_i$ = object and image heights
+\end{tabular}
+\end{keybox}
+
+\textbf{Sign conventions} (``real is positive''):
+\begin{itemize}
+\item $f > 0$ for concave, $f < 0$ for convex.
+\item $d_i > 0$: \textbf{real} image, in front of the mirror (light really converges there; it can be projected on a screen).
+\item $d_i < 0$: \textbf{virtual} image, behind the mirror.
+\item $m < 0$: image is \textbf{inverted}. $m > 0$: \textbf{upright}. $|m| > 1$: enlarged; $|m| < 1$: reduced.
+\end{itemize}
+A quick consequence: for a single mirror or lens, \textbf{real images are always inverted, virtual images are always upright}.
+
+\subsection{Ray diagrams}
+Three easy rays locate any image (two are enough):
+\begin{enumerate}
+\item A ray \textbf{parallel to the axis} reflects \textbf{through $F$}.
+\item A ray \textbf{through $F$} reflects \textbf{parallel to the axis}.
+\item A ray \textbf{through $C$} reflects straight back on itself.
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,x=1.05cm,y=1.05cm]
+\draw[-{Stealth}] (-6.3,0) -- (1.2,0) node[above]{axis};
+\draw[thick] (0,-1.6) arc (-14:14:6.6);
+\fill (-2,0) circle (1.5pt) node[below]{$F$};
+\fill (-4,0) circle (1.5pt) node[below]{$C$};
+\draw[-{Stealth},very thick,red!70!black] (-5,0) -- (-5,1) node[above]{object};
+\draw[-{Stealth},very thick,blue!70!black] (-3.333,0) -- (-3.333,-0.667) node[below left]{image};
+\draw[accent,thick,-{Stealth}] (-5,1) -- (0,1);
+\draw[accent,thick,-{Stealth}] (0,1) -- (-3.6,-0.8);
+\draw[violet,thick,-{Stealth}] (-5,1) -- (0,-0.667);
+\draw[violet,thick,-{Stealth}] (0,-0.667) -- (-4,-0.667);
+\node[accent,right] at (0.1,1) {1};
+\node[violet,right] at (0.1,-0.667) {2};
+\node[align=center] at (-2.7,-1.95) {Concave mirror, object beyond $C$: real, inverted, reduced image between $F$ and $C$.};
+\end{tikzpicture}
+\end{center}
+
+\subsection{Image types for a concave mirror}
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{5.6cm}}
+\toprule
+Object position & Image position & Image type\\
+\midrule
+Very far (at $\infty$) & at $F$ & real, point-like (how a telescope mirror focuses starlight)\\
+Beyond $C$ & between $F$ and $C$ & real, inverted, \textbf{reduced}\\
+At $C$ & at $C$ & real, inverted, \textbf{same size}\\
+Between $C$ and $F$ & beyond $C$ & real, inverted, \textbf{enlarged}\\
+At $F$ & no image (at $\infty$) & reflected rays are parallel (flashlight, headlight)\\
+Inside $F$ & behind mirror & \textbf{virtual, upright, enlarged} (makeup/shaving mirror)\\
+\bottomrule
+\end{tabular}
+\end{center}
+A \textbf{convex} mirror always gives a \textbf{virtual, upright, reduced} image, for any object position. It shows a wide field of view, which is why it's used for car side mirrors (``objects in mirror are closer than they appear''), store security mirrors, and blind corners.
+
+\begin{recallbox}
+\begin{enumerate}[nosep]
+\item What is the relation between $f$ and $R$? Why are telescope mirrors parabolic?
+\item Write the mirror equation and magnification. State all four sign rules.
+\item Give the three principal rays for a concave mirror.
+\item Recite the image-type table from memory, top to bottom. What does a convex mirror always give?
+\end{enumerate}
+\end{recallbox}
+
+\probpage{Examples 6--8: Curved mirrors}
+
+\begin{example}{Example 6 \textperiodcentered{} Calculation}
+An object is placed 15 cm in front of a concave mirror with focal length 10 cm. Find the image distance and magnification, and describe the image.
+\level{2}
+\hint{Solve $1/d_i = 1/f - 1/d_o$, then use $m = -d_i/d_o$.}
+\hint{The object sits between $F$ and $C$. Check your answer against the image-type table.}
+\numans[image distance $d_i$]{30}{cm}
+\numans[magnification $m$]{-2}{}
+\end{example}
+\vfill
+\begin{example}{Example 7 \textperiodcentered{} Calculation}
+A convex mirror has a radius of curvature of 40 cm. An object is 20 cm in front of it. Find the image distance and magnification.
+\level{2}
+\hint{A convex mirror has a negative focal length: $f = -R/2$.}
+\numans[image distance $d_i$]{-10}{cm}
+\numans[magnification $m$]{0.5}{}
+\end{example}
+\vfill
+\begin{example}{Example 8 \textperiodcentered{} Multiple choice}
+A shaving mirror produces an upright, enlarged image of your face. The mirror and your face's position must be:
+\mc{Convex, any distance}{Concave, face beyond $C$}{Concave, face inside $F$}{Plane, any distance}
+\level{1}
+\hint{Enlarged images need a concave mirror. Which object position gives a virtual, upright image?}
+\end{example}
+\vfill
+
+\solpage{Solutions 6--8}
+\begin{solbox}{Solution 6}
+$\dfrac{1}{d_i} = \dfrac{1}{10} - \dfrac{1}{15} = \dfrac{3-2}{30} = \dfrac{1}{30}$, so $d_i = +30$ cm. $m = -30/15 = -2$.\\
+Positive $d_i$: real, in front of the mirror. $m = -2$: inverted, twice as large. (Object between $C = 20$ cm and $F = 10$ cm, matching the table.)
+\ans{$d_i = 30$ cm, $m = -2$; real, inverted, enlarged}
+\end{solbox}
+\begin{solbox}{Solution 7}
+Convex: $f = -R/2 = -20$ cm. $\dfrac{1}{d_i} = -\dfrac{1}{20} - \dfrac{1}{20} = -\dfrac{1}{10}$, so $d_i = -10$ cm (virtual, behind the mirror). $m = -(-10)/20 = +0.5$: upright, half size.
+\ans{$d_i = -10$ cm, $m = +0.5$; virtual, upright, reduced}
+\end{solbox}
+\begin{solbox}{Solution 8}
+Only a concave mirror makes enlarged images, and the only upright one is virtual, with the object inside the focal point.
+\ans{Y) Concave, face inside $F$}
+\end{solbox}
+\vfill
+
+%==========================================================
+\newpage
+\section{Refraction}
+
+\begin{readfor}
+\begin{itemize}[nosep]
+\item Why does light bend at a boundary, and which way?
+\item When does total internal reflection happen, and where is it used?
+\item What causes dispersion, rainbows, and apparent depth?
+\end{itemize}
+\end{readfor}
+
+\subsection{Snell's law}
+When light crosses a boundary at an angle, it changes direction. This bending is \term{refraction}, and it happens because light changes speed. Picture a marching band crossing from pavement onto mud at an angle: the first marchers to reach the mud slow down first, so the whole line pivots.
+
+\begin{keybox}[Snell's law]
+\[ n_1 \sin\theta_1 = n_2 \sin\theta_2 \]
+$n_1, n_2$ = indices of the two materials; $\theta_1, \theta_2$ = angles from the \textbf{normal} on each side.
+\end{keybox}
+
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize]
+\fill[blue!8] (-2.5,-2) rectangle (2.5,0); \draw (-2.5,0) -- (2.5,0);
+\node[right] at (1.3,0.3) {air, $n_1 = 1$}; \node[right] at (1.1,-1.7) {glass, $n_2 = 1.5$};
+\draw[dashed] (0,2) -- (0,-2) node[below]{normal};
+\draw[-{Stealth},thick,accent] (-1.6,1.9) -- (0,0);
+\draw[-{Stealth},thick,accent] (0,0) -- (0.95,-1.9);
+\draw (0,0.85) arc (90:130:0.85); \node at (-0.3,1.15) {$\theta_1$};
+\draw (0,-0.85) arc (-90:-63:0.85); \node at (0.25,-1.15) {$\theta_2$};
+\draw[-{Stealth},thin,gray] (0,0) -- (1.0,1.2); \node[gray,right] at (1.0,1.2) {weak reflected ray};
+\end{tikzpicture}
+\end{center}
+
+\textbf{What it says.}
+\begin{itemize}
+\item Entering a \textbf{higher-$n$} (slower) material, light bends \textbf{toward the normal} ($\theta_2 < \theta_1$).
+\item Entering a \textbf{lower-$n$} (faster) material, light bends \textbf{away from the normal}.
+\item Light hitting straight on ($\theta_1 = 0$) doesn't bend at all, though it still slows down.
+\item Paths of light are reversible: a ray going backward retraces the same path.
+\end{itemize}
+
+\subsection{Total internal reflection}
+Going from a high-$n$ to a low-$n$ material (glass to air, water to air), the ray bends away from the normal. As $\theta_1$ increases, $\theta_2$ reaches $90^\circ$: the refracted ray skims along the surface. That incident angle is the \term{critical angle} $\theta_c$. Beyond it, no light gets out at all: 100\% is reflected. This is \term{total internal reflection (TIR)}.
+
+\begin{keybox}[Critical angle]
+\[ \sin\theta_c = \frac{n_2}{n_1} \qquad (\text{only possible when } n_1 > n_2) \]
+\end{keybox}
+
+\begin{itemize}
+\item Glass to air: $\theta_c = \arcsin(1/1.5) = 41.8^\circ$. Water to air: $48.8^\circ$. Diamond to air: only $24.4^\circ$, so light entering a cut diamond bounces around inside many times before escaping, which makes diamonds sparkle.
+\item \term{Optical fibers} carry light (internet, endoscopes) by TIR along a glass core surrounded by lower-$n$ cladding. Binoculars use TIR prisms instead of mirrors because TIR loses no light.
+\end{itemize}
+
+\subsection{Apparent depth}
+A coin at the bottom of a pool looks shallower than it is: rays from it bend away from the normal as they leave the water, so your eye traces them back to a point that is too high. Looking straight down,
+\[ d_{\text{apparent}} = \frac{d_{\text{real}}}{n}. \]
+The same effect makes a straw look bent in a glass of water.
+
+\subsection{Dispersion, prisms, and rainbows}
+The index of refraction depends slightly on wavelength: in glass and water, $n$ is a bit \textbf{higher for violet} than for red. So violet bends the most, red the least. Splitting white light into colors this way is \term{dispersion}. Newton used a prism to show white light is a mixture of colors (and a second prism to recombine them).
+
+A \term{rainbow} is dispersion plus reflection inside raindrops. Sunlight refracts entering a drop, reflects off the back, and refracts again on the way out.
+\begin{itemize}
+\item The \textbf{primary} rainbow (one internal reflection) appears about $42^\circ$ from the point directly opposite the Sun (the \term{antisolar point}), with \textbf{red on the outside}, violet inside. You always see a rainbow with the Sun behind you.
+\item A fainter \textbf{secondary} rainbow (two internal reflections) appears at about $51^\circ$ with the colors \textbf{reversed}. The darker sky between them is \term{Alexander's dark band}.
+\end{itemize}
+
+\textbf{Mirages}: on a hot road, air near the surface is hotter and less dense (lower $n$), so light from the sky curves upward toward your eye. You see an image of the sky on the road, which looks like water.
+
+\begin{recallbox}
+\begin{enumerate}[nosep]
+\item Write Snell's law. Which way does light bend entering a slower material? Why does it bend at all?
+\item Define the critical angle and give its formula. When is TIR impossible?
+\item Give the critical angles for glass and diamond, and two uses of TIR.
+\item State the apparent depth formula.
+\item Which color bends most in a prism? Describe the primary and secondary rainbows.
+\end{enumerate}
+\end{recallbox}
+
+\probpage{Examples 9--10: Refraction}
+
+\begin{example}{Example 9 \textperiodcentered{} Calculation}
+Light in air strikes a glass surface ($n = 1.50$) at $30.0^\circ$ from the normal. Find the angle of refraction.
+\level{1}
+\hint{Snell's law: $n_1\sin\theta_1 = n_2\sin\theta_2$ with $n_1 = 1.00$.}
+\numans[angle of refraction]{19.5}{degrees}
+\end{example}
+\vfill
+\begin{example}{Example 10 \textperiodcentered{} Calculation}
+What is the critical angle for light going from glass ($n = 1.50$) into water ($n = 1.33$)? Compare with glass into air.
+\level{2}
+\hint{$\sin\theta_c = n_2/n_1$, where $n_1$ is the medium the light starts in.}
+\numans[critical angle, glass to water]{62.5}{degrees}
+\numans[critical angle, glass to air]{41.8}{degrees}
+\end{example}
+\vfill
+
+\probpage{Examples 11--12: Refraction}
+
+\begin{example}{Example 11 \textperiodcentered{} Short answer}
+A swimming pool is 2.0 m deep. Looking straight down, how deep does it appear? ($n_{\text{water}} = 1.33$)
+\level{1}
+\hint{Looking straight down, $d_{\text{apparent}} = d_{\text{real}}/n$.}
+\numans[apparent depth]{1.50}{m}
+\end{example}
+\vfill
+\begin{example}{Example 12 \textperiodcentered{} Multiple choice}
+In a primary rainbow, the color on the outer edge of the arc is:
+\mc{Violet}{Green}{Blue}{Red}
+\level{1}
+\hint{The primary bow and the secondary bow have opposite color orders. Which color is on the outside of the brighter one?}
+\end{example}
+\vfill
+
+\solpage{Solutions 9--12}
+\begin{solbox}{Solution 9}
+$(1.00)\sin30^\circ = 1.50\sin\theta_2 \Rightarrow \sin\theta_2 = 0.500/1.50 = 0.333 \Rightarrow \theta_2 = 19.5^\circ$. It bends toward the normal, as expected entering glass.
+\ans{$19.5^\circ$}
+\end{solbox}
+\begin{solbox}{Solution 10}
+$\sin\theta_c = n_2/n_1 = 1.33/1.50 = 0.887 \Rightarrow \theta_c = 62.5^\circ$. Into air: $\arcsin(1/1.50) = 41.8^\circ$. The closer the two indices, the larger the critical angle (harder to get TIR).
+\ans{$62.5^\circ$ (vs.\ $41.8^\circ$ into air)}
+\end{solbox}
+\begin{solbox}{Solution 11}
+$d_{\text{app}} = 2.0/1.33 = 1.5$ m. The pool looks about 25\% shallower than it is.
+\ans{1.5 m}
+\end{solbox}
+\begin{solbox}{Solution 12}
+Primary rainbow: red outside, violet inside. (The secondary rainbow is reversed.)
+\ans{Z) Red}
+\end{solbox}
+\vfill
+
+%==========================================================
+\newpage
+\section{Lenses, the eye, and optical instruments}
+
+\begin{readfor}
+\begin{itemize}[nosep]
+\item How do converging and diverging lenses form images, and how are the sign rules different from mirrors?
+\item What is optical power, and how are vision problems corrected?
+\item How do magnifiers, telescopes, and microscopes magnify?
+\end{itemize}
+\end{readfor}
+
+\subsection{Converging and diverging lenses}
+A lens refracts light twice, once at each surface.
+\begin{itemize}
+\item A \term{converging} (convex) lens is thicker in the middle. It bends parallel rays to meet at the focal point $F$ on the far side. $f > 0$.
+\item A \term{diverging} (concave) lens is thinner in the middle. It spreads parallel rays so they appear to come from $F$ on the near side. $f < 0$.
+\end{itemize}
+A lens has a focal point on each side, both at distance $f$.
+
+\begin{keybox}[Thin lens equation]
+\[ \frac{1}{d_o} + \frac{1}{d_i} = \frac{1}{f} \qquad\qquad m = -\frac{d_i}{d_o} \qquad\qquad P = \frac{1}{f}\ \ (f\text{ in meters}) \]
+Same equations as mirrors. Sign rules: $f > 0$ converging; $d_i > 0$ means a \textbf{real image on the opposite side} of the lens from the object (where light actually goes); $d_i < 0$ means a virtual image on the same side as the object. $P$ is the \term{optical power}, in \term{diopters} (D $=$ m$^{-1}$).
+\end{keybox}
+
+The only real difference from mirrors: light passes \emph{through} a lens, so real images form on the \emph{far} side. Image types follow the same table as concave mirrors, with ``beyond $C$'' replaced by ``beyond $2f$.'' A diverging lens, like a convex mirror, always gives a virtual, upright, reduced image.
+
+\textbf{Principal rays} for a converging lens:
+\begin{enumerate}
+\item A ray parallel to the axis refracts through the far focal point.
+\item A ray through the center of the lens goes straight through, undeflected.
+\item A ray through the near focal point emerges parallel to the axis.
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,x=1.05cm,y=1.05cm]
+\draw[-{Stealth}] (-6,0) -- (5,0) node[right]{axis};
+\draw[thick,fill=blue!8] (0,-1.5) .. controls (0.35,0) .. (0,1.5) .. controls (-0.35,0) .. (0,-1.5);
+\fill (-2,0) circle (1.5pt) node[below]{$F$}; \fill (2,0) circle (1.5pt) node[below]{$F$};
+\fill (-4,0) circle (1.5pt) node[below]{$2F$}; \fill (4,0) circle (1.5pt) node[below]{$2F$};
+\draw[-{Stealth},very thick,red!70!black] (-5,0) -- (-5,1) node[above]{object};
+\draw[-{Stealth},very thick,blue!70!black] (3.333,0) -- (3.333,-0.667) node[below right]{image};
+\draw[accent,thick] (-5,1) -- (0,1); \draw[accent,thick,-{Stealth}] (0,1) -- (4,-1);
+\draw[violet,thick,-{Stealth}] (-5,1) -- (4,-0.8);
+\node[align=left,right] at (1.5,1.4) {object beyond $2F$: real, inverted,\\reduced image between $F$ and $2F$ (camera, eye)};
+\end{tikzpicture}
+\end{center}
+
+\subsection{Lensmaker's equation and combining lenses}
+\begin{keybox}[Lensmaker's equation]
+\[ \frac{1}{f} = (n-1)\left(\frac{1}{R_1} - \frac{1}{R_2}\right) \]
+$n$ = lens material's index (in air); $R_1, R_2$ = radii of the front and back surfaces ($R > 0$ if the surface's center of curvature is on the outgoing side). For a symmetric biconvex lens, $R_1 = R$, $R_2 = -R$, so $1/f = 2(n-1)/R$.
+\end{keybox}
+A higher index or more sharply curved surfaces give a shorter focal length (stronger lens). Put the same lens in water and it gets weaker, because $n_{\text{lens}}/n_{\text{water}}$ is closer to 1. \textbf{Thin lenses in contact: powers add}, $P = P_1 + P_2$.
+
+\subsection{The human eye}
+\begin{itemize}
+\item Light enters through the \term{cornea}, which does about \textbf{two-thirds} of the focusing, then passes the \term{pupil} (an opening controlled by the \term{iris}) and the \term{lens}, forming a real, \textbf{inverted} image on the \term{retina}. The brain flips it.
+\item The \term{ciliary muscles} change the lens's shape to focus at different distances: \term{accommodation}. Normal \term{near point} $\approx$ 25 cm; normal \term{far point} = infinity.
+\item The retina has \term{rods} (dim light, no color) and \term{cones} (color, concentrated in the \term{fovea}). Where the optic nerve leaves there are no receptors: the \term{blind spot}.
+\end{itemize}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{5.4cm}>{\raggedright\arraybackslash}p{4.2cm}}
+\toprule
+Condition & Problem & Correction\\
+\midrule
+Myopia (nearsighted) & eye too strong/long; distant objects focus in front of retina & \textbf{diverging} lens ($P < 0$)\\
+Hyperopia (farsighted) & eye too weak/short; near objects focus behind retina & \textbf{converging} lens ($P > 0$)\\
+Presbyopia & lens stiffens with age; near point recedes & converging reading glasses / bifocals\\
+Astigmatism & cornea not spherical & \textbf{cylindrical} lens\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Optical instruments}
+\begin{keybox}[Angular magnification]
+\[ \text{Magnifier: } M \approx \frac{25\text{ cm}}{f} \qquad \text{Telescope: } M = -\frac{f_o}{f_e} \qquad \text{Microscope: } M \approx -\frac{L}{f_o}\cdot\frac{25\text{ cm}}{f_e} \]
+$f_o$ = objective focal length; $f_e$ = eyepiece focal length; $L$ = tube length (distance between the lenses' inner focal points).
+\end{keybox}
+\begin{itemize}
+\item A \textbf{magnifying glass} is a converging lens with the object just inside $F$: virtual, upright, enlarged.
+\item A \textbf{refracting telescope} (Galileo, Kepler) has a long-focal-length objective lens and a short eyepiece. A \textbf{reflecting telescope} (\textbf{Newton}, 1668) uses a concave mirror instead, avoiding \term{chromatic aberration} (different colors focusing at different points, caused by dispersion) and allowing much larger apertures. All major research telescopes are reflectors.
+\item A telescope's light-gathering power goes as the aperture area, $\propto D^2$. Its resolution improves with larger $D$ (Section 6).
+\item A \textbf{compound microscope} uses a short-focal-length objective close to the specimen to make an enlarged real image, which the eyepiece magnifies further.
+\item A \textbf{camera} works like the eye: a converging lens forms a real, inverted image on a sensor.
+\end{itemize}
+
+\begin{recallbox}
+\begin{enumerate}[nosep]
+\item Write the thin lens equation and sign rules. How do they differ from mirrors?
+\item Define diopters. What is the power of a lens with $f = 50$ cm?
+\item What does the lensmaker's equation say about index and curvature?
+\item Which part of the eye does most of the focusing? What corrects myopia, hyperopia, astigmatism?
+\item Give the telescope and magnifier magnification formulas. Why are big telescopes reflectors?
+\end{enumerate}
+\end{recallbox}
+
+\probpage{Examples 13--14: Lenses}
+
+\begin{example}{Example 13 \textperiodcentered{} Calculation}
+An object 4.0 cm tall is placed 30 cm from a converging lens of focal length 10 cm. Find the image distance, the image height, and describe the image.
+\level{2}
+\hint{Thin lens equation first, then $h_i = m\,h_o$ with $m = -d_i/d_o$.}
+\numans[image distance $d_i$]{15}{cm}
+\numans[image height $h_i$ (signed)]{-2.0}{cm}
+\end{example}
+\vfill
+\begin{example}{Example 14 \textperiodcentered{} Short answer}
+An optometrist prescribes a lens of power $-2.5$ diopters. What is its focal length, what type of lens is it, and what vision problem does it correct?
+\level{1}
+\hint{$f = 1/P$ with $P$ in diopters gives $f$ in meters. What does the sign tell you?}
+\numans[focal length]{-40}{cm}
+\end{example}
+\vfill
+
+\probpage{Examples 15--16: Instruments and lensmaker}
+
+\begin{example}{Example 15 \textperiodcentered{} Calculation}
+A refracting telescope has an objective of focal length 1.00 m and an eyepiece of focal length 2.0 cm. What is its angular magnification? About how long is the telescope?
+\level{1}
+\hint{$|M| = f_o/f_e$ (use the same units). For a relaxed eye the lenses are $f_o + f_e$ apart.}
+\numans[magnification $|M|$]{50}{}
+\numans[length]{1.02}{m}
+\end{example}
+\vfill
+\begin{example}{Example 16 \textperiodcentered{} Calculation}
+A symmetric biconvex glass lens ($n = 1.50$) has both surfaces with radius of curvature 20 cm. Find its focal length and power.
+\level{2}
+\hint{Symmetric biconvex: $R_1 = +R$ and $R_2 = -R$, so $1/f = (n-1)(2/R)$.}
+\numans[focal length]{20}{cm}
+\numans[power]{5.0}{D}
+\end{example}
+\vfill
+
+\solpage{Solutions 13--16}
+\begin{solbox}{Solution 13}
+$\dfrac{1}{d_i} = \dfrac{1}{10} - \dfrac{1}{30} = \dfrac{2}{30} \Rightarrow d_i = +15$ cm (real, far side). $m = -15/30 = -0.5$, so $h_i = -2.0$ cm.
+\ans{15 cm; 2.0 cm tall; real, inverted, reduced}
+\end{solbox}
+\begin{solbox}{Solution 14}
+$f = 1/P = 1/(-2.5) = -0.40$ m $= -40$ cm. Negative: a diverging lens, which corrects \textbf{myopia} (nearsightedness).
+\ans{$-40$ cm, diverging, nearsightedness}
+\end{solbox}
+\begin{solbox}{Solution 15}
+$|M| = f_o/f_e = 100/2.0 = 50\times$ (the image is inverted). For a relaxed eye the lenses are separated by $f_o + f_e = 102$ cm, so the telescope is about 1 m long.
+\ans{$50\times$; about 1.02 m}
+\end{solbox}
+\begin{solbox}{Solution 16}
+$1/f = (1.50 - 1)\left(\frac{1}{20} - \frac{1}{-20}\right) = 0.50 \times \frac{2}{20} = \frac{1}{20}$ cm$^{-1}$, so $f = 20$ cm $= 0.20$ m, and $P = 1/0.20 = 5.0$ D. (For $n = 1.5$, a symmetric lens has $f = R$, a handy shortcut.)
+\ans{$f = 20$ cm, $P = +5.0$ D}
+\end{solbox}
+\vfill
+
+%==========================================================
+\newpage
+\section{Wave optics and polarization}
+
+\begin{readfor}
+\begin{itemize}[nosep]
+\item What determines where bright and dark fringes appear in interference and diffraction?
+\item Why do soap bubbles show colors, and how do anti-reflection coatings work?
+\item What is polarization, and what are Malus's and Brewster's laws?
+\item Why is the sky blue?
+\end{itemize}
+\end{readfor}
+
+When light passes through openings or around obstacles comparable in size to its wavelength, its wave nature shows. Two waves that overlap \term{interfere}: crests meeting crests add (\term{constructive}, bright), crests meeting troughs cancel (\term{destructive}, dark). Whether they add or cancel depends on the \term{path difference}: a whole number of wavelengths gives constructive, a half-integer gives destructive.
+
+\subsection{Young's double slit}
+In 1801, \term{Thomas Young} shone light through two narrow slits a distance $d$ apart onto a screen a distance $L$ away. Instead of two bright lines, he saw a row of evenly spaced bright and dark \term{fringes}, proof of interference.
+
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize]
+\fill[gray!50] (0,-1.6) rectangle (0.12,-0.45); \fill[gray!50] (0,-0.3) rectangle (0.12,0.3); \fill[gray!50] (0,0.45) rectangle (0.12,1.6);
+\draw[thick] (6,-1.6) -- (6,1.6) node[above]{screen};
+\foreach \y in {-1.2,-0.6,0,0.6,1.2}{\fill[yellow!70!orange] (6.05,\y-0.12) rectangle (6.3,\y+0.12);}
+\draw[accent] (0.12,0.37) -- (6,0.6); \draw[accent] (0.12,-0.37) -- (6,0.6);
+\draw[dashed,gray] (0.12,0) -- (6,0);
+\draw[{Stealth}-{Stealth}] (-0.3,-0.37) -- (-0.3,0.37) node[midway,left]{$d$};
+\draw[{Stealth}-{Stealth}] (0.12,-1.9) -- (6,-1.9) node[midway,below]{$L$};
+\draw[{Stealth}-{Stealth}] (6.6,0) -- (6.6,0.6) node[midway,right]{$\Delta y$};
+\node at (3,1.0) {$\theta$};
+\end{tikzpicture}
+\end{center}
+
+\begin{keybox}[Double slit and diffraction grating]
+\[ \text{Bright: } d\sin\theta = m\lambda \qquad\qquad \text{Fringe spacing (small angles): } \Delta y = \frac{\lambda L}{d} \]
+$m = 0, \pm1, \pm2, \ldots$ is the \term{order} of the fringe; $m = 0$ is the central bright fringe. Dark fringes: $d\sin\theta = (m + \tfrac12)\lambda$.
+\end{keybox}
+\textbf{What it says.} Longer wavelength or a more distant screen spreads the fringes out; closer slits spread them out too. Red light gives wider spacing than blue.
+
+A \term{diffraction grating} has thousands of slits per centimeter. It obeys the same bright-fringe equation, but its maxima are much \textbf{sharper and brighter}, so gratings separate colors precisely (spectroscopes; the rainbow on a CD). Since $\sin\theta \le 1$, the highest visible order is the largest whole number $m \le d/\lambda$.
+
+\subsection{Single-slit diffraction and resolution}
+Light through a single slit of width $a$ spreads out (\term{diffraction}) and makes a wide central bright band with weaker bands on each side.
+\[ \text{Dark fringes: } a\sin\theta = m\lambda \quad (m = \pm1, \pm2, \ldots) \]
+The \textbf{central maximum is twice as wide} as the others. Narrower slits make \emph{wider} patterns.
+
+Diffraction limits how sharp any image can be. For a circular aperture of diameter $D$ (telescope, eye, camera), two point sources can be just distinguished when their angular separation is
+\[ \theta_{\min} = 1.22\,\frac{\lambda}{D} \qquad (\text{the \term{Rayleigh criterion}}). \]
+Bigger telescopes and shorter wavelengths resolve finer detail.
+
+\subsection{Thin-film interference}
+Soap bubbles, oil slicks, and beetle shells show colors because light reflects off both the top and bottom surfaces of a thin film, and the two reflections interfere. Two rules decide the result:
+\begin{enumerate}
+\item \textbf{Phase flip}: light reflecting off a surface with \emph{higher} $n$ (going from low to high) is flipped by half a wavelength. Reflecting off lower $n$: no flip.
+\item \textbf{Path difference}: the bottom reflection travels an extra $2t$ (twice the thickness) inside the film, where the wavelength is $\lambda/n_{\text{film}}$.
+\end{enumerate}
+\begin{itemize}
+\item \textbf{Soap film in air} (air--film--air): only the top reflection flips. Constructive when $2n t = (m+\tfrac12)\lambda$. A film much thinner than $\lambda$ looks \textbf{dark} (the flip alone causes cancellation), which is why a bubble turns black just before it pops.
+\item \textbf{Anti-reflection coating} (air--coating--glass, $n_{\text{coat}}$ between 1 and $n_{\text{glass}}$): both reflections flip, so they cancel when $2t = \lambda/(2n)$, i.e.\ the minimum thickness is $t = \lambda/(4n)$, a \textbf{quarter-wave} coating. Magnesium fluoride ($n = 1.38$) is the usual material on eyeglasses and camera lenses.
+\item Different colors are cancelled at different thicknesses, which is why films show bands of color.
+\end{itemize}
+
+\subsection{Polarization}
+Light is a \textbf{transverse} wave: its electric field oscillates perpendicular to the direction of travel. (Sound, a longitudinal wave, cannot be polarized; polarization proves light is transverse.) Ordinary light is \term{unpolarized}: the field direction varies randomly. A \term{polarizer} passes only the component along its transmission axis.
+
+\begin{keybox}[Polarization laws]
+\[ \text{Unpolarized through one polarizer: } I = \tfrac12 I_0 \qquad\qquad \text{Malus's law: } I = I_0\cos^2\theta \]
+\[ \text{Brewster's angle: } \tan\theta_B = \frac{n_2}{n_1} \]
+$\theta$ in Malus's law = angle between the light's polarization and the polarizer's axis. $\theta_B$ = \term{Brewster's angle}.
+\end{keybox}
+\begin{itemize}
+\item \textbf{Malus's law}: crossed polarizers ($90^\circ$) block everything. Surprisingly, inserting a third polarizer at $45^\circ$ \emph{between} crossed polarizers lets light through ($I_0/8$ for unpolarized input).
+\item \textbf{Polarization by reflection}: light reflected from a surface is partly polarized parallel to the surface, and fully polarized at Brewster's angle, where the reflected and refracted rays are exactly $90^\circ$ apart. Glare off roads and water is horizontally polarized, so \textbf{polarized sunglasses have vertical transmission axes}.
+\item Light is also polarized by \textbf{scattering} (the sky $90^\circ$ from the Sun is strongly polarized; bees navigate with this) and by \term{birefringent} crystals like calcite, which split light into two images.
+\item LCD screens and 3D movie glasses rely on polarization.
+\end{itemize}
+
+\subsection{Scattering: why the sky is blue}
+Air molecules are much smaller than light's wavelength, and they scatter light with intensity proportional to $1/\lambda^4$ (\term{Rayleigh scattering}). Blue light ($\sim$450 nm) is scattered about 5 times more than red ($\sim$700 nm), so the sky glows blue. At sunset, sunlight crosses much more air, most of the blue is scattered out, and the Sun looks red-orange. Cloud droplets are larger than the wavelength and scatter all colors about equally (\term{Mie scattering}), so clouds look white.
+
+\begin{recallbox}
+\begin{enumerate}[nosep]
+\item State the conditions for constructive and destructive interference in terms of path difference.
+\item Write the double-slit bright-fringe equation and the fringe spacing. What happens with red vs.\ blue light, or closer slits?
+\item How is a grating different from a double slit? How do you find the highest order?
+\item State the Rayleigh criterion. How do you get better resolution?
+\item Explain the phase-flip rule and derive the quarter-wave coating thickness.
+\item State Malus's and Brewster's laws. Why are polarized sunglasses vertical?
+\item Explain why the sky is blue, sunsets are red, and clouds are white.
+\end{enumerate}
+\end{recallbox}
+
+\probpage{Examples 17--19: Interference}
+
+\begin{example}{Example 17 \textperiodcentered{} Calculation}
+Light of wavelength 500 nm passes through two slits 0.10 mm apart onto a screen 2.0 m away. What is the spacing between adjacent bright fringes?
+\level{1}
+\hint{$\Delta y = \lambda L/d$. Convert everything to meters first.}
+\numans[fringe spacing]{1.0}{cm}
+\end{example}
+\vfill
+\begin{example}{Example 18 \textperiodcentered{} Calculation}
+A diffraction grating has 600 lines per millimeter. For 500 nm light, find the angle of the first-order maximum and the highest order that can be observed.
+\level{2}
+\hint{The slit spacing is $d = 1/(600\text{ lines/mm})$. Then $\sin\theta = m\lambda/d$, and $\sin\theta$ can't exceed 1.}
+\numans[first-order angle]{17.5}{degrees}
+\numans[highest order $m$]{3}{}
+\end{example}
+\vfill
+\begin{example}{Example 19 \textperiodcentered{} Calculation}
+What is the minimum thickness of a magnesium fluoride coating ($n = 1.38$) on glass that eliminates reflection of 550 nm light?
+\level{2}
+\hint{Air $\to$ MgF$_2$ $\to$ glass: both reflections flip phase, so the flips cancel out. The extra path $2t$ must be half a wavelength in the film.}
+\numans[minimum thickness]{99.6}{nm}
+\end{example}
+\vfill
+
+\probpage{Examples 20--22: Polarization and scattering}
+
+\begin{example}{Example 20 \textperiodcentered{} Calculation}
+Unpolarized light of intensity $I_0$ passes through two polarizers whose axes are at $60^\circ$ to each other. What intensity emerges?
+\level{1}
+\hint{The first polarizer passes half of unpolarized light. Then apply Malus's law with $\theta = 60^\circ$.}
+\numans[$I/I_0$]{0.125}{}
+\end{example}
+\vfill
+\begin{example}{Example 21 \textperiodcentered{} Short answer}
+What is Brewster's angle for light in air reflecting off glass with $n = 1.50$?
+\level{1}
+\hint{$\tan\theta_B = n_2/n_1$.}
+\numans[Brewster's angle]{56.3}{degrees}
+\end{example}
+\vfill
+\begin{example}{Example 22 \textperiodcentered{} Multiple choice}
+The sky appears blue mainly because:
+\mc{Blue light is absorbed least by ozone}{Air molecules scatter short wavelengths more strongly}{The ocean reflects blue light upward}{Blue light refracts most in the atmosphere}
+\level{1}
+\hint{How does scattering by particles much smaller than the wavelength depend on $\lambda$?}
+\end{example}
+\vfill
+
+\solpage{Solutions 17--22}
+\begin{solbox}{Solution 17}
+$\Delta y = \lambda L/d = (500\times10^{-9})(2.0)/(1.0\times10^{-4}) = 1.0\times10^{-2}$ m.
+\ans{1.0 cm}
+\end{solbox}
+\begin{solbox}{Solution 18}
+$d = 1/600$ mm $= 1.67\times10^{-6}$ m. First order: $\sin\theta = \lambda/d = 500\times10^{-9}/1.67\times10^{-6} = 0.30$, so $\theta = 17.5^\circ$. Highest order: $m \le d/\lambda = 3.33$, so $m = 3$.
+\ans{$17.5^\circ$; 3rd order}
+\end{solbox}
+\begin{solbox}{Solution 19}
+Both reflections flip (air $\to$ 1.38 and 1.38 $\to$ 1.5), so cancellation needs a path difference of half a wavelength in the film: $t = \lambda/(4n) = 550/(4\times1.38) = 99.6$ nm.
+\ans{about 100 nm}
+\end{solbox}
+\begin{solbox}{Solution 20}
+First polarizer: $I_0/2$. Second, by Malus's law: $(I_0/2)\cos^2 60^\circ = (I_0/2)(1/4) = I_0/8$.
+\ans{$I_0/8$}
+\end{solbox}
+\begin{solbox}{Solution 21}
+$\theta_B = \arctan(1.50/1.00) = 56.3^\circ$.
+\ans{$56.3^\circ$}
+\end{solbox}
+\begin{solbox}{Solution 22}
+Rayleigh scattering goes as $1/\lambda^4$, so short (blue) wavelengths scatter most.
+\ans{X) Air molecules scatter short wavelengths more strongly}
+\end{solbox}
+\vfill
+
+%==========================================================
+\newpage
+\section{Summary sheet}
+This page is your notes. Star or circle anything you missed; reread only those lines before the competition.
+
+\begin{summarybox}[Optics summary]
+\small
+\textbf{Light}
+\begin{itemize}[nosep]
+\item $n = c/v$; $\lambda_{\text{med}} = \lambda_0/n$; frequency (color) unchanged. Water 1.33, glass 1.5, diamond 2.42.
+\item Speed of light: R\o mer (Io, 1676), Fizeau (toothed wheel), Foucault (rotating mirror; slower in water), Michelson. Newton = particles; Huygens = waves (wavelets); Young 1801 double slit; Fresnel; Poisson/Arago spot.
+\end{itemize}
+\textbf{Plane mirrors}
+\begin{itemize}[nosep]
+\item $\theta_i = \theta_r$ from the normal. Specular vs.\ diffuse. Image: virtual, upright, same size, same distance behind, front--back reversed.
+\item Full-length mirror = half your height. Rotate mirror $\theta$ $\to$ ray $2\theta$. Two mirrors: $360/\theta - 1$ images.
+\end{itemize}
+\textbf{Curved mirrors \& lenses}
+\begin{itemize}[nosep]
+\item $f = R/2$ (mirror). $1/d_o + 1/d_i = 1/f$; $m = -d_i/d_o$. $f > 0$ concave mirror / converging lens. $d_i > 0$ real; $m < 0$ inverted. Real $\leftrightarrow$ inverted, virtual $\leftrightarrow$ upright.
+\item Concave/converging: beyond $C$ (2F) $\to$ reduced; at $C$ $\to$ same size; between $C$ and $F$ $\to$ enlarged; at $F$ $\to$ none; inside $F$ $\to$ virtual, upright, enlarged. Convex mirror / diverging lens: always virtual, upright, reduced.
+\item Parabolic mirrors avoid spherical aberration. Lensmaker: $1/f = (n-1)(1/R_1 - 1/R_2)$. $P = 1/f$ (diopters); powers add.
+\end{itemize}
+\textbf{Refraction}
+\begin{itemize}[nosep]
+\item $n_1\sin\theta_1 = n_2\sin\theta_2$; toward normal into higher $n$. TIR: $\sin\theta_c = n_2/n_1$, needs $n_1 > n_2$. Glass 41.8$^\circ$, water 48.8$^\circ$, diamond 24.4$^\circ$. Fibers, binocular prisms.
+\item Apparent depth $= d/n$. Dispersion: violet bends most. Primary rainbow $42^\circ$, red outside; secondary $51^\circ$, reversed; Alexander's dark band. Mirage: hot air, low $n$.
+\end{itemize}
+\textbf{Eye \& instruments}
+\begin{itemize}[nosep]
+\item Cornea $\sim$2/3 of focusing; accommodation by ciliary muscles; near point 25 cm; rods (dim), cones (color, fovea); blind spot. Myopia $\to$ diverging; hyperopia $\to$ converging; astigmatism $\to$ cylindrical.
+\item Magnifier $25/f$; telescope $f_o/f_e$; microscope $(L/f_o)(25/f_e)$. Newton's reflector avoids chromatic aberration; light gathering $\propto D^2$.
+\end{itemize}
+\textbf{Wave optics}
+\begin{itemize}[nosep]
+\item Double slit / grating bright: $d\sin\theta = m\lambda$; $\Delta y = \lambda L/d$; max order $\le d/\lambda$. Single slit dark: $a\sin\theta = m\lambda$; central max double width. Rayleigh: $\theta = 1.22\lambda/D$.
+\item Thin films: flip on reflection off higher $n$. Soap film thin $\to$ black. AR coating $t = \lambda/4n$ (MgF$_2$, 1.38).
+\item Polarization proves light is transverse. Unpolarized $\to I_0/2$; Malus $I_0\cos^2\theta$; Brewster $\tan\theta_B = n_2/n_1$ (reflected $\perp$ refracted); glare horizontal $\to$ sunglasses vertical.
+\item Rayleigh scattering $\propto 1/\lambda^4$: blue sky, red sunsets. Mie: white clouds.
+\end{itemize}
+\end{summarybox}
+
+\end{document}

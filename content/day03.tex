@@ -1,0 +1,932 @@
+\newcommand{\dayheader}{Day 3 \textperiodcentered{} Electrostatics}
+\input{sbstyle}
+\usetikzlibrary{positioning,shapes.geometric}
+
+\begin{document}
+
+\begin{tcolorbox}[colback=accent,colframe=accent,arc=2pt,left=10pt,top=8pt,bottom=8pt]
+\color{white}
+{\small DAY 3 \textperiodcentered{} PHYSICS \textperiodcentered{} ELECTRICITY \& MAGNETISM I}\\[2pt]
+{\LARGE\bfseries Electrostatics}\\[3pt]
+{\small Charge \textperiodcentered{} Coulomb's law \textperiodcentered{} Electric field \textperiodcentered{} Gauss's law \textperiodcentered{} Electric potential \textperiodcentered{} Capacitors}
+\end{tcolorbox}
+
+\textbf{How to use this handout (no notes needed).}
+\begin{enumerate}[nosep]
+\item Before each section, glance at the purple \textbf{Read to answer} box so you read with a target.
+\item Read the section once. Don't take notes.
+\item Cover the page and do the \textbf{Close and recall} box out loud. Check anything you blanked on.
+\item Do the \textbf{Check yourself} questions. Mark every miss with a star in the margin.
+\item The \textbf{summary sheet} near the end is your notes. Before the competition, reread it and your starred items only.
+\end{enumerate}
+
+\textbf{Why this matters.} Electrostatics shows up constantly in Science Bowl physics: quick Coulomb's-law ratios (``if the distance triples, the force\ldots''), units (``a volt per meter is a unit of what?''), and capacitor combinations. Nearly every question reduces to a handful of proportionalities, which this handout makes automatic. It assumes only mechanics (force, energy, work).
+
+%==========================================================
+\section{Electric charge}
+
+\begin{readfor}
+\begin{itemize}[nosep]
+\item What is charge, and what are its basic rules?
+\item How can an object become charged, with or without touching?
+\end{itemize}
+\end{readfor}
+
+\subsection{The basic rules}
+\term{Electric charge} is a property of matter, like mass, that makes particles push or pull on each other. Unlike mass, it comes in two kinds, which Benjamin Franklin named \term{positive} and \term{negative}.
+
+\begin{itemize}
+\item \textbf{Like charges repel; opposite charges attract.}
+\item \textbf{Charge is conserved.} It is never created or destroyed, only moved around. When you rub a balloon on your hair, electrons move from your hair to the balloon: the balloon becomes negative by exactly as much as your hair becomes positive.
+\item \textbf{Charge is quantized.} Every charge is a whole-number multiple of the \term{elementary charge}
+\[ e = 1.60\times10^{-19}\ \text{C}. \]
+A proton has charge $+e$, an electron $-e$. (Quarks carry $\pm\tfrac13 e$ or $\pm\tfrac23 e$, but they are never found alone.) Robert Millikan measured $e$ in his \term{oil-drop experiment} (1909).
+\item The SI unit of charge is the \term{coulomb} (C). One coulomb is about $6.24\times10^{18}$ elementary charges, a huge amount; static electricity typically involves nanocoulombs to microcoulombs.
+\end{itemize}
+
+In ordinary matter, the charge that moves is almost always \textbf{electrons}. Protons are locked in nuclei. ``Positively charged'' almost always means ``missing some electrons.''
+
+\subsection{Conductors and insulators}
+\begin{itemize}
+\item \term{Conductors} (metals, salt water, the human body) have electrons that move freely through the material. Charge placed on a conductor spreads out.
+\item \term{Insulators} (rubber, glass, plastic, dry air) hold their electrons in place. Charge stays where you put it.
+\item \term{Semiconductors} (silicon, germanium) are in between, and their conductivity can be controlled; they are the basis of electronics.
+\end{itemize}
+
+\subsection{Three ways to charge an object}
+\begin{enumerate}
+\item \textbf{Friction} (the \term{triboelectric effect}): rubbing two different materials transfers electrons from one to the other. Rubber rubbed with fur becomes negative; glass rubbed with silk becomes positive.
+\item \textbf{Conduction} (contact): touching a charged object to a neutral conductor lets charge flow onto it. The neutral object ends up with the \emph{same} sign as the charged one.
+\item \textbf{Induction} (no contact): bring a charged rod near a neutral conductor. Its electrons shift toward or away from the rod, so the near side gets the opposite charge (this \term{polarization} is why a charged object attracts neutral bits of paper). Now ground the far side (touch it with a wire to Earth), remove the ground, then remove the rod. The object is left with the \emph{opposite} sign to the rod.
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,x=1.2cm]
+\fill[red!15,rounded corners] (-0.4,-0.25) rectangle (1.4,0.25); \node at (0.5,0) {$+\,+\,+\,+$};
+\node at (0.5,-0.55) {charged rod};
+\draw[thick,fill=gray!10] (2.6,0) circle [radius=0.8cm];
+\foreach \a in {140,180,220}{\node[blue] at ($(2.6,0)+(\a:0.42)$) {$-$};}
+\foreach \a in {-40,0,40}{\node[red] at ($(2.6,0)+(\a:0.42)$) {$+$};}
+\node[align=center] at (2.6,-1.25) {1. rod brings near:\\polarized};
+\draw[-{Stealth}] (4,0) -- (4.7,0);
+\draw[thick,fill=gray!10] (6,0) circle [radius=0.8cm];
+\foreach \a in {140,180,220}{\node[blue] at ($(6,0)+(\a:0.42)$) {$-$};}
+\draw (6.8,0) -- (7.4,0) -- (7.4,-0.6);
+\draw (7.1,-0.6) -- (7.7,-0.6); \draw (7.2,-0.7) -- (7.6,-0.7); \draw (7.3,-0.8) -- (7.5,-0.8);
+\node[align=center] at (6,-1.25) {2. ground it: electrons\\flow in from Earth};
+\draw[-{Stealth}] (7.9,0) -- (8.6,0);
+\draw[thick,fill=gray!10] (9.8,0) circle [radius=0.8cm];
+\foreach \a in {90,210,330}{\node[blue] at ($(9.8,0)+(\a:0.42)$) {$-$};}
+\node[align=center] at (9.8,-1.25) {3. remove ground, then rod:\\left negative};
+\end{tikzpicture}
+\end{center}
+
+An \term{electroscope} detects charge: two thin metal leaves hanging together spread apart when charged, because they carry like charge and repel.
+
+\begin{recallbox}
+\begin{enumerate}[nosep]
+\item State the three basic rules of charge (attraction/repulsion, conservation, quantization).
+\item What is the elementary charge, and who measured it?
+\item Why is it almost always electrons, not protons, that move?
+\item Describe charging by induction step by step. What sign does the object end up with?
+\end{enumerate}
+\end{recallbox}
+
+\begin{quizbox}
+\q{An object has a charge of $-3.2\times10^{-18}$ C. How many excess electrons does it have?}
+\mc{2}{5}{20}{32}
+\q{Charging a neutral conductor by induction leaves it with a charge that is:}
+\mc{The same sign as the charging rod}{The opposite sign to the charging rod}{Always positive}{Zero}
+\q{What experiment first measured the charge of the electron?}\sa\accept{oil drop; oil-drop experiment; oil drop experiment; Millikan oil drop; Millikan's oil drop experiment}
+\q{Which of the following is the best conductor?}
+\mc{Rubber}{Glass}{Copper}{Dry air}
+\end{quizbox}
+
+\probpage{Problem 1: Charge}
+\begin{example}{Example 1 \textperiodcentered{} Calculation}
+How many electrons must be removed from a neutral metal sphere to give it a charge of $+1.0\ \mu$C?
+\level{1}
+\hint{$N = Q/e$.}
+\numans[number of electrons]{6.25e12}{}
+\end{example}
+\vfill
+
+\solpage{Solutions 1}
+\begin{solbox}{Solution 1}
+$N = (1.0\times10^{-6})/(1.60\times10^{-19}) = 6.3\times10^{12}$ electrons.
+\ans{$6.3\times10^{12}$}
+\end{solbox}
+\vfill
+
+
+%==========================================================
+\section{Coulomb's law}
+
+\begin{readfor}
+\begin{itemize}[nosep]
+\item How does the electric force depend on the charges and the distance?
+\item How does it compare with gravity?
+\end{itemize}
+\end{readfor}
+
+In 1785, \term{Charles-Augustin de Coulomb} measured the force between charged spheres using a delicate \term{torsion balance}. He found:
+
+\begin{keybox}[Coulomb's law]
+\[ F = k\,\frac{|q_1 q_2|}{r^2}, \qquad k = \frac{1}{4\pi\varepsilon_0} = 8.99\times10^{9}\ \text{N}\cdot\text{m}^2/\text{C}^2 \]
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.84\linewidth}}
+$F$ & magnitude of the force each charge exerts on the other (N)\\
+$q_1, q_2$ & the two charges (C)\\
+$r$ & distance between them (m)\\
+$k$ & Coulomb's constant; $\varepsilon_0 = 8.85\times10^{-12}$ C$^2$/(N$\cdot$m$^2$) is the \term{permittivity of free space}
+\end{tabular}
+
+\smallskip Direction: along the line joining the charges; repulsive if the signs match, attractive if not.
+\end{keybox}
+
+\textbf{What the formula says.}
+\begin{itemize}
+\item \textbf{Proportional to each charge.} Double one charge, double the force. Double both, quadruple it.
+\item \textbf{Inverse square in distance.} Double the distance, the force drops to $1/4$. Triple it, $1/9$. This is the same shape as Newton's law of gravity, $F = Gm_1m_2/r^2$.
+\item \textbf{Newton's third law holds}: the two charges feel equal and opposite forces, even if one charge is much bigger.
+\item $k$ is enormous. Two 1 C charges 1 m apart would push each other with $9\times10^9$ N, about the weight of a million cars. That's why everyday charges are microcoulombs.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize]
+\fill[red!70] (0,0) circle (0.2); \node[white] at (0,0) {$+$};
+\fill[red!70] (3,0) circle (0.2); \node[white] at (3,0) {$+$};
+\draw[-{Stealth},thick] (-0.25,0) -- (-1.1,0) node[left]{$F$};
+\draw[-{Stealth},thick] (3.25,0) -- (4.1,0) node[right]{$F$};
+\draw[{Stealth}-{Stealth}] (0,-0.45) -- (3,-0.45) node[midway,below]{$r$};
+\node at (1.5,0.5) {like charges repel};
+\begin{scope}[xshift=7.5cm]
+\fill[red!70] (0,0) circle (0.2); \node[white] at (0,0) {$+$};
+\fill[blue!70] (3,0) circle (0.2); \node[white] at (3,0) {$-$};
+\draw[-{Stealth},thick] (0.25,0) -- (1.1,0) node[above]{$F$};
+\draw[-{Stealth},thick] (2.75,0) -- (1.9,0) node[above]{$F$};
+\node at (1.5,0.6) {opposites attract};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\textbf{Electric vs.\ gravitational force.} Between an electron and a proton, the electric attraction is about $2\times10^{39}$ times stronger than their gravitational attraction. Gravity dominates on large scales only because big objects are almost perfectly neutral, so electric forces cancel out, while gravity (which only attracts) always adds up.
+
+\textbf{Superposition.} With three or more charges, the force on one charge is the \emph{vector sum} of the forces from each of the others, computed one pair at a time.
+
+\begin{exbox}
+\textbf{Problem 1.} Two charges repel with a force of 12 N. One charge is tripled and the distance between them is doubled. What is the new force?
+
+\textbf{Solution.} Use ratios, not numbers: $F \propto q_1q_2/r^2$, so the factor is $3/2^2 = 3/4$. New force $= 12 \times 3/4 = 9$ N. (This ratio style is how most Science Bowl Coulomb questions go.)
+
+\textbf{Problem 2.} In a hydrogen atom, the electron is $5.3\times10^{-11}$ m from the proton. Find the electric force.
+
+\textbf{Solution.} $F = (8.99\times10^9)(1.60\times10^{-19})^2/(5.3\times10^{-11})^2 \approx 8.2\times10^{-8}$ N. Tiny in everyday terms, but on an electron's mass it gives an acceleration of about $9\times10^{22}$ m/s$^2$.
+\end{exbox}
+
+\begin{recallbox}
+\begin{enumerate}[nosep]
+\item Write Coulomb's law and give the value of $k$.
+\item What happens to the force if one charge doubles? Both double? The distance doubles?
+\item Why does gravity dominate the universe on large scales if the electric force is $10^{39}$ times stronger?
+\item What is superposition?
+\end{enumerate}
+\end{recallbox}
+
+\begin{quizbox}
+\q{If the distance between two point charges is tripled, the electric force between them becomes:}
+\mc{3 times larger}{1/3 as large}{1/9 as large}{9 times larger}
+\q{Two charges attract with force $F$. Both charges are doubled and the distance is doubled. The new force is:}
+\mc{$F/4$}{$F/2$}{$F$}{$4F$}
+\q{What instrument did Coulomb use to measure electric forces?}\sa\accept{torsion balance}
+\q{A $+2\ \mu$C charge and a $+8\ \mu$C charge are near each other. Compared with the force on the $+2\ \mu$C charge, the force on the $+8\ \mu$C charge is:}
+\mc{4 times larger}{The same size}{4 times smaller}{16 times larger}
+\q{The constant $\varepsilon_0$ is called the:}
+\mc{Permeability of free space}{Permittivity of free space}{Dielectric constant}{Coulomb constant}
+\end{quizbox}
+
+\probpage{Problems 2--4: Coulomb's law}
+\begin{example}{Example 2 \textperiodcentered{} Calculation}
+Charges of $+3.0\ \mu$C and $-5.0\ \mu$C are 20 cm apart. Find the magnitude of the force between them.
+\level{1}
+\hint{$F = k|q_1q_2|/r^2$ with $r$ in meters.}
+\numans[force]{3.37}{N}
+\end{example}
+\vfill
+\begin{example}{Example 3 \textperiodcentered{} Calculation}
+A $+4.0\ \mu$C charge sits at $x = 0$ and a $+1.0\ \mu$C charge at $x = 3.0$ m. Where between them would a third charge feel zero net force?
+\level{2}
+\hint{Set $kq_1/x^2 = kq_2/(3-x)^2$. The test charge's sign and size cancel.}
+\hint{Take square roots: $2/x = 1/(3-x)$.}
+\numans[position $x$]{2.0}{m}
+\end{example}
+\vfill
+\begin{example}{Example 4 \textperiodcentered{} Calculation}
+Three $+1.0\ \mu$C charges sit at the corners of an equilateral triangle with 10 cm sides. Find the magnitude of the net force on any one of them.
+\level{3}
+\hint{Each pair repels with $F = kq^2/a^2$. The two forces on one charge are $60^\circ$ apart.}
+\hint{By symmetry the net force points away from the triangle's center: $F_{\text{net}} = 2F\cos30^\circ$.}
+\numans[net force]{1.56}{N}
+\end{example}
+\vfill
+
+\solpage{Solutions 2--4}
+\begin{solbox}{Solution 2}
+$F = (8.99\times10^9)(3.0\times10^{-6})(5.0\times10^{-6})/(0.20)^2 = 3.4$ N, attractive.
+\ans{3.4 N (attractive)}
+\end{solbox}
+\begin{solbox}{Solution 3}
+$\dfrac{4}{x^2} = \dfrac{1}{(3-x)^2} \Rightarrow \dfrac{2}{x} = \dfrac{1}{3-x} \Rightarrow 6 - 2x = x \Rightarrow x = 2.0$ m. The balance point is closer to the smaller charge.
+\ans{$x = 2.0$ m}
+\end{solbox}
+\begin{solbox}{Solution 4}
+$F = (8.99\times10^9)(1.0\times10^{-6})^2/(0.10)^2 = 0.899$ N per pair. The two forces are $60^\circ$ apart, so their sum is $2F\cos30^\circ = 2(0.899)(0.866) = 1.56$ N.
+\ans{1.56 N}
+\end{solbox}
+\vfill
+
+
+%==========================================================
+\section{The electric field}
+
+\begin{readfor}
+\begin{itemize}[nosep]
+\item What is an electric field, and how is it different from a force?
+\item What are the rules for drawing field lines?
+\end{itemize}
+\end{readfor}
+
+\subsection{From force to field}
+Coulomb's law describes two charges acting on each other across empty space. A more useful picture, due to \term{Michael Faraday}, is that each charge creates an \term{electric field} in the space around it, and other charges feel a force from the field where they sit. The field is defined as force per unit charge:
+
+\begin{keybox}[Electric field]
+\[ \vec E = \frac{\vec F}{q} \qquad\qquad E_{\text{point charge}} = k\,\frac{Q}{r^2} \qquad\qquad \vec F = q\vec E \]
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.84\linewidth}}
+$\vec E$ & electric field (N/C, equivalently V/m)\\
+$q$ & a small \term{test charge} placed in the field\\
+$Q$ & the charge creating the field; $r$ = distance from it
+\end{tabular}
+\end{keybox}
+
+\textbf{What the formulas say.} The field is a property of a \emph{location}: it tells you what force any charge \emph{would} feel if placed there. It points the direction a \textbf{positive} test charge would be pushed: away from positive charges, toward negative charges. A negative charge feels a force opposite to $\vec E$. A point charge's field falls off as $1/r^2$, just like the force.
+
+\subsection{Field lines}
+Faraday drew fields as lines. The rules:
+\begin{enumerate}
+\item Lines \textbf{start on positive} charges and \textbf{end on negative} charges (or go to infinity).
+\item The field at any point is \textbf{tangent} to the line through it.
+\item \textbf{Closer lines = stronger field.} The number of lines is proportional to the charge.
+\item Field lines \textbf{never cross} (the field can only point one way at each point).
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize]
+% point charge
+\fill[red!70] (0,0) circle (0.18); \node[white] at (0,0) {$+$};
+\foreach \a in {0,30,...,330}{\draw[-{Stealth},red!60!black] (\a:0.25) -- (\a:1.2);}
+\node at (0,-1.6) {positive point charge};
+% dipole
+\begin{scope}[xshift=4.6cm]
+\fill[red!70] (-1,0) circle (0.18); \node[white] at (-1,0) {$+$};
+\fill[blue!70] (1,0) circle (0.18); \node[white] at (1,0) {$-$};
+\draw[-{Stealth},accent] (-0.8,0) -- (0.8,0);
+\foreach \h in {0.5,1.0,1.5}{
+ \draw[accent,-{Stealth}] (-0.85,0.12) .. controls (-0.4,\h) and (0.4,\h) .. (0.85,0.12);
+ \draw[accent,-{Stealth}] (-0.85,-0.12) .. controls (-0.4,-\h) and (0.4,-\h) .. (0.85,-0.12);}
+\draw[accent] (-1.2,0) -- (-1.9,0); \draw[accent,-{Stealth}] (1.9,0) -- (1.2,0);
+\node at (0,-1.6) {electric dipole};
+\end{scope}
+% parallel plates
+\begin{scope}[xshift=9.2cm]
+\fill[red!40] (-1.2,-1) rectangle (-1.05,1); \fill[blue!40] (1.05,-1) rectangle (1.2,1);
+\node at (-1.12,1.25) {$+$}; \node at (1.12,1.25) {$-$};
+\foreach \y in {-0.75,-0.25,0.25,0.75}{\draw[-{Stealth},accent] (-1,\y) -- (1,\y);}
+\node at (0,-1.6) {parallel plates: uniform $E$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{itemize}
+\item An \term{electric dipole} is a $+q$ and $-q$ separated by a small distance. Water molecules are dipoles, which is why water dissolves salts so well.
+\item Between two large, oppositely charged \textbf{parallel plates}, the field is \textbf{uniform}: same strength and direction everywhere between the plates (except near the edges). A charge there feels a constant force, so it moves like a ball under gravity, in a straight line or a parabola.
+\end{itemize}
+
+\textbf{Millikan's oil drop experiment} used exactly this: tiny charged oil drops were held motionless between plates by adjusting the field until $qE = mg$. Every measured charge came out a whole-number multiple of $1.6\times10^{-19}$ C.
+
+\begin{exbox}
+\textbf{Problem.} Find the electric field 3.0 m from a $+2.0\ \mu$C charge, and the force on an electron placed there.
+
+\textbf{Solution.} $E = kQ/r^2 = (8.99\times10^9)(2.0\times10^{-6})/3.0^2 \approx 2.0\times10^{3}$ N/C, pointing away from the charge. Force on the electron: $F = eE = (1.6\times10^{-19})(2.0\times10^3) = 3.2\times10^{-16}$ N, pointing \emph{toward} the charge (electron is negative).
+\end{exbox}
+
+\begin{recallbox}
+\begin{enumerate}[nosep]
+\item Define the electric field. Which way does it point near a positive charge? A negative one?
+\item What is the direction of the force on an electron relative to $\vec E$?
+\item State the four rules for field lines.
+\item What is special about the field between parallel plates, and how did Millikan use it?
+\end{enumerate}
+\end{recallbox}
+
+\begin{quizbox}
+\q{Which of the following is an SI unit of electric field?}
+\mc{N/C}{C/N}{J/C}{N$\cdot$m/C}
+\q{The electric field at a distance $r$ from a point charge is $E$. What is the field at distance $2r$?}
+\mc{$E/2$}{$E/4$}{$2E$}{$4E$}
+\q{An electron is released from rest in a uniform electric field pointing east. It accelerates:}
+\mc{East}{West}{North}{It does not move}
+\q{Electric field lines can never:}
+\mc{Start on positive charges}{Be curved}{Cross each other}{End on negative charges}
+\q{A proton is placed in a field of $1000$ N/C. What is the magnitude of the force on it, in newtons?}\sa
+\end{quizbox}
+
+\probpage{Problems 5--7: Electric field}
+\begin{example}{Example 5 \textperiodcentered{} Calculation}
+An electron sits in a uniform field of $2.0\times10^4$ N/C. Find the size of its acceleration.
+\level{1}
+\hint{$a = F/m = eE/m_e$.}
+\numans[acceleration]{3.51e15}{m/s$^2$}
+\end{example}
+\vfill
+\begin{example}{Example 6 \textperiodcentered{} Calculation}
+A thin ring of radius $a = 10$ cm carries $Q = 10$ nC spread uniformly. (a) Find the field on the ring's axis 10 cm from its center. (b) At what distance along the axis is the field strongest?
+\level{3}
+\hint{By symmetry only the axial components survive: $E = \dfrac{kQx}{(x^2 + a^2)^{3/2}}$.}
+\hint{For (b), set $dE/dx = 0$. You should get $x = a/\sqrt2$.}
+\numans[(a) field]{3180}{N/C}
+\numans[(b) distance]{7.07}{cm}
+\end{example}
+\vfill
+\begin{example}{Example 7 \textperiodcentered{} Calculation}
+A very long straight wire carries charge $\lambda = 2.0\ \mu$C/m. Find the field 50 cm from it.
+\level{3}
+\hint{Gauss's law with a cylinder of radius $r$ and length $\ell$: $E(2\pi r\ell) = \lambda\ell/\varepsilon_0$.}
+\numans[field]{7.19e4}{N/C}
+\end{example}
+\vfill
+
+\solpage{Solutions 5--7}
+\begin{solbox}{Solution 5}
+$a = (1.60\times10^{-19})(2.0\times10^4)/(9.11\times10^{-31}) = 3.5\times10^{15}$ m/s$^2$, opposite to $\vec E$.
+\ans{$3.5\times10^{15}$ m/s$^2$}
+\end{solbox}
+\begin{solbox}{Solution 6}
+(a) Each bit of charge $dq$ gives a field $k\,dq/(x^2+a^2)$; the sideways parts cancel and the axial parts add with factor $x/\sqrt{x^2+a^2}$:
+\[ E = \frac{kQx}{(x^2+a^2)^{3/2}} = \frac{(8.99\times10^9)(1.0\times10^{-8})(0.10)}{(0.020)^{3/2}} = 3.2\times10^3\text{ N/C}. \]
+(b) $\dfrac{dE}{dx} \propto (x^2+a^2)^{-3/2} - 3x^2(x^2+a^2)^{-5/2} = 0 \Rightarrow x^2 + a^2 = 3x^2 \Rightarrow x = a/\sqrt2 = 7.1$ cm. The field is zero at the center and falls off far away, so it must peak in between.
+\ans{(a) $3.2\times10^3$ N/C; (b) 7.1 cm}
+\end{solbox}
+\begin{solbox}{Solution 7}
+$E = \dfrac{\lambda}{2\pi\varepsilon_0 r} = \dfrac{2k\lambda}{r} = \dfrac{2(8.99\times10^9)(2.0\times10^{-6})}{0.50} = 7.2\times10^4$ N/C. Note the $1/r$ falloff, slower than a point charge's $1/r^2$.
+\ans{$7.2\times10^4$ N/C}
+\end{solbox}
+\vfill
+
+
+%==========================================================
+\section{Gauss's law and conductors}
+
+\begin{readfor}
+\begin{itemize}[nosep]
+\item What does Gauss's law say about charge and field lines?
+\item Why is the field inside a conductor zero, and where does charge go on a conductor?
+\end{itemize}
+\end{readfor}
+
+\subsection{Flux and Gauss's law}
+Imagine any closed surface (a sphere, a box, a bubble) drawn around some charges. The \term{electric flux} $\Phi_E$ through that surface measures, roughly, the net number of field lines poking out of it (outward lines count $+$, inward lines count $-$). Since field lines start and end only on charges, the net number leaving a closed surface depends only on the charge inside. That is \term{Gauss's law}, named after mathematician Carl Friedrich Gauss:
+
+\begin{keybox}[Gauss's law]
+\[ \Phi_E = \oint \vec E\cdot d\vec A = \frac{Q_{\text{enc}}}{\varepsilon_0} \]
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.84\linewidth}}
+$\Phi_E$ & electric flux through a \emph{closed} surface (N$\cdot$m$^2$/C)\\
+$Q_{\text{enc}}$ & total charge enclosed by the surface\\
+$\varepsilon_0$ & permittivity of free space
+\end{tabular}
+\end{keybox}
+
+\textbf{What it says.} The flux depends only on the enclosed charge, not on the shape or size of the surface, and not on charges outside it (their lines go in one side and out the other, contributing zero). A surface enclosing no net charge has zero net flux. Gauss's law is one of the four \term{Maxwell's equations}, which together describe all of electromagnetism.
+
+\textbf{Using it.} With enough symmetry, Gauss's law gives fields almost instantly:
+\begin{itemize}
+\item \textbf{Outside a uniformly charged sphere} (or spherical shell): $E = kQ/r^2$, exactly as if all the charge sat at the center.
+\item \textbf{Inside a uniformly charged hollow shell}: $E = 0$. (Same result as gravity inside a hollow planet.)
+\item \textbf{Infinite charged sheet} with charge per area $\sigma$: $E = \sigma/(2\varepsilon_0)$, independent of distance.
+\item \textbf{Between two oppositely charged plates}: $E = \sigma/\varepsilon_0$ (the two sheets' fields add between them and cancel outside).
+\end{itemize}
+
+\subsection{Conductors in equilibrium}
+When charges in a conductor have stopped moving (\term{electrostatic equilibrium}):
+\begin{enumerate}
+\item \textbf{The field inside the conductor material is zero.} If it weren't, free electrons would move until it was.
+\item \textbf{Any excess charge sits on the outer surface.} (Gauss's law with a surface just inside the metal encloses zero charge.)
+\item \textbf{The field just outside is perpendicular to the surface.} Any sideways component would push charges along the surface.
+\item \textbf{Charge piles up at sharp points}, making the field strongest there. That is why lightning rods are pointed and why sparks jump from sharp edges.
+\end{enumerate}
+
+A hollow conductor shields its interior from outside fields: a \term{Faraday cage}. This is why you are safe in a car during a lightning strike (the metal body, not the tires, protects you) and why a microwave oven's metal mesh keeps microwaves in.
+
+\begin{recallbox}
+\begin{enumerate}[nosep]
+\item State Gauss's law in words. What does the flux depend on, and what doesn't it depend on?
+\item What is the field outside a charged sphere? Inside a charged hollow shell?
+\item Give the four properties of a conductor in electrostatic equilibrium.
+\item What is a Faraday cage? Give two real examples.
+\end{enumerate}
+\end{recallbox}
+
+\begin{quizbox}
+\q{A closed surface encloses charges of $+5\ \mu$C and $-2\ \mu$C, and a $+10\ \mu$C charge sits outside it. The net flux through the surface is proportional to:}
+\mc{$+3\ \mu$C}{$+7\ \mu$C}{$+13\ \mu$C}{$+17\ \mu$C}
+\q{The electric field inside a charged, solid metal sphere in equilibrium is:}
+\mc{Zero}{Uniform and nonzero}{Largest at the center}{Proportional to $r$}
+\q{On a charged conductor, the electric field is strongest near:}
+\mc{Flat regions}{Sharp points}{The center}{Concave hollows}
+\q{A car protects its occupants from lightning mainly because:}
+\mc{Rubber tires insulate it}{Its metal body acts as a Faraday cage}{Glass windows block charge}{Air inside is an insulator}
+\q{Gauss's law is one of what set of four equations?}\sa\accept{Maxwell; Maxwell equations; Maxwell's equations}
+\end{quizbox}
+
+\probpage{Problems 8--9: Gauss's law}
+\begin{example}{Example 8 \textperiodcentered{} Calculation}
+An insulating sphere of radius 10 cm has $+5.0\ \mu$C spread uniformly through its volume. Find the field (a) 5.0 cm from the center and (b) 20 cm from the center.
+\level{3}
+\hint{Inside, only the charge within radius $r$ counts: $Q_{\text{enc}} = Q r^3/R^3$, giving $E = kQr/R^3$.}
+\numans[(a) field at 5 cm]{2.25e6}{N/C}
+\numans[(b) field at 20 cm]{1.12e6}{N/C}
+\end{example}
+\vfill
+\begin{example}{Example 9 \textperiodcentered{} Calculation}
+A $+1.0\ \mu$C charge sits at the center of a cube. Find the electric flux (a) through the whole cube and (b) through one face.
+\level{2}
+\hint{$\Phi = Q_{\text{enc}}/\varepsilon_0$. By symmetry each of the six faces gets an equal share.}
+\numans[(a) total flux]{1.13e5}{N$\cdot$m$^2$/C}
+\numans[(b) one face]{1.88e4}{N$\cdot$m$^2$/C}
+\end{example}
+\vfill
+
+\solpage{Solutions 8--9}
+\begin{solbox}{Solution 8}
+(a) Gauss's law with a sphere of radius $r < R$: $E(4\pi r^2) = Q(r/R)^3/\varepsilon_0$, so $E = kQr/R^3 = (8.99\times10^9)(5.0\times10^{-6})(0.050)/(0.10)^3 = 2.2\times10^6$ N/C. (b) Outside it's a point charge: $E = kQ/r^2 = (8.99\times10^9)(5.0\times10^{-6})/(0.20)^2 = 1.1\times10^6$ N/C. Same shape as gravity inside a uniform planet.
+\ans{(a) $2.2\times10^6$ N/C; (b) $1.1\times10^6$ N/C}
+\end{solbox}
+\begin{solbox}{Solution 9}
+(a) $\Phi = (1.0\times10^{-6})/(8.85\times10^{-12}) = 1.13\times10^5$ N$\cdot$m$^2$/C. (b) One-sixth of that: $1.9\times10^4$ N$\cdot$m$^2$/C.
+\ans{(a) $1.1\times10^5$; (b) $1.9\times10^4$ N$\cdot$m$^2$/C}
+\end{solbox}
+\vfill
+
+
+%==========================================================
+\section{Electric potential and voltage}
+
+\begin{readfor}
+\begin{itemize}[nosep]
+\item What is the difference between potential energy and potential (voltage)?
+\item How are potential and field related, and what are equipotentials?
+\end{itemize}
+\end{readfor}
+
+\subsection{Potential energy}
+Pushing two like charges together takes work, which is stored as \term{electric potential energy}, just as lifting a rock stores gravitational potential energy. For two point charges:
+\[ U = k\,\frac{q_1q_2}{r} \]
+Note: $1/r$, not $1/r^2$. $U$ is positive for like charges (they ``want'' to fly apart, releasing energy) and negative for opposite charges (bound together; you must add energy to separate them). Energy is a scalar, so for several charges you simply add up $U$ for every pair.
+
+\subsection{Electric potential (voltage)}
+Just as the field is force per charge, the \term{electric potential} $V$ is potential energy per charge:
+
+\begin{keybox}[Electric potential]
+\[ V = \frac{U}{q} \qquad\qquad V_{\text{point charge}} = k\,\frac{Q}{r} \qquad\qquad \Delta U = q\,\Delta V \qquad\qquad E = \frac{\Delta V}{d}\ \ (\text{uniform field}) \]
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.84\linewidth}}
+$V$ & electric potential, in \term{volts} (1 V = 1 J/C)\\
+$\Delta V$ & \term{potential difference} or \term{voltage} between two points\\
+$d$ & distance along the field direction
+\end{tabular}
+\end{keybox}
+
+\textbf{What the formulas say.}
+\begin{itemize}
+\item A battery labeled 9 V gives every coulomb that passes through it 9 J of energy. Voltage is ``energy per charge.''
+\item \textbf{Potential is a scalar}, so the potential from several charges is just the sum $k\sum Q_i/r_i$, with signs. No vector addition. (The potential at the midpoint between $+Q$ and $-Q$ is zero, even though the field there is not.)
+\item \textbf{Field points ``downhill'' in potential}: from high $V$ to low $V$. Positive charges naturally move toward lower potential, negative charges (electrons) toward higher potential.
+\item In a uniform field, $E = \Delta V/d$. This is why the field's unit N/C equals \textbf{V/m}.
+\item Only \emph{differences} in potential matter physically; where $V = 0$ is a choice (usually at infinity, or ``ground'').
+\end{itemize}
+
+\subsection{Equipotentials}
+An \term{equipotential} surface connects points of equal potential. Moving a charge along one takes no work.
+\begin{itemize}
+\item Equipotentials are always \textbf{perpendicular to field lines}.
+\item Around a point charge they are concentric spheres; between parallel plates, flat planes parallel to the plates.
+\item \textbf{A conductor in equilibrium is an equipotential}, throughout its volume and surface.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize]
+\fill[red!70] (0,0) circle (0.15);
+\foreach \r in {0.6,1.1,1.6}{\draw[dashed,violet] (0,0) circle (\r);}
+\foreach \a in {0,45,...,315}{\draw[-{Stealth},accent] (\a:0.2) -- (\a:1.9);}
+\node[violet] at (2.2,1.6) {equipotentials (dashed)};
+\node[accent] at (2.2,-1.6) {field lines (solid)};
+\end{tikzpicture}
+\end{center}
+
+\begin{exbox}
+\textbf{Problem.} An electron starts at rest and is accelerated through a potential difference of 100 V. Find its kinetic energy and speed.
+
+\textbf{Solution.} Energy gained $= e\,\Delta V = 100$ eV $= 100 \times 1.6\times10^{-19} = 1.6\times10^{-17}$ J. (This is the definition of the electron-volt from Day 1.) Speed: $v = \sqrt{2K/m} = \sqrt{2(1.6\times10^{-17})/(9.11\times10^{-31})} \approx 5.9\times10^6$ m/s, about 2\% of the speed of light.
+
+\textbf{Problem 2.} Two parallel plates 2.0 cm apart have a uniform field of 500 V/m between them. What is the voltage between the plates?
+
+\textbf{Solution.} $\Delta V = Ed = (500)(0.020) = 10$ V.
+\end{exbox}
+
+\begin{recallbox}
+\begin{enumerate}[nosep]
+\item Distinguish $U$ (potential energy) from $V$ (potential). What is a volt in other units?
+\item Why is adding potentials from several charges easier than adding fields?
+\item Which way does the field point relative to potential? Which way do electrons move?
+\item State three facts about equipotentials.
+\item Relate $E$, $\Delta V$, and $d$ in a uniform field. Why is N/C the same as V/m?
+\end{enumerate}
+\end{recallbox}
+
+\begin{quizbox}
+\q{One volt is equivalent to one:}
+\mc{Joule per coulomb}{Coulomb per joule}{Newton per coulomb}{Joule per second}
+\q{The electric potential a distance $r$ from a point charge is $V$. At distance $2r$, it is:}
+\mc{$V/4$}{$V/2$}{$2V$}{$4V$}
+\q{Electric field lines and equipotential surfaces always meet at what angle, in degrees?}\sa
+\q{At the midpoint between charges $+Q$ and $-Q$, which is true?}
+\mc{$E = 0$ and $V = 0$}{$E = 0$ and $V \ne 0$}{$E \ne 0$ and $V = 0$}{$E \ne 0$ and $V \ne 0$}
+\q{A proton is accelerated from rest through 2000 V. What is its final kinetic energy, in keV?}\sa
+\q{Left alone in an electric field, an electron moves toward regions of:}
+\mc{Higher potential}{Lower potential}{Zero field}{Constant potential}
+\end{quizbox}
+
+\probpage{Problems 10--12: Potential}
+\begin{example}{Example 10 \textperiodcentered{} Calculation}
+How much work does it take to bring three $+2.0\ \mu$C charges from far apart to the corners of an equilateral triangle with 30 cm sides?
+\level{2}
+\hint{Work = total potential energy = sum of $kq_iq_j/r$ over all three pairs.}
+\numans[work]{0.360}{J}
+\end{example}
+\vfill
+\begin{example}{Example 11 \textperiodcentered{} Calculation}
+The potential along the $x$ axis is $V(x) = 5x^2 - 3x$ (volts, with $x$ in meters). Find $E_x$ at $x = 2.0$ m.
+\level{3}
+\hint{$E_x = -\,dV/dx$.}
+\numans[$E_x$]{-17}{V/m}
+\end{example}
+\vfill
+\begin{example}{Example 12 \textperiodcentered{} Calculation}
+An electron is accelerated from rest through 500 V. Find its final speed.
+\level{1}
+\hint{$\tfrac12mv^2 = eV$.}
+\numans[speed]{1.33e7}{m/s}
+\end{example}
+\vfill
+
+\solpage{Solutions 10--12}
+\begin{solbox}{Solution 10}
+$U = 3\cdot\dfrac{kq^2}{a} = 3\cdot\dfrac{(8.99\times10^9)(2.0\times10^{-6})^2}{0.30} = 0.36$ J.
+\ans{0.36 J}
+\end{solbox}
+\begin{solbox}{Solution 11}
+$E_x = -dV/dx = -(10x - 3) = -17$ V/m at $x = 2$: 17 V/m pointing in the $-x$ direction, toward lower potential.
+\ans{$E_x = -17$ V/m}
+\end{solbox}
+\begin{solbox}{Solution 12}
+$v = \sqrt{2eV/m} = \sqrt{2(1.60\times10^{-19})(500)/(9.11\times10^{-31})} = 1.3\times10^7$ m/s, about 4\% of $c$.
+\ans{$1.3\times10^7$ m/s}
+\end{solbox}
+\vfill
+
+
+%==========================================================
+\section{Capacitors}
+
+\begin{readfor}
+\begin{itemize}[nosep]
+\item What does a capacitor do, and what sets its capacitance?
+\item How do capacitors combine in series and in parallel?
+\end{itemize}
+\end{readfor}
+
+\subsection{Storing charge}
+A \term{capacitor} is two conductors separated by an insulator. Connect it to a battery and charge $+Q$ builds up on one conductor and $-Q$ on the other, with a voltage $V$ between them. It stores energy in the electric field between the plates. The ratio of charge to voltage is the \term{capacitance}:
+
+\begin{keybox}[Capacitance]
+\[ C = \frac{Q}{V} \qquad\qquad C_{\text{parallel plates}} = \kappa\,\frac{\varepsilon_0 A}{d} \qquad\qquad U = \tfrac12 CV^2 = \frac{Q^2}{2C} = \tfrac12 QV \]
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.84\linewidth}}
+$C$ & capacitance, in \term{farads} (1 F = 1 C/V), named for Faraday\\
+$A$ & area of each plate; $d$ = separation\\
+$\kappa$ & \term{dielectric constant} of the insulator between the plates (1 for vacuum, $\approx$1 for air, $\approx$80 for water)\\
+$U$ & energy stored
+\end{tabular}
+\end{keybox}
+
+\textbf{What the formulas say.}
+\begin{itemize}
+\item $C$ measures how much charge the capacitor holds per volt. It depends only on \textbf{geometry and material}, not on $Q$ or $V$.
+\item Bigger plates (more room for charge) $\Rightarrow$ bigger $C$. Closer plates (stronger attraction holds more charge) $\Rightarrow$ bigger $C$.
+\item Inserting a \term{dielectric} (an insulator such as glass, paper, or plastic) multiplies $C$ by $\kappa$. Its molecules polarize and partly cancel the field, so the same charge needs less voltage.
+\item One farad is huge. Real capacitors are microfarads ($\mu$F, $10^{-6}$) to picofarads (pF, $10^{-12}$).
+\item The energy has a $\tfrac12$ because the first charges move across zero voltage and the last across the full $V$; on average, $V/2$.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize]
+\draw[thick] (0,0) -- (1,0); \draw[very thick] (1,-0.45) -- (1,0.45); \draw[very thick] (1.3,-0.45) -- (1.3,0.45); \draw[thick] (1.3,0) -- (2.3,0);
+\node at (1.15,-0.8) {circuit symbol};
+\begin{scope}[xshift=4.5cm]
+\node at (1.2,1.5) {\textbf{series}: one path};
+\draw (0,0) -- (0.5,0); \draw[thick] (0.5,-0.35) -- (0.5,0.35); \draw[thick] (0.7,-0.35) -- (0.7,0.35);
+\draw (0.7,0) -- (1.6,0); \draw[thick] (1.6,-0.35) -- (1.6,0.35); \draw[thick] (1.8,-0.35) -- (1.8,0.35); \draw (1.8,0) -- (2.4,0);
+\node at (0.6,-0.6) {$C_1$}; \node at (1.7,-0.6) {$C_2$};
+\end{scope}
+\begin{scope}[xshift=9cm]
+\node at (1.2,1.5) {\textbf{parallel}: side by side};
+\draw (0,0) -- (0.4,0) -- (0.4,0.5) -- (1.1,0.5); \draw (0.4,0) -- (0.4,-0.5) -- (1.1,-0.5);
+\draw[thick] (1.1,0.25) -- (1.1,0.75); \draw[thick] (1.3,0.25) -- (1.3,0.75);
+\draw[thick] (1.1,-0.75) -- (1.1,-0.25); \draw[thick] (1.3,-0.75) -- (1.3,-0.25);
+\draw (1.3,0.5) -- (2,0.5) -- (2,-0.5) -- (1.3,-0.5); \draw (2,0) -- (2.4,0);
+\node at (1.2,0.95) {}; \node at (1.2,1.0) {}; \node[above] at (1.2,0.75) {$C_1$}; \node[below] at (1.2,-0.75) {$C_2$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\subsection{Combining capacitors}
+\begin{keybox}[Series and parallel]
+\[ \text{Parallel: } C_{\text{eq}} = C_1 + C_2 + \cdots \qquad\qquad \text{Series: } \frac{1}{C_{\text{eq}}} = \frac{1}{C_1} + \frac{1}{C_2} + \cdots \]
+\end{keybox}
+
+\textbf{Why.} In \textbf{parallel}, every capacitor has the same voltage and they all hold charge, so it is like one capacitor with bigger plates: capacitances add. In \textbf{series}, every capacitor carries the same charge and their voltages add, which is like one capacitor with a bigger gap: the total is \emph{smaller} than the smallest one. For two in series, $C_{\text{eq}} = C_1C_2/(C_1+C_2)$ (``product over sum'').
+
+These are the \textbf{opposite} of the rules for resistors (series resistors add). That swap is a favorite Science Bowl trap.
+
+\begin{exbox}
+\textbf{Problem.} A 2 $\mu$F and a 3 $\mu$F capacitor are connected (a) in parallel, (b) in series. Find $C_{\text{eq}}$. Then find the energy stored in a 10 $\mu$F capacitor charged to 100 V.
+
+\textbf{Solution.} (a) $2 + 3 = 5\ \mu$F. (b) $(2\cdot3)/(2+3) = 1.2\ \mu$F, less than either. Energy: $U = \tfrac12(10\times10^{-6})(100)^2 = 0.05$ J.
+
+\textbf{Problem 2.} A parallel-plate capacitor has plates of area 0.010 m$^2$ separated by 1.0 mm of air. Find $C$. What happens if the separation is halved and a dielectric with $\kappa = 3$ is inserted?
+
+\textbf{Solution.} $C = \varepsilon_0A/d = (8.85\times10^{-12})(0.010)/(0.0010) = 8.85\times10^{-11}$ F $\approx 89$ pF. Halving $d$ doubles $C$, and $\kappa = 3$ triples it: $6\times$ total, about 530 pF.
+\end{exbox}
+
+\begin{tipbox}
+\begin{itemize}
+\item The first capacitor was the \term{Leyden jar} (1745), a glass jar coated inside and out with metal foil. Franklin used Leyden jars in his electricity experiments.
+\item If a capacitor stays connected to a battery, $V$ stays fixed. If it is disconnected first, $Q$ stays fixed. Decide which is constant before using $U = \tfrac12CV^2$ or $U = Q^2/2C$.
+\item Uses: camera flashes (quick energy release), defibrillators, smoothing power supplies, touchscreens (your finger changes the capacitance).
+\end{itemize}
+\end{tipbox}
+
+\begin{recallbox}
+\begin{enumerate}[nosep]
+\item Define capacitance and its unit. What does it depend on, and what doesn't it depend on?
+\item Write the parallel-plate formula and explain why each variable has the effect it does.
+\item What does a dielectric do, and why?
+\item Give the series and parallel rules, and explain each in terms of plate area or gap.
+\item Write the three forms of the stored energy.
+\end{enumerate}
+\end{recallbox}
+
+\begin{quizbox}
+\q{The SI unit of capacitance is the:}
+\mc{Henry}{Farad}{Tesla}{Weber}
+\q{If the plate separation of a parallel-plate capacitor is doubled, its capacitance:}
+\mc{Doubles}{Halves}{Quadruples}{Is unchanged}
+\q{Three 6 $\mu$F capacitors are connected in series. What is the equivalent capacitance, in $\mu$F?}\sa
+\q{The voltage across a capacitor is doubled. The energy stored is multiplied by:}
+\mc{1/2}{2}{4}{8}
+\q{Inserting a dielectric with $\kappa = 4$ into a capacitor that stays connected to a battery:}
+\mc{Multiplies the capacitance by 4}{Divides the capacitance by 4}{Changes the voltage}{Has no effect}
+\q{What was the earliest form of capacitor, invented in the 1740s?}\sa\accept{Leyden jar; Leiden jar}
+\end{quizbox}
+
+\probpage{Problems 13--15: Capacitors}
+\begin{example}{Example 13 \textperiodcentered{} Calculation}
+A 2.0 $\mu$F and a 4.0 $\mu$F capacitor are in series, and that pair is in parallel with a 3.0 $\mu$F capacitor. The network is connected to 12 V. Find (a) the equivalent capacitance and (b) the charge on the 3.0 $\mu$F capacitor.
+\level{2}
+\hint{Series pair first (product over sum), then add the parallel one.}
+\hint{The 3.0 $\mu$F capacitor has the full 12 V across it.}
+\numans[(a) $C_{\text{eq}}$]{4.33}{$\mu$F}
+\numans[(b) charge]{36}{$\mu$C}
+\end{example}
+\vfill
+\begin{example}{Example 14 \textperiodcentered{} Calculation}
+A 10 $\mu$F parallel-plate capacitor is charged to 100 V and disconnected. Its plates are then pulled apart to twice their spacing. Find (a) the new voltage, (b) the new stored energy, and (c) the work done pulling the plates.
+\level{3}
+\hint{Disconnected means $Q$ stays fixed. Doubling $d$ halves $C$.}
+\hint{Use $U = Q^2/2C$. The work you do equals the increase in stored energy.}
+\numans[(a) new voltage]{200}{V}
+\numans[(b) new energy]{0.10}{J}
+\numans[(c) work done]{0.05}{J}
+\end{example}
+\vfill
+\begin{example}{Example 15 \textperiodcentered{} Calculation}
+Air breaks down at about $3.0\times10^6$ V/m. What is the energy density of the electric field at that strength?
+\level{3}
+\hint{Energy per volume in an electric field: $u = \tfrac12\varepsilon_0E^2$. (It follows from $U = \tfrac12CV^2$ with $C = \varepsilon_0A/d$ and $V = Ed$.)}
+\numans[energy density]{39.8}{J/m$^3$}
+\end{example}
+\vfill
+
+\solpage{Solutions 13--15}
+\begin{solbox}{Solution 13}
+(a) Series: $(2)(4)/(2+4) = 1.33\ \mu$F. Parallel with 3: $C_{\text{eq}} = 4.33\ \mu$F. (b) $Q = CV = (3.0)(12) = 36\ \mu$C.
+\ans{(a) 4.3 $\mu$F; (b) 36 $\mu$C}
+\end{solbox}
+\begin{solbox}{Solution 14}
+$Q = CV = 1.0\times10^{-3}$ C stays fixed. $C$ halves to 5 $\mu$F. (a) $V = Q/C = 200$ V. (b) $U = Q^2/2C = (10^{-6})/(10^{-5}) = 0.10$ J (was 0.05 J). (c) You did $0.10 - 0.05 = 0.05$ J of work against the plates' attraction.
+\ans{(a) 200 V; (b) 0.10 J; (c) 0.05 J}
+\end{solbox}
+\begin{solbox}{Solution 15}
+$u = \tfrac12(8.85\times10^{-12})(3.0\times10^6)^2 = 40$ J/m$^3$. Derivation: $U = \tfrac12CV^2 = \tfrac12\dfrac{\varepsilon_0A}{d}(Ed)^2 = \tfrac12\varepsilon_0E^2(Ad)$, and $Ad$ is the volume between the plates.
+\ans{about 40 J/m$^3$}
+\end{solbox}
+\vfill
+
+
+%==========================================================
+\section{Names and facts to know}
+
+\begin{tipbox}[Rapid-fire facts]
+\begin{itemize}
+\item \textbf{Benjamin Franklin}: named charges positive and negative; kite experiment (1752) showed lightning is electrical; invented the lightning rod.
+\item \textbf{Coulomb} (1785): torsion balance, inverse-square force. \textbf{Gauss}: flux law. \textbf{Faraday}: field lines, Faraday cage, the farad. \textbf{Volta}: first battery (voltaic pile, 1800); the volt.
+\item \textbf{J.\,J. Thomson} (1897): discovered the electron using cathode rays; measured its charge-to-mass ratio.
+\item \textbf{Millikan} (1909): oil-drop experiment measured $e$.
+\item \textbf{Van de Graaff generator}: builds up huge voltages on a metal dome using a moving belt; makes hair stand on end (like charges repel).
+\item \textbf{Units}: charge C; field N/C = V/m; potential V = J/C; capacitance F = C/V; $\varepsilon_0$ in C$^2$/(N$\cdot$m$^2$) or F/m.
+\item \textbf{Dielectric breakdown}: air stops insulating at about $3\times10^6$ V/m; that's when sparks and lightning happen.
+\end{itemize}
+\end{tipbox}
+
+\begin{recallbox}
+\begin{enumerate}[nosep]
+\item Match each person to their contribution: Franklin, Coulomb, Gauss, Faraday, Volta, Thomson, Millikan.
+\item Give the SI units of charge, field (two forms), potential, and capacitance.
+\end{enumerate}
+\end{recallbox}
+
+\newpage
+%==========================================================
+\section{Summary sheet}
+This page is your notes. Star or circle anything you missed in the questions; reread only those lines before the competition.
+
+\begin{summarybox}[Day 3 summary: Electrostatics]
+\small
+\textbf{Charge}
+\begin{itemize}[nosep]
+\item Like repel, opposite attract. Conserved. Quantized: $e = 1.60\times10^{-19}$ C (Millikan oil drop, 1909). Electrons move; protons don't.
+\item Conductors (metals), insulators (rubber, glass), semiconductors (Si). Charging: friction, conduction (same sign), induction (opposite sign, needs ground).
+\end{itemize}
+\textbf{Coulomb's law}
+\begin{itemize}[nosep]
+\item $F = kq_1q_2/r^2$; $k = 8.99\times10^9$ N$\cdot$m$^2$/C$^2 = 1/(4\pi\varepsilon_0)$; $\varepsilon_0 = 8.85\times10^{-12}$.
+\item $F \propto q_1q_2$, $\propto 1/r^2$. Equal and opposite forces. Electric/gravity (e--p) $\sim 10^{39}$. Superposition: vector sum.
+\end{itemize}
+\textbf{Field}
+\begin{itemize}[nosep]
+\item $E = F/q$; point charge $E = kQ/r^2$; $F = qE$. Units N/C = V/m. Points away from $+$, toward $-$; electrons pushed opposite to $E$.
+\item Lines: start $+$, end $-$; denser = stronger; never cross. Parallel plates: uniform field.
+\end{itemize}
+\textbf{Gauss \& conductors}
+\begin{itemize}[nosep]
+\item $\Phi_E = Q_{\text{enc}}/\varepsilon_0$; outside charges contribute nothing. One of Maxwell's equations.
+\item Sphere outside: like point charge. Inside hollow shell: $E = 0$. Sheet: $\sigma/2\varepsilon_0$. Between plates: $\sigma/\varepsilon_0$.
+\item Conductor in equilibrium: $E = 0$ inside; charge on outer surface; $E \perp$ surface; charge piles at sharp points; equipotential. Faraday cage.
+\end{itemize}
+\textbf{Potential}
+\begin{itemize}[nosep]
+\item $U = kq_1q_2/r$ (scalar, $1/r$). $V = U/q = kQ/r$. 1 V = 1 J/C. $\Delta U = q\Delta V$. Uniform: $E = \Delta V/d$.
+\item $E$ points high $\to$ low $V$; electrons go toward high $V$. Equipotentials $\perp$ field lines; no work along them. Midpoint of $\pm Q$: $V = 0$, $E \ne 0$.
+\end{itemize}
+\textbf{Capacitors}
+\begin{itemize}[nosep]
+\item $C = Q/V$ (farads). Parallel plate $C = \kappa\varepsilon_0A/d$. Dielectric multiplies $C$ by $\kappa$.
+\item $U = \frac12CV^2 = Q^2/2C = \frac12QV$. Connected to battery: $V$ fixed. Disconnected: $Q$ fixed.
+\item Parallel: add. Series: reciprocals add (product/sum for two). Opposite of resistors. Leyden jar = first capacitor.
+\end{itemize}
+\textbf{People}: Franklin (signs, kite, lightning rod), Coulomb (torsion balance), Gauss, Faraday (field lines, cage, farad), Volta (battery), Thomson (electron 1897), Millikan ($e$), Van de Graaff.
+\end{summarybox}
+
+\newpage
+%==========================================================
+\section{Final quiz}
+Mixed and timed: aim for 7 minutes. Short-answer questions need an exact term or number.
+
+\begin{quizbox}[Final quiz]
+\setcounter{qn}{0}
+\q{What is the SI unit of electric charge?}\sa\accept{coulombs; C}
+\q{Two charges are 2 m apart. To make the force between them 4 times larger, the distance should be changed to:}
+\mc{0.5 m}{1 m}{4 m}{8 m}
+\q{The field between two oppositely charged parallel plates is best described as:}
+\mc{Zero}{Uniform}{Strongest at the center}{Inversely proportional to distance from the positive plate}
+\q{A volt per meter is a unit of:}
+\mc{Potential}{Capacitance}{Electric field}{Charge}
+\q{Who discovered the electron in 1897?}\sa\accept{Thomson; JJ Thomson; J J Thomson; Joseph John Thomson}
+\q{Capacitors of 4 $\mu$F and 12 $\mu$F are connected in series. What is $C_{\text{eq}}$?}
+\mc{3 $\mu$F}{8 $\mu$F}{16 $\mu$F}{48 $\mu$F}
+\q{The electric field inside a closed, hollow metal box placed in an external field is:}
+\mc{Zero}{Equal to the external field}{Twice the external field}{Perpendicular to the walls}
+\q{A $+3$ nC charge moves through a potential difference of $-200$ V. What is its change in potential energy, in microjoules?}\sa
+\q{Which of the following is a scalar quantity?}
+\mc{Electric force}{Electric field}{Electric potential}{Electric dipole moment}
+\q{A positive test charge is released from rest near a fixed positive charge. As it moves away, its kinetic energy:}
+\mc{Decreases}{Stays constant}{Increases}{Oscillates}
+\q{What is the electric flux through a closed surface that encloses no net charge?}\sa\accept{0; zero; none}
+\q{A parallel-plate capacitor is disconnected from its battery, then its plates are pulled farther apart. Which stays constant?}
+\mc{Voltage}{Charge}{Capacitance}{Stored energy}
+\q{The electric force between an electron and a proton compared with their gravitational force is larger by a factor of about:}
+\mc{$10^{3}$}{$10^{12}$}{$10^{39}$}{$10^{80}$}
+\q{Charge on a conductor in electrostatic equilibrium is found:}
+\mc{Uniformly throughout its volume}{At its center}{On its outer surface}{Only at sharp points}
+\q{A capacitor holds 20 $\mu$C at 5 V. What is its capacitance, in microfarads?}\sa
+\end{quizbox}
+
+\newpage
+%==========================================================
+\section*{\color{accent}Answer key}
+
+\begin{multicols}{2}
+\small
+\textbf{\S1 Charge}
+\begin{enumerate}
+\item Y. $3.2\times10^{-18}/1.6\times10^{-19} = 20$.
+\item X. Opposite sign.
+\item Millikan's oil-drop experiment.
+\item Y. Copper.
+\end{enumerate}
+
+\textbf{\S2 Coulomb's law}
+\begin{enumerate}[resume*]
+\item Y. $1/3^2 = 1/9$.
+\item Y. $(2\cdot2)/2^2 = 1$, so $F$.
+\item Torsion balance.
+\item X. Newton's third law: equal forces.
+\item X. Permittivity of free space.
+\end{enumerate}
+
+\textbf{\S3 Field}
+\begin{enumerate}[resume*]
+\item W. N/C.
+\item X. $1/2^2$.
+\item X. West: electrons are pushed opposite to $E$.
+\item Y. Lines never cross.
+\item $1.6\times10^{-16}$ N ($eE$).
+\end{enumerate}
+
+\textbf{\S4 Gauss}
+\begin{enumerate}[resume*]
+\item W. Only enclosed charge: $+5-2 = +3\ \mu$C.
+\item W. Zero inside a conductor.
+\item X. Sharp points.
+\item X. Faraday cage.
+\item Maxwell's equations.
+\end{enumerate}
+
+\columnbreak
+\textbf{\S5 Potential}
+\begin{enumerate}[resume*]
+\item W. J/C.
+\item X. $V \propto 1/r$.
+\item 90 degrees.
+\item Y. Potentials cancel (scalar); fields add (both point toward $-Q$).
+\item 2 keV (charge $e$ through 2000 V).
+\item W. Electrons move toward higher potential.
+\end{enumerate}
+
+\textbf{\S6 Capacitors}
+\begin{enumerate}[resume*]
+\item X. Farad.
+\item X. $C \propto 1/d$.
+\item 2 $\mu$F ($1/C = 3/6$).
+\item Y. $U \propto V^2$.
+\item W. $C \to \kappa C$.
+\item Leyden jar.
+\end{enumerate}
+
+\textbf{Final quiz}
+\begin{enumerate}
+\item Coulomb.
+\item X. $F \propto 1/r^2$; halve $r$ for $4F$.
+\item X. Uniform.
+\item Y. Electric field.
+\item J.\,J. Thomson.
+\item W. $48/16 = 3\ \mu$F.
+\item W. Faraday cage.
+\item $-0.6\ \mu$J ($q\Delta V = 3\times10^{-9}\times(-200)$).
+\item Y. Potential.
+\item Y. Repulsion does positive work; $U$ turns into $K$.
+\item Zero.
+\item X. Isolated: $Q$ is fixed. ($C$ drops, so $V$ and $U$ rise.)
+\item Y. $\sim10^{39}$.
+\item Y. Outer surface.
+\item 4 $\mu$F ($20/5$).
+\end{enumerate}
+\end{multicols}
+
+\end{document}

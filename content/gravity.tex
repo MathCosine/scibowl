@@ -1,0 +1,695 @@
+\newcommand{\dayheader}{Gravitation \& Orbits}
+\input{sbstyle}
+\usetikzlibrary{positioning,shapes.geometric}
+
+% example, solbox, \probpage, \solpage and \ans now live in sbstyle.tex
+\newcommand{\Me}{M_{\oplus}}
+\renewcommand{\Re}{R_{\oplus}}
+
+\begin{document}
+
+\begin{tcolorbox}[colback=accent,colframe=accent,arc=2pt,left=10pt,top=8pt,bottom=8pt]
+\color{white}
+{\small PHYSICS \textperiodcentered{} MECHANICS \textperiodcentered{} AP PHYSICS C LEVEL}\\[2pt]
+{\LARGE\bfseries Gravitation \& Orbits}\\[3pt]
+{\small Newton's law of gravitation \textperiodcentered{} Gravitational field \& shell theorem \textperiodcentered{} Potential energy \& escape speed \textperiodcentered{} Circular orbits \textperiodcentered{} Kepler's laws \textperiodcentered{} Orbit types, tides \& Lagrange points}
+\end{tcolorbox}
+
+\textbf{How to use this handout.}
+\begin{enumerate}[nosep]
+\item Read each section's theory once, with the purple \textbf{Read to answer} questions in mind. Don't take notes.
+\item Do the \textbf{Close and recall} box out loud. Try to redo each derivation in your head.
+\item Turn to the \textbf{example page} and work every problem in the blank space.
+\item Flip to the \textbf{solutions page} and check. Star anything you missed.
+\item The \textbf{summary sheet} at the end is your notes.
+\end{enumerate}
+
+\textbf{Useful constants.}\\[2pt]
+\begin{tabular}{@{}ll@{\qquad}ll}
+$G$ & $6.67\times10^{-11}$ N$\cdot$m$^2$/kg$^2$ & Earth mass $\Me$ & $5.97\times10^{24}$ kg\\
+Earth radius $\Re$ & $6.37\times10^{6}$ m & $G\Me$ & $3.99\times10^{14}$ m$^3$/s$^2$\\
+Sun mass $M_\odot$ & $1.99\times10^{30}$ kg & 1 AU & $1.50\times10^{11}$ m\\
+Moon mass & $7.35\times10^{22}$ kg & Earth--Moon distance & $3.84\times10^{8}$ m\\
+\end{tabular}
+
+\textbf{Shortcut:} $G\Me = g\Re^2$. Many problems become easy if you replace $GM$ by $gR^2$.
+
+%==========================================================
+\section{Newton's law of gravitation}
+
+\begin{readfor}
+\begin{itemize}[nosep]
+\item What is the force between two masses, and how was $G$ measured?
+\item What is the gravitational field, and how does $g$ change with altitude and from planet to planet?
+\end{itemize}
+\end{readfor}
+
+\subsection{The universal law}
+In the \emph{Principia} (1687), Isaac Newton proposed that the force pulling an apple to the ground is the same force that keeps the Moon in orbit. Every pair of masses attracts:
+
+\begin{keybox}[Newton's law of universal gravitation]
+\[ F = \frac{Gm_1m_2}{r^2}, \qquad G = 6.67\times10^{-11}\ \text{N}\cdot\text{m}^2/\text{kg}^2 \]
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.84\linewidth}}
+$F$ & magnitude of the attractive force on \emph{each} mass (equal and opposite, Newton's 3rd law)\\
+$m_1, m_2$ & the two masses\\
+$r$ & distance between their \textbf{centers}\\
+$G$ & universal gravitational constant
+\end{tabular}
+\end{keybox}
+
+\textbf{What it says.} Gravity is always attractive, proportional to each mass, and falls off as the inverse square of distance (same form as Coulomb's law). It is extremely weak: two 1 kg masses 1 m apart pull on each other with $6.67\times10^{-11}$ N. It dominates astronomy only because planets and stars are enormous and, unlike charge, mass never cancels.
+
+\textbf{Measuring $G$.} \term{Henry Cavendish} (1798) measured the tiny attraction between lead spheres with a \term{torsion balance}. Once $G$ was known, $g = G\Me/\Re^2$ gave Earth's mass, so his experiment is called ``\textbf{weighing the Earth}.''
+
+\textbf{Moon test.} Newton checked his idea: the Moon is about $60\,\Re$ away, so gravity there should be $1/60^2 = 1/3600$ of $g$, i.e.\ $2.7\times10^{-3}$ m/s$^2$. That is exactly the centripetal acceleration of the Moon's orbit, $4\pi^2r/T^2$ with $T = 27.3$ days.
+
+\subsection{The gravitational field}
+Like the electric field, the \term{gravitational field} $\vec g$ is force per unit mass. Outside a spherical body of mass $M$:
+\[ g(r) = \frac{GM}{r^2}\quad(\text{pointing toward the center}). \]
+At Earth's surface, $g = G\Me/\Re^2 = 9.8$ m/s$^2$. At height $h$ above the surface, $r = \Re + h$:
+\[ g(h) = g_0\left(\frac{\Re}{\Re + h}\right)^2. \]
+At the ISS (400 km up), $g$ is still about 89\% of its surface value. Astronauts float because they are in free fall, not because gravity is gone.
+
+\textbf{Scaling between planets.} Since $g = GM/R^2$, and $M = \rho\cdot\frac43\pi R^3$, we also have $g = \frac43\pi G\rho R$. Use whichever form matches the information given.
+
+\subsection{The shell theorem}
+Newton proved (and invented much of calculus to do it) two results for a uniform spherical shell of mass:
+\begin{enumerate}
+\item \textbf{Outside} the shell, it attracts exactly as if all its mass were at the center.
+\item \textbf{Inside} the shell, its net gravitational force is \textbf{zero} everywhere.
+\end{enumerate}
+A solid sphere is a set of nested shells, so outside it acts like a point mass. \textbf{Inside} a uniform solid sphere at radius $r < R$, only the mass inside radius $r$ pulls on you:
+\[ M_{\text{enc}} = M\frac{r^3}{R^3} \quad\Rightarrow\quad g(r) = \frac{GM_{\text{enc}}}{r^2} = \frac{GM}{R^3}\,r . \]
+So $g$ grows \textbf{linearly} from zero at the center to $g_0$ at the surface, then falls as $1/r^2$ outside.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=9.5cm,height=5cm,axis lines=left,xmin=0,xmax=4.2,ymin=0,ymax=1.2,
+  xlabel={$r$},ylabel={$g(r)$},xtick={1},xticklabels={$R$},ytick={1},yticklabels={$g_0$},
+  every axis plot/.append style={thick}]
+\addplot[accent,domain=0:1] {x};
+\addplot[accent,domain=1:4.2,samples=60] {1/x^2};
+\draw[dashed,gray] (axis cs:1,0) -- (axis cs:1,1);
+\node[font=\footnotesize] at (axis cs:0.55,0.85) {$\propto r$};
+\node[font=\footnotesize] at (axis cs:2.4,0.35) {$\propto 1/r^2$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\textbf{Gravity tunnel.} Drill a straight tunnel through the center of a uniform Earth and drop a ball in. The force is $F = -m\frac{g_0}{\Re}\,x$, a spring-like restoring force, so the ball moves in \textbf{simple harmonic motion} with $\omega = \sqrt{g_0/\Re}$ and period $T = 2\pi\sqrt{\Re/g_0} \approx 84$ minutes, the same as the period of a circular orbit skimming the surface.
+
+\begin{recallbox}
+\begin{enumerate}[nosep]
+\item Write Newton's law of gravitation. Who measured $G$, how, and why is it called ``weighing the Earth''?
+\item Explain the Moon test with the factor $1/3600$.
+\item Write $g$ at height $h$, and $g$ in terms of density and radius.
+\item State both parts of the shell theorem. Derive $g(r)$ inside a uniform sphere and sketch $g$ vs.\ $r$.
+\item Why is motion through a tunnel through Earth simple harmonic, and what is its period?
+\end{enumerate}
+\end{recallbox}
+
+\probpage{Examples 1--2: Gravitational force and field}
+
+\begin{example}{Example 1 \textperiodcentered{} Calculation}
+At what height above Earth's surface is the gravitational field strength one quarter of its surface value? What is $g$ there?
+\level{2}
+\hint{$g \propto 1/r^2$ with $r$ measured from Earth's center. What $r$ makes $g$ one quarter as big?}
+\numans[height above surface]{6370}{km}
+\numans[$g$ there]{2.45}{m/s$^2$}
+\end{example}
+\vfill
+\begin{example}{Example 2 \textperiodcentered{} Multiple choice}
+Planet X has twice Earth's mass and twice Earth's radius. The surface gravity on Planet X is:
+\mc{$g/4$}{$g/2$}{$g$}{$2g$}
+\level{1}
+\hint{$g = GM/R^2$: take the ratio $g_X/g$.}
+\end{example}
+\vfill
+
+\probpage{Examples 3--4: Shell theorem}
+
+\begin{example}{Example 3 \textperiodcentered{} Calculation}
+Treat Earth as a uniform sphere. What is $g$ at the bottom of a mine shaft halfway to the center ($r = \Re/2$)? What is $g$ at height $h = \Re$ above the surface? Compare.
+\level{2}
+\hint{Inside a uniform sphere $g = g_0\,r/R$. Outside, $g = g_0 (R/r)^2$.}
+\numans[$g$ at $r = R/2$]{4.9}{m/s$^2$}
+\numans[$g$ at height $R$]{2.45}{m/s$^2$}
+\end{example}
+\vfill
+\begin{example}{Example 4 \textperiodcentered{} Calculation}
+A ball is dropped from rest into a frictionless tunnel through the center of a uniform Earth. How long does it take to reach the other side, and what is its speed at the center? ($g_0 = 9.8$ m/s$^2$, $\Re = 6.37\times10^6$ m)
+\level{3}
+\hint{Inside the tunnel $F = -m(g_0/R)x$: simple harmonic motion with $\omega = \sqrt{g_0/R}$.}
+\hint{Crossing is half a period. The speed at the center is the SHM maximum, $A\omega$ with $A = R$.}
+\numans[crossing time]{42.2}{min}
+\numans[speed at the center]{7.90}{km/s}
+\end{example}
+\vfill
+
+\solpage{Solutions 1--4}
+\begin{solbox}{Solution 1}
+$g \propto 1/r^2$, so $g$ is $1/4$ as large at twice the distance from the center: $r = 2\Re$, i.e.\ height $h = \Re = 6.37\times10^6$ m. There $g = 9.8/4 = 2.45$ m/s$^2$.
+\ans{$h = \Re \approx 6370$ km; $g = 2.45$ m/s$^2$}
+\end{solbox}
+\begin{solbox}{Solution 2}
+$g = GM/R^2 \Rightarrow g_X/g = 2/2^2 = 1/2$.
+\ans{X) $g/2$}
+\end{solbox}
+\begin{solbox}{Solution 3}
+Inside: $g(r) = g_0 r/\Re = g_0/2 = 4.9$ m/s$^2$. Outside at $r = 2\Re$: $g = g_0/4 = 2.45$ m/s$^2$. Going halfway \emph{down} loses half of $g$; going one radius \emph{up} loses three quarters.
+\ans{$4.9$ m/s$^2$ (inside) vs.\ $2.45$ m/s$^2$ (above)}
+\end{solbox}
+\begin{solbox}{Solution 4}
+Crossing is half a period of SHM: $t = \pi\sqrt{\Re/g_0} = \pi\sqrt{6.37\times10^6/9.8} = \pi(806\text{ s}) \approx 2530$ s $\approx 42$ min. Max speed in SHM is $A\omega$ with amplitude $A = \Re$ and $\omega = \sqrt{g_0/\Re}$: $v_{\max} = \sqrt{g_0\Re} = \sqrt{9.8\times6.37\times10^6} \approx 7.9$ km/s. (That's exactly the speed of a surface-skimming circular orbit.)
+\ans{about 42 min; 7.9 km/s at the center}
+\end{solbox}
+\vfill
+
+%==========================================================
+\newpage
+\section{Gravitational potential energy and escape speed}
+
+\begin{readfor}
+\begin{itemize}[nosep]
+\item Why is gravitational potential energy $-GMm/r$, and why is it negative?
+\item How does this reduce to $mgh$ near the surface?
+\item What is escape speed, and what does it depend on?
+\end{itemize}
+\end{readfor}
+
+\subsection{Deriving $U(r)$}
+Near the surface, $U = mgh$ works because $g$ is nearly constant. Over large distances $g$ changes, so we integrate. Choose $U = 0$ at $r = \infty$ (where masses no longer interact). Potential energy is minus the work done by the conservative force in bringing $m$ in from infinity:
+\[ U(r) = -\int_\infty^{r} \vec F\cdot d\vec r = -\int_\infty^{r}\left(-\frac{GMm}{r'^2}\right)dr' = \Big[-\frac{GMm}{r'}\Big]_\infty^{r} . \]
+
+\begin{keybox}[Gravitational potential energy and potential]
+\[ U(r) = -\frac{GMm}{r} \qquad\qquad V(r) = \frac{U}{m} = -\frac{GM}{r} \qquad\qquad F = -\frac{dU}{dr} \]
+Valid for $r \ge R$ (outside the body). $U = 0$ at infinity; it is negative everywhere else.
+\end{keybox}
+
+\textbf{What it says.}
+\begin{itemize}
+\item $U$ is \textbf{negative} because gravity is attractive: you have to \emph{add} energy to pull the masses apart to infinity, where $U = 0$. A bound system has negative energy.
+\item $U$ increases (gets less negative) as $r$ increases, just as $mgh$ increases with height.
+\item It falls off as $1/r$, not $1/r^2$. Differentiating gives back the force: $-dU/dr = -GMm/r^2$ (attractive).
+\item \textbf{Near the surface}, using $\frac{1}{\Re+h}\approx\frac{1}{\Re}\left(1 - \frac{h}{\Re}\right)$ for $h \ll \Re$:
+\[ \Delta U = -\frac{GMm}{\Re+h} + \frac{GMm}{\Re} \approx \frac{GMm}{\Re^2}\,h = mgh . \]
+\item For several masses, add $U$ for each pair (it's a scalar).
+\end{itemize}
+
+\subsection{Escape speed}
+The \term{escape speed} is the minimum launch speed for an object to reach infinity (ending with zero speed there). Conservation of energy from the surface to infinity:
+\[ \tfrac12 mv_{\text{esc}}^2 - \frac{GMm}{R} = 0 + 0 \]
+
+\begin{keybox}[Escape speed]
+\[ v_{\text{esc}} = \sqrt{\frac{2GM}{R}} = \sqrt{2gR} \]
+For Earth, $v_{\text{esc}} = 11.2$ km/s. For the Moon, 2.4 km/s; Jupiter, 60 km/s; the Sun's surface, 618 km/s.
+\end{keybox}
+
+\textbf{What it says.}
+\begin{itemize}
+\item Escape speed is \textbf{independent of the escaping object's mass} ($m$ cancels) and of the \textbf{launch direction} (ignoring the atmosphere and the ground being in the way), since energy is a scalar.
+\item Total mechanical energy $E = K + U$ tells you whether an object escapes: $E < 0$: bound (it comes back); $E = 0$: just escapes; $E > 0$: escapes with speed to spare.
+\item Atmospheres: light gas molecules (H$_2$, He) at high temperature move fast enough that a significant fraction exceed the escape speed of small planets. That's why the Moon has no atmosphere and Earth has lost its primordial hydrogen.
+\item Set $v_{\text{esc}} = c$ and solve for $R$: $R = 2GM/c^2$, the Schwarzschild radius of a black hole (Newton's argument gives the right answer by luck; the real derivation uses general relativity).
+\end{itemize}
+
+\begin{recallbox}
+\begin{enumerate}[nosep]
+\item Derive $U = -GMm/r$ from the force by integration. Where is $U = 0$?
+\item Why is $U$ negative? Show that it reduces to $mgh$ near the surface.
+\item Derive the escape speed. What doesn't it depend on? Give Earth's value.
+\item How does the sign of $E$ tell you whether an object escapes?
+\end{enumerate}
+\end{recallbox}
+
+\probpage{Examples 5--7: Potential energy and escape}
+
+\begin{example}{Example 5 \textperiodcentered{} Calculation}
+Mars has mass $6.42\times10^{23}$ kg and radius $3.39\times10^6$ m. Find its escape speed.
+\level{1}
+\hint{$v_{\text{esc}} = \sqrt{2GM/R}$.}
+\numans[escape speed]{5.03}{km/s}
+\end{example}
+\vfill
+\begin{example}{Example 6 \textperiodcentered{} Calculation}
+A 1000 kg probe is released from rest at a height $h = \Re$ above Earth's surface. Ignoring air resistance, how fast is it moving when it hits the surface? Compare with the answer from $v = \sqrt{2gh}$.
+\level{3}
+\hint{Use energy conservation with $U = -GMm/r$, from $r = 2R$ down to $r = R$. Replace $GM$ with $gR^2$.}
+\numans[impact speed]{7.90}{km/s}
+\end{example}
+\vfill
+\begin{example}{Example 7 \textperiodcentered{} Calculation}
+A projectile is launched straight up from Earth's surface at $v_0 = \frac12 v_{\text{esc}}$. Find its maximum distance from Earth's center, in terms of $\Re$.
+\level{3}
+\hint{Write $\tfrac12 m v_0^2 - GMm/R = -GMm/r_{\max}$ with $v_0^2 = \tfrac14 \cdot 2GM/R$.}
+\numans[$r_{\max}$ in units of $R_\oplus$]{1.3333}{$R_\oplus$}
+\end{example}
+\vfill
+
+\solpage{Solutions 5--7}
+\begin{solbox}{Solution 5}
+$v = \sqrt{2GM/R} = \sqrt{2(6.67\times10^{-11})(6.42\times10^{23})/(3.39\times10^{6})} = \sqrt{2.53\times10^7} \approx 5.0\times10^3$ m/s.
+\ans{5.0 km/s}
+\end{solbox}
+\begin{solbox}{Solution 6}
+Energy: $-\frac{GMm}{2\Re} = \frac12mv^2 - \frac{GMm}{\Re} \Rightarrow v^2 = \frac{GM}{\Re} = g\Re$. So $v = \sqrt{9.8\times6.37\times10^6} = 7.9$ km/s. The constant-$g$ formula gives $\sqrt{2g\Re} = 11.2$ km/s, too high, because $g$ is weaker up high. (The mass, 1000 kg, cancels.)
+\ans{7.9 km/s (vs.\ an incorrect 11.2 km/s)}
+\end{solbox}
+\begin{solbox}{Solution 7}
+$\tfrac12 m\left(\tfrac14\cdot\frac{2GM}{\Re}\right) - \frac{GMm}{\Re} = -\frac{GMm}{r_{\max}}$. The left side is $\frac{GMm}{4\Re} - \frac{GMm}{\Re} = -\frac{3GMm}{4\Re}$, so $r_{\max} = \frac43\Re$. (Half the escape speed gives only a quarter of the needed kinetic energy, so it rises just $\Re/3$.)
+\ans{$r_{\max} = \frac43\Re$ (height $\Re/3$)}
+\end{solbox}
+\vfill
+
+%==========================================================
+\newpage
+\section{Circular orbits}
+
+\begin{readfor}
+\begin{itemize}[nosep]
+\item What sets the speed and period of a circular orbit?
+\item How are kinetic, potential, and total energy related in orbit?
+\item Why does a satellite speed up when atmospheric drag removes energy?
+\end{itemize}
+\end{readfor}
+
+\subsection{Speed and period}
+A satellite in a circular orbit is in free fall: it falls toward Earth, but moves sideways fast enough that the ground curves away beneath it (Newton's cannonball thought experiment). Gravity supplies exactly the centripetal force:
+\[ \frac{GMm}{r^2} = \frac{mv^2}{r} . \]
+
+\begin{keybox}[Circular orbit]
+\[ v = \sqrt{\frac{GM}{r}} \qquad\qquad T = \frac{2\pi r}{v} = 2\pi\sqrt{\frac{r^3}{GM}} \qquad\qquad T^2 = \frac{4\pi^2}{GM}\,r^3 \]
+$r$ is measured from the \textbf{center} of the planet: $r = R + h$.
+\end{keybox}
+
+\textbf{What it says.}
+\begin{itemize}
+\item Orbital speed and period \textbf{don't depend on the satellite's mass}. A wrench and the ISS share the same orbit.
+\item \textbf{Higher orbits are slower} ($v \propto r^{-1/2}$) and have \textbf{longer periods} ($T \propto r^{3/2}$, Kepler's third law).
+\item For a surface-skimming orbit ($r = \Re$): $v = \sqrt{g\Re} = 7.9$ km/s, $T \approx 84$ min. Low Earth orbit (ISS, 400 km): about 7.7 km/s, 92 min.
+\item Note $v_{\text{esc}} = \sqrt2\, v_{\text{circ}}$ at the same radius.
+\end{itemize}
+
+\textbf{Geosynchronous orbit.} A satellite with $T$ equal to one sidereal day (23 h 56 min = 86{,}164 s) stays over the same longitude. If it is also over the equator moving eastward, it hovers over one spot: \term{geostationary} (used for TV and weather satellites). Its radius is about 42{,}200 km, i.e.\ \textbf{35{,}800 km above the surface}, about $6.6\,\Re$ from Earth's center.
+
+\subsection{Energy in a circular orbit}
+From $mv^2 = GMm/r$:
+\begin{keybox}[Orbital energies]
+\[ K = \frac{GMm}{2r} \qquad\qquad U = -\frac{GMm}{r} \qquad\qquad E = K + U = -\frac{GMm}{2r} \]
+\[ \text{so} \qquad K = -E, \qquad U = 2E, \qquad K = -\tfrac12 U \]
+\end{keybox}
+
+\textbf{What it says.} (This is a special case of the \term{virial theorem}.)
+\begin{itemize}
+\item Total energy is negative (bound) and \textbf{increases} (toward 0) for larger orbits. Moving to a higher orbit requires adding energy: $\Delta E = \frac{GMm}{2}\left(\frac{1}{r_1} - \frac{1}{r_2}\right)$.
+\item \textbf{The drag paradox}: atmospheric drag removes energy, so $E$ becomes more negative and $r$ decreases. But $K = -E$ \emph{increases}: the satellite speeds up as it spirals in. Gravity does more positive work than drag does negative work; $U$ drops by twice as much as $K$ rises.
+\item Similarly, to catch up with a satellite ahead of you in the same orbit, you briefly fire \emph{backward}, dropping into a lower, faster orbit.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=9.5cm,height=5.6cm,axis lines=middle,xmin=0,xmax=5.2,ymin=-2.2,ymax=1.2,
+  xlabel={$r$},xtick=\empty,ytick=\empty,legend style={font=\footnotesize,draw=none,at={(0.98,0.05)},anchor=south east},
+  every axis plot/.append style={thick},samples=80,domain=0.5:5]
+\addplot[red!70!black] {0.5/x};
+\addplot[blue!70!black] {-1/x};
+\addplot[black,dashed] {-0.5/x};
+\legend{$K = GMm/2r$, $U = -GMm/r$, $E = -GMm/2r$}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\begin{recallbox}
+\begin{enumerate}[nosep]
+\item Derive $v$ and $T$ for a circular orbit. What don't they depend on?
+\item Give the speed and period for a surface-skimming orbit and the altitude of geostationary orbit.
+\item Derive $K$, $U$, and $E$ for a circular orbit and the relations between them.
+\item Explain the drag paradox in terms of energy.
+\end{enumerate}
+\end{recallbox}
+
+\probpage{Examples 8--9: Circular orbits}
+
+\begin{example}{Example 8 \textperiodcentered{} Calculation}
+The ISS orbits 400 km above Earth's surface. Find its orbital speed and period. ($G\Me = 3.99\times10^{14}$ m$^3$/s$^2$, $\Re = 6.37\times10^6$ m)
+\level{2}
+\hint{$r = R_\oplus + h$. Then $v = \sqrt{GM/r}$ and $T = 2\pi r/v$.}
+\numans[orbital speed]{7.68}{km/s}
+\numans[period]{92.3}{min}
+\end{example}
+\vfill
+\begin{example}{Example 9 \textperiodcentered{} Calculation}
+Find the radius and altitude of a geosynchronous orbit ($T = 86{,}164$ s).
+\level{2}
+\hint{Solve Kepler's third law for $r$: $r^3 = GMT^2/4\pi^2$.}
+\numans[orbital radius]{42200}{km}
+\numans[altitude]{35800}{km}
+\end{example}
+\vfill
+
+\probpage{Examples 10--11: Orbital energy}
+
+\begin{example}{Example 10 \textperiodcentered{} Calculation}
+How much energy is needed to move a 1000 kg satellite from a circular orbit of radius $2\Re$ to one of radius $3\Re$? Express in terms of $G\Me m/\Re$, then numerically.
+\level{3}
+\hint{$E = -GMm/2r$ for a circular orbit. The energy needed is $E_2 - E_1$.}
+\numans[energy needed]{5.22e9}{J}
+\end{example}
+\vfill
+\begin{example}{Example 11 \textperiodcentered{} Multiple choice}
+A satellite in a low circular orbit experiences slight atmospheric drag. Over many orbits, its speed:
+\mc{Decreases}{Stays the same}{Increases}{Drops to zero}
+\level{1}
+\hint{For a circular orbit $K = -E$. What does drag do to $E$?}
+\end{example}
+\vfill
+
+\solpage{Solutions 8--11}
+\begin{solbox}{Solution 8}
+$r = 6.37\times10^6 + 4.0\times10^5 = 6.77\times10^6$ m. $v = \sqrt{3.99\times10^{14}/6.77\times10^6} = \sqrt{5.89\times10^7} = 7.67\times10^3$ m/s. $T = 2\pi r/v = 2\pi(6.77\times10^6)/7670 = 5.55\times10^3$ s $\approx 92$ min.
+\ans{7.7 km/s; 92 min}
+\end{solbox}
+\begin{solbox}{Solution 9}
+$r^3 = \dfrac{GMT^2}{4\pi^2} = \dfrac{(3.99\times10^{14})(86{,}164)^2}{39.5} = 7.50\times10^{22}$ m$^3$, so $r = 4.22\times10^7$ m $= 42{,}200$ km. Altitude $= 42{,}200 - 6{,}370 \approx 35{,}800$ km.
+\ans{$r = 42{,}200$ km; altitude 35,800 km}
+\end{solbox}
+\begin{solbox}{Solution 10}
+$\Delta E = \frac{G\Me m}{2}\left(\frac{1}{2\Re} - \frac{1}{3\Re}\right) = \frac{G\Me m}{12\Re}$. With $G\Me m/\Re = (3.99\times10^{14})(1000)/(6.37\times10^6) = 6.26\times10^{10}$ J: $\Delta E = 5.2\times10^9$ J.
+\ans{$G\Me m/(12\Re) \approx 5.2\times10^9$ J}
+\end{solbox}
+\begin{solbox}{Solution 11}
+Drag lowers $E$, so the orbit shrinks; $K = -E$ grows.
+\ans{Y) Increases}
+\end{solbox}
+\vfill
+
+%==========================================================
+\newpage
+\section{Kepler's laws}
+
+\begin{readfor}
+\begin{itemize}[nosep]
+\item What are Kepler's three laws, and what physics lies behind each?
+\item How do you find speeds at perihelion and aphelion, and the energy of an elliptical orbit?
+\item How can orbits be used to measure the mass of a planet or star?
+\end{itemize}
+\end{readfor}
+
+\textbf{History.} \term{Tycho Brahe} made the most precise naked-eye planetary observations ever. His assistant \term{Johannes Kepler} spent years fitting them and published three empirical laws (1609, 1619). Seventy years later Newton showed all three follow from $F = GMm/r^2$.
+
+\subsection{First law: ellipses}
+\textbf{Every planet moves in an ellipse with the Sun at one focus.}
+
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize]
+\fill[yellow!45] (-2.4,0) -- (-4,0) arc (180:140:4 and 2.4) -- cycle;
+\fill[yellow!45] (-2.4,0) -- (3.987,0.192) arc (2.75:-2.75:4 and 2.4) -- cycle;
+\draw[thick,accent] (0,0) ellipse (4 and 2.4);
+\fill[orange] (-2.4,0) circle (4pt); \node[below=4pt] at (-2.4,0) {Sun (focus)};
+\draw (2.4,0) circle (2pt) node[below=3pt]{empty focus};
+\fill (0,0) circle (1pt);
+\draw[dashed] (-4,0) -- (4,0);
+\draw[{Stealth}-{Stealth}] (0,0.15) -- (4,0.15) node[midway,above]{$a$};
+\draw[{Stealth}-{Stealth}] (0.15,0) -- (0.15,2.4) node[midway,right]{$b$};
+\draw[{Stealth}-{Stealth}] (-2.4,-1.0) -- (0,-1.0) node[midway,below]{$c = ae$};
+\fill[blue] (-4,0) circle (2.5pt) node[left]{perihelion};
+\fill[blue] (4,0) circle (2.5pt) node[right]{aphelion};
+\node[left,align=right] at (-3.6,1.6) {fast near perihelion:\\short, wide sweep};
+\node[right,align=left] at (3.6,1.6) {slow near aphelion:\\long, thin sweep};
+\end{tikzpicture}
+\end{center}
+
+\begin{itemize}
+\item $a$ = \term{semi-major axis} (half the longest diameter); this is the ``average'' orbital radius. $b$ = semi-minor axis.
+\item \term{Eccentricity} $e = c/a$, where $c$ is the center-to-focus distance. $e = 0$ is a circle; $e \to 1$ is very elongated. Earth: $e = 0.017$ (nearly circular). Halley's Comet: $e = 0.97$.
+\item Closest point to the Sun: \term{perihelion}, $r_p = a(1-e)$. Farthest: \term{aphelion}, $r_a = a(1+e)$. So $r_p + r_a = 2a$. (Around Earth: \term{perigee}, \term{apogee}.)
+\end{itemize}
+
+\subsection{Second law: equal areas}
+\textbf{A line from the Sun to a planet sweeps out equal areas in equal times.} The shaded regions above take equal time: the planet moves fastest at perihelion and slowest at aphelion.
+
+\textbf{Why.} Gravity points straight toward the Sun, so it exerts no torque about the Sun, and the planet's \textbf{angular momentum $L = mrv_\perp$ is conserved}. In time $dt$ the planet sweeps a thin triangle of area $dA = \frac12 r\,(v_\perp dt)$, so
+\[ \frac{dA}{dt} = \frac{1}{2}rv_\perp = \frac{L}{2m} = \text{constant}. \]
+At perihelion and aphelion the velocity is perpendicular to $r$, giving the most useful form:
+
+\begin{keybox}[Kepler's second law in practice]
+\[ r_p v_p = r_a v_a \qquad\Rightarrow\qquad \frac{v_p}{v_a} = \frac{r_a}{r_p} = \frac{1+e}{1-e} \]
+\end{keybox}
+
+\subsection{Third law: the harmonic law}
+\textbf{The square of the period is proportional to the cube of the semi-major axis.} For circular orbits we already derived it; Newton showed it holds for ellipses with $r$ replaced by $a$:
+
+\begin{keybox}[Kepler's third law]
+\[ T^2 = \frac{4\pi^2}{GM}\,a^3 \qquad\qquad \text{(two comparable bodies: } T^2 = \frac{4\pi^2}{G(M+m)}\,a^3) \]
+\textbf{Solar system units}: with $T$ in years and $a$ in AU, $T^2 = a^3$ for anything orbiting the Sun.
+\end{keybox}
+
+\textbf{What it says.} The ratio $T^2/a^3$ is the same for every object orbiting the same central body, and depends only on that body's mass. This is the main way astronomers \textbf{weigh} things: measure a moon's period and orbital radius, and you get the planet's mass. The same method gives the Sun's mass from Earth's orbit, the masses of binary stars, and the 4-million-solar-mass black hole at the Milky Way's center (from stars orbiting it).
+
+\subsection{Energy of an elliptical orbit}
+For an ellipse, the total energy depends only on $a$:
+\begin{keybox}[Elliptical orbits]
+\[ E = -\frac{GMm}{2a} \qquad\qquad \text{vis-viva equation: } v^2 = GM\left(\frac{2}{r} - \frac{1}{a}\right) \]
+\end{keybox}
+The \term{vis-viva equation} comes from $E = \frac12mv^2 - \frac{GMm}{r} = -\frac{GMm}{2a}$. It gives the speed at any point. Check: for a circle ($r = a$) it gives $v^2 = GM/r$; for escape ($a \to \infty$) it gives $v^2 = 2GM/r$.
+
+\begin{recallbox}
+\begin{enumerate}[nosep]
+\item State Kepler's three laws. Who supplied the data?
+\item Define $a$, $e$, $r_p$, $r_a$. Express $r_p$ and $r_a$ in terms of $a$ and $e$.
+\item Derive the second law from angular momentum conservation. Why is there no torque?
+\item Write the third law in SI and in AU--year form. How is it used to find masses?
+\item Write the energy of an elliptical orbit and the vis-viva equation; check both limits.
+\end{enumerate}
+\end{recallbox}
+
+\probpage{Examples 12--13: Kepler's laws}
+
+\begin{example}{Example 12 \textperiodcentered{} Short answer}
+An asteroid orbits the Sun with a semi-major axis of 4.0 AU. What is its orbital period in years?
+\level{1}
+\hint{In years and AU, $T^2 = a^3$ for anything orbiting the Sun.}
+\numans[period]{8}{years}
+\end{example}
+\vfill
+\begin{example}{Example 13 \textperiodcentered{} Calculation}
+A comet's orbit has eccentricity $e = 0.50$. What is the ratio of its speed at perihelion to its speed at aphelion?
+\level{2}
+\hint{Angular momentum: $r_p v_p = r_a v_a$, and $r_a/r_p = (1+e)/(1-e)$.}
+\numans[$v_p/v_a$]{3}{}
+\end{example}
+\vfill
+
+\probpage{Examples 14--15: Kepler's laws}
+
+\begin{example}{Example 14 \textperiodcentered{} Calculation}
+Jupiter's moon Io orbits at $a = 4.22\times10^8$ m with a period of 1.77 days. Find the mass of Jupiter.
+\level{2}
+\hint{$M = 4\pi^2 a^3/(GT^2)$. Convert days to seconds first.}
+\numans[mass of Jupiter]{1.9e27}{kg}
+\end{example}
+\vfill
+\begin{example}{Example 15 \textperiodcentered{} Calculation}
+A comet orbits the Sun with semi-major axis $a = 2.0$ AU and perihelion $r_p = 1.0$ AU. Using vis-viva, find its speed at perihelion. (Earth's orbital speed at 1 AU is 29.8 km/s, so $\sqrt{GM_\odot/1\text{ AU}} = 29.8$ km/s.)
+\level{3}
+\hint{Vis-viva: $v^2 = GM(2/r - 1/a)$. Work in units where $GM_\odot/(1\text{ AU}) = (29.8\text{ km/s})^2$.}
+\numans[perihelion speed]{36.5}{km/s}
+\end{example}
+\vfill
+
+\solpage{Solutions 12--15}
+\begin{solbox}{Solution 12}
+$T^2 = a^3 = 4^3 = 64 \Rightarrow T = 8.0$ years.
+\ans{8 years}
+\end{solbox}
+\begin{solbox}{Solution 13}
+$v_p/v_a = r_a/r_p = (1+e)/(1-e) = 1.5/0.5 = 3$.
+\ans{3 : 1}
+\end{solbox}
+\begin{solbox}{Solution 14}
+$T = 1.77\times86{,}400 = 1.53\times10^5$ s.
+$M = \dfrac{4\pi^2a^3}{GT^2} = \dfrac{39.5\times(4.22\times10^8)^3}{(6.67\times10^{-11})(1.53\times10^5)^2} = \dfrac{39.5\times7.52\times10^{25}}{1.56} \approx 1.9\times10^{27}$ kg, about 318 Earth masses.
+\ans{$1.9\times10^{27}$ kg}
+\end{solbox}
+\begin{solbox}{Solution 15}
+$v_p^2 = GM\left(\frac{2}{1} - \frac{1}{2}\right)\frac{1}{\text{AU}} = 1.5\,\frac{GM}{\text{AU}}$, so $v_p = \sqrt{1.5}\times29.8 = 36.5$ km/s. (Check: aphelion is $r_a = 2a - r_p = 3$ AU; $v_a = v_p r_p/r_a = 12.2$ km/s.)
+\ans{36.5 km/s}
+\end{solbox}
+\vfill
+
+%==========================================================
+\newpage
+\section{Orbit types, maneuvers, tides, and Lagrange points}
+
+\begin{readfor}
+\begin{itemize}[nosep]
+\item How does total energy decide the shape of an orbit?
+\item How does a Hohmann transfer work?
+\item What causes tides, and what are Lagrange points?
+\end{itemize}
+\end{readfor}
+
+\subsection{Orbit shape from energy}
+Every orbit under an inverse-square force is a \term{conic section}. The total energy picks which one:
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{llll}
+\toprule
+Energy & Speed at distance $r$ & Shape & Eccentricity\\
+\midrule
+$E = -GMm/2r$ & $v = \sqrt{GM/r}$ & circle & $e = 0$\\
+$E < 0$ & $v < \sqrt{2GM/r}$ & ellipse (bound) & $0 < e < 1$\\
+$E = 0$ & $v = \sqrt{2GM/r}$ & parabola (just escapes) & $e = 1$\\
+$E > 0$ & $v > \sqrt{2GM/r}$ & hyperbola (escapes) & $e > 1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Interstellar visitors like \textbf{`Oumuamua} (2017) follow hyperbolic paths past the Sun.
+
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,scale=0.8]
+\fill[orange] (0,0) circle (4pt);
+\draw[thick,accent] (0,0) circle (1.2);
+\draw[thick,violet] (1.36,0) ellipse (2.1 and 1.6);
+\draw[thick,red!70!black,domain=-2.7:2.7,samples=60] plot ({-0.6+0.4167*\x*\x},{\x});
+\draw[thick,green!50!black,domain=-1.75:1.75,samples=60] plot ({-1+0.4*cosh(\x)},{0.917*sinh(\x)});
+\node[accent] (cl) at (-2.3,1.0) {circle}; \draw[accent,thin] (cl.east) -- (-1.0,0.65);
+\node[violet] at (4.0,1.2) {ellipse};
+\node[red!70!black] at (3.3,2.9) {parabola};
+\node[green!50!black] at (-0.6,-2.6) {hyperbola};
+\end{tikzpicture}
+\end{center}
+
+\subsection{Changing orbits: the Hohmann transfer}
+To move between two circular orbits of radii $r_1 < r_2$ using the least fuel, use an ellipse that touches both, the \term{Hohmann transfer orbit}, with $a = (r_1 + r_2)/2$:
+\begin{enumerate}
+\item At $r_1$, fire forward to speed up from $v_{\text{circ},1}$ to the transfer orbit's perigee speed.
+\item Coast half an ellipse (time $= T_{\text{transfer}}/2$) to $r_2$.
+\item At $r_2$, fire forward again to speed up to $v_{\text{circ},2}$ (the transfer orbit's apogee speed is too slow for a circle there).
+\end{enumerate}
+Both burns are forward, yet the final speed $v_{\text{circ},2}$ is \emph{less} than the starting speed: the satellite slows down while climbing.
+
+\subsection{Tides}
+Tides come from the \emph{difference} in the Moon's pull across Earth. The near side is pulled harder than Earth's center, and the center harder than the far side, so Earth is stretched into \textbf{two bulges}, one facing the Moon and one opposite. As Earth rotates through them, most coasts get \textbf{two high tides per day} (about every 12 h 25 min).
+\begin{itemize}
+\item The tidal (stretching) force goes as $\dfrac{2GMm\,\Re}{d^3}$, i.e.\ as $1/d^3$, not $1/d^2$. So although the Sun pulls on Earth about 180 times harder than the Moon, the Moon's tidal effect is about \textbf{2.2 times larger} because it is so much closer.
+\item \term{Spring tides} (largest range): Sun and Moon aligned, at \textbf{new and full moon}. \term{Neap tides} (smallest range): Sun and Moon at $90^\circ$, at \textbf{first and third quarter}.
+\item Tidal friction is slowing Earth's rotation (days lengthen by about 2 ms per century), and by conservation of angular momentum the Moon is receding about 3.8 cm per year. Tidal forces have already locked the Moon's rotation so the same side always faces Earth (\term{tidal locking}).
+\item A moon or comet closer than the \term{Roche limit} is torn apart by tidal forces; Saturn's rings lie mostly inside its Roche limit.
+\end{itemize}
+
+\subsection{Lagrange points}
+In a system like Sun--Earth, there are five points where a small object can stay fixed relative to both bodies (gravity plus the centripetal requirement of co-rotation balance).
+\begin{itemize}
+\item \textbf{L1}: between the two bodies (solar observatories such as SOHO watch the Sun from Sun--Earth L1).
+\item \textbf{L2}: beyond the smaller body, on the far side (\textbf{James Webb Space Telescope}, 1.5 million km from Earth).
+\item \textbf{L3}: on the opposite side of the larger body.
+\item \textbf{L4, L5}: $60^\circ$ ahead of and behind the smaller body, forming equilateral triangles. Only these two are \textbf{stable}; Jupiter's \term{Trojan asteroids} collect there.
+\end{itemize}
+
+\begin{recallbox}
+\begin{enumerate}[nosep]
+\item Match $E < 0$, $E = 0$, $E > 0$ to orbit shapes and eccentricities.
+\item Describe the two burns of a Hohmann transfer. Why does the satellite end up slower?
+\item Why are there two tidal bulges? Why does the Moon beat the Sun for tides?
+\item When do spring and neap tides happen?
+\item Name the five Lagrange points, which are stable, and a spacecraft at L2.
+\end{enumerate}
+\end{recallbox}
+
+\probpage{Examples 16--18: Orbit types, tides, and transfers}
+
+\begin{example}{Example 16 \textperiodcentered{} Short answer}
+A spacecraft is in a circular orbit. By what factor must its speed be increased (in the same direction) for it to escape?
+\level{1}
+\hint{Compare $\sqrt{2GM/r}$ with $\sqrt{GM/r}$.}
+\numans[speed factor]{1.414}{}
+\end{example}
+\vfill
+\begin{example}{Example 17 \textperiodcentered{} Multiple choice}
+Spring tides occur when the Moon's phase is:
+\mc{First quarter or third quarter}{New moon or full moon}{Waxing gibbous only}{Waning crescent only}
+\level{1}
+\hint{Tides are largest when the Sun's and Moon's bulges line up.}
+\end{example}
+\vfill
+\begin{example}{Example 18 \textperiodcentered{} Calculation}
+A Hohmann transfer takes a spacecraft from Earth's orbit (1.0 AU) to Mars's orbit (1.52 AU). How long does the transfer take, in months?
+\level{2}
+\hint{The transfer ellipse has $a = (r_1 + r_2)/2$. The trip is half its period, $T = a^{3/2}$ (years, AU).}
+\numans[transfer time]{8.5}{months}
+\end{example}
+\vfill
+
+\solpage{Solutions 16--18}
+\begin{solbox}{Solution 16}
+$v_{\text{esc}}/v_{\text{circ}} = \sqrt{2GM/r}/\sqrt{GM/r} = \sqrt2 \approx 1.41$, a 41\% increase.
+\ans{$\sqrt2$}
+\end{solbox}
+\begin{solbox}{Solution 17}
+Aligned Sun and Moon add their tidal bulges: new and full moon.
+\ans{X) New moon or full moon}
+\end{solbox}
+\begin{solbox}{Solution 18}
+Transfer ellipse: $a = (1.0 + 1.52)/2 = 1.26$ AU. Period: $T = a^{3/2} = 1.26^{1.5} = 1.41$ yr. The trip is half the ellipse: $0.71$ yr $\approx 8.5$ months. (Real Mars missions take about 7--9 months.)
+\ans{about 8.5 months}
+\end{solbox}
+\vfill
+
+%==========================================================
+\newpage
+\section{Names and facts to know}
+
+\begin{tipbox}[Rapid-fire facts]
+\begin{itemize}
+\item \textbf{Copernicus} (1543): heliocentric model. \textbf{Tycho Brahe}: precise observations. \textbf{Kepler}: three laws (1609, 1619). \textbf{Galileo}: moons of Jupiter (Galilean moons: Io, Europa, Ganymede, Callisto). \textbf{Newton}: \emph{Principia} (1687). \textbf{Cavendish} (1798): measured $G$.
+\item \textbf{Neptune} was discovered in 1846 by prediction: \textbf{Le Verrier} (and Adams) computed its position from irregularities in Uranus's orbit; \textbf{Galle} found it.
+\item \textbf{Mercury's perihelion precession} (an extra 43 arcseconds per century) could not be explained by Newtonian gravity; \textbf{Einstein's general relativity} (1915) explained it exactly.
+\item \textbf{Halley's Comet}: period about 76 years; Edmond Halley used Newton's laws to predict its 1758 return. Last visit 1986, next 2061.
+\item \textbf{Sputnik 1} (1957): first artificial satellite. Geostationary orbit concept popularized by \textbf{Arthur C. Clarke}.
+\item Equivalence principle: gravitational and inertial mass are equal, so all objects fall at the same rate (Galileo; tested to high precision by E\"otv\"os).
+\end{itemize}
+\end{tipbox}
+
+%==========================================================
+\newpage
+\section{Summary sheet}
+This page is your notes. Star or circle anything you missed; reread only those lines before the competition.
+
+\begin{summarybox}[Gravitation \& orbits summary]
+\small
+\textbf{Force \& field}
+\begin{itemize}[nosep]
+\item $F = Gm_1m_2/r^2$, $G = 6.67\times10^{-11}$; Cavendish torsion balance (1798), ``weighing the Earth.'' $G\Me = g\Re^2$.
+\item $g = GM/r^2$; $g(h) = g_0[\Re/(\Re+h)]^2$; $g = \frac43\pi G\rho R$. Moon test: $1/60^2$.
+\item Shell theorem: outside = point mass; inside shell $g = 0$; inside uniform sphere $g = g_0 r/R$. Tunnel: SHM, $T = 2\pi\sqrt{R/g} = 84$ min.
+\end{itemize}
+\textbf{Energy \& escape}
+\begin{itemize}[nosep]
+\item $U = -GMm/r$ ($=0$ at $\infty$), from $-\int F\,dr$; $F = -dU/dr$; $\approx mgh$ near surface. $V = -GM/r$.
+\item $v_{\text{esc}} = \sqrt{2GM/R} = \sqrt{2gR}$; Earth 11.2 km/s; mass and direction independent. $E<0$ bound, $E \ge 0$ escapes.
+\end{itemize}
+\textbf{Circular orbits}
+\begin{itemize}[nosep]
+\item $v = \sqrt{GM/r}$; $T = 2\pi\sqrt{r^3/GM}$; mass independent. Surface: 7.9 km/s, 84 min; ISS: 7.7 km/s, 92 min. $v_{\text{esc}} = \sqrt2\,v_{\text{circ}}$.
+\item Geostationary: $T$ = 23 h 56 min, $r = 42{,}200$ km, altitude 35,800 km, equatorial.
+\item $K = GMm/2r$, $U = -GMm/r$, $E = -GMm/2r$; $K = -E$, $U = 2E$. Drag $\to$ lower, faster orbit.
+\end{itemize}
+\textbf{Kepler}
+\begin{itemize}[nosep]
+\item 1: ellipse, Sun at focus. $r_p = a(1-e)$, $r_a = a(1+e)$. Earth $e = 0.017$; Halley $e = 0.97$.
+\item 2: equal areas = conservation of $L$ (no torque). $r_pv_p = r_av_a$; $v_p/v_a = (1+e)/(1-e)$.
+\item 3: $T^2 = 4\pi^2a^3/GM$ [$G(M+m)$ for binaries]; Sun: $T^2 = a^3$ (yr, AU). Used to measure masses.
+\item Ellipse: $E = -GMm/2a$. Vis-viva: $v^2 = GM(2/r - 1/a)$.
+\end{itemize}
+\textbf{Orbit types \& more}
+\begin{itemize}[nosep]
+\item Circle $e=0$; ellipse $E<0$; parabola $E=0$, $e=1$; hyperbola $E>0$, $e>1$.
+\item Hohmann: $a = (r_1+r_2)/2$; two forward burns; trip = half period. Earth--Mars $\approx$ 8.5 months.
+\item Tides $\propto 1/d^3$; Moon $2.2\times$ Sun; two bulges, two highs/day; spring = new/full; neap = quarters. Moon recedes 3.8 cm/yr; tidal locking; Roche limit.
+\item Lagrange: L1 (SOHO), L2 (JWST), L3; L4/L5 stable ($60^\circ$, Trojans).
+\end{itemize}
+\textbf{People}: Copernicus, Tycho, Kepler, Galileo, Newton (1687), Cavendish (1798), Le Verrier/Galle (Neptune 1846), Halley (76 yr), Einstein (Mercury's 43$''$/century).
+\end{summarybox}
+
+\end{document}
