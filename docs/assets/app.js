@@ -135,18 +135,24 @@
   }
   const relClose = (u, a, tol) => (a === 0 ? Math.abs(u) < 1e-9 : Math.abs(u - a) / Math.abs(a) <= tol);
 
-  // numeric value at the start of an answer, e.g. "1.022 MeV", "$1.6\times10^{-16}$ N", "−0.6 μJ"
+  // numeric value at the start of a string, e.g. "1.022 MeV", "1.6e-16 N", "$1.6\times10^{-16}$ N", "20:1", "1/2"
   function leadNumber(text) {
-    let t = text.replace(/\\times\s*10\^\{?(-?\d+)\}?/g, 'e$1').replace(/\$|\\,|\{|\}/g, '').replace(/[−–]/g, '-').trim();
-    const m = t.match(/^-?\d[\d,]*\.?\d*(?:e-?\d+)?/i);
-    if (!m) return null;
-    const rest = t.slice(m[0].length).trim();
-    if (/^[A-Za-z]{1,2}\d/.test(rest)) return null;
-    return parseFloat(m[0].replace(/,/g, ''));
+    let t = String(text).replace(/\\times\s*10\^\{?(-?\d+)\}?/g, 'e$1').replace(/\$|\\[,;!]|\\ |\{|\}/g, ' ').replace(/[−–]/g, '-').trim();
+    if (!/^[-+.\d(√]/.test(t)) return null;
+    for (let k = t.length; k > 0; k--) {
+      const pre = t.slice(0, k);
+      if (!/\d/.test(pre)) break;
+      const v = parseExpr(pre);
+      if (v !== null) return v;
+    }
+    return null;
   }
-  const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[–—−]/g, '-').replace(/[’‘`]/g, "'")
-    .replace(/\b(the|a|an)\b/g, ' ').replace(/[^a-z0-9.+\-' ]/g, ' ').replace(/\s+/g, ' ').trim();
-  const squash = (s) => norm(s).replace(/[\s\-'.]/g, '').replace(/s$/, '');
+  const norm = (s) => {
+    let t = s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[–—−]/g, '-').replace(/[’‘`]/g, "'");
+    if (/\s/.test(t.trim())) t = t.replace(/\b(the|a|an)\b/g, ' ');
+    return t.replace(/[^a-z0-9.+\-' ]/g, ' ').replace(/\s+/g, ' ').trim();
+  };
+  const squash = (s) => { const t = norm(s).replace(/[\s\-'.]/g, ''); return t.length > 3 ? t.replace(/s$/, '') : t; };
   function lev(a, b) {
     const m = a.length, n = b.length; if (!m) return n; if (!n) return m;
     let prev = Array.from({ length: n + 1 }, (_, j) => j);
@@ -156,15 +162,13 @@
   function gradeShort(input, q) {
     const u = input.trim(); if (!u) return false;
     const answers = [textOf(q.answer), ...q.accept];
+    const nu = leadNumber(u);
     for (const a of answers) {
       const na = leadNumber(a);
-      if (na !== null) {
-        const nu = parseExpr(u.replace(/^([^a-zA-Zµμ°%]*\d[^a-zA-Zµμ°%]*).*$/, '$1'));
-        if (nu !== null && relClose(nu, na, 0.021)) return true;
-        continue;
-      }
+      if (na !== null && nu !== null && relClose(nu, na, 0.021)) return true;
+      if (na !== null && nu !== null) continue; // both numbers but different: wrong
       const A = squash(a), U = squash(u);
-      if (!A) continue;
+      if (!A) { if (a.trim().toLowerCase() === u.toLowerCase()) return true; continue; }
       if (A === U) return true;
       if (A.length >= 5 && lev(A, U) <= Math.floor(A.length * 0.17)) return true;
       // people: the surname alone is enough ("Millikan" for "Robert Millikan")
@@ -388,7 +392,7 @@
       const pr = lessonProgress(L);
       const items = lessonItems(L);
       const isNew = L.isNew && pr === 0;
-      return `<a class="lrow ${isNew ? 'new' : ''}" href="#/l/${L.id}"><span class="ln">${String(startIdx + i + 1).padStart(2, '0')}</span><span class="lt">${L.short}</span><span class="lp">${Math.round(pr * 100)}%</span><span class="ls">${textOf(L.topics)}${items.length ? ` · ${items.length} items` : ''}</span><div class="bar"><i style="width:${Math.round(pr * 100)}%"></i></div></a>`;
+      return `<a class="lrow ${isNew ? 'new' : ''}" href="#/l/${L.id}"><span class="ln">${String(startIdx + i + 1).padStart(2, '0')}</span><span class="lt">${L.short}</span><span class="lp">${Math.round(pr * 100)}%</span><span class="ls">${L.topics}${items.length ? ` · ${items.length} items` : ''}</span><div class="bar"><i style="width:${Math.round(pr * 100)}%"></i></div></a>`;
     }).join('') + '</div>';
   }
 
@@ -840,6 +844,8 @@
   render();
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => { /* offline cache unavailable */ }));
+    let hadController = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadController) toast('New content is available. Reload to update.'); hadController = true; });
   }
   window.SB = { parseExpr, gradeShort, S: () => S };
 })();

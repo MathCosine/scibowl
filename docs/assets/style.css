@@ -131,6 +131,7 @@ main.wide { max-width: 860px; }
   .rail .rl.on { color: var(--ink); background: var(--sunk); }
   .rail .rl .bar { margin-top: 5px; }
   .rail .foot { margin-top: auto; padding: 16px 10px 0; font-size: 12px; color: var(--ink-3); }
+  .chips { flex-wrap: wrap; overflow: visible; }
 }
 
 /* ---------------------------------------------------------------- type */

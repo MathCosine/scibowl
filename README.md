@@ -10,6 +10,27 @@ An interactive study site built from the Berkeley Science Bowl LaTeX handouts. E
 
 Other pages: a **problem bank** (filter by lesson, type and status), **review** (starred, missed, shaky recall), **rapid round** (timed toss-ups across lessons) and a **final quiz** and **summary sheet** per lesson. Progress is stored in the browser. The site works offline after the first visit and can be added to a phone's home screen.
 
+## Lessons
+
+| Unit | Lesson | Source |
+|---|---|---|
+| Physics | Gravitation & Orbits | `content/gravity.tex` (original) |
+| Physics | Electrostatics | `content/day03.tex` (original + 15 problems) |
+| Physics | DC Circuits | `content/circuits.tex` |
+| Physics | Magnetism & Induction | `content/magnetism.tex` |
+| Physics | Optics | `content/optics.tex` (original) |
+| Physics | Photons & Quantum Light | `content/day01.tex` (original + 15 problems) |
+| Physics | Atoms & Quantum | `content/atoms.tex` |
+| Physics | Relativity | `content/relativity.tex` |
+| Physics | Nuclear & Particle | `content/nuclear.tex` |
+| Earth & Space | The Solar System | `content/solarsystem.tex` |
+| Earth & Space | Stars | `content/day02.tex` (original + 9 problems) |
+| Earth & Space | Galaxies & Cosmology | `content/cosmology.tex` |
+| Earth & Space | Minerals, Rocks & Plates | `content/geology.tex` |
+| Earth & Space | Meteorology & Oceans | `content/meteorology.tex` |
+
+486 check-in and final-quiz questions and 180 worked problems in total. The new handouts use the same macros as the originals, so they also compile to PDF with `sbstyle.tex` (not tested here: no TeX installation was available). Interactive figures (RC charging, charged particle in a field, hydrogen transitions, Lorentz factor, radioactive decay, blackbody spectrum, photoelectric effect, Snell's law, lens and mirror ray tracing, double slit, Kepler's second law) live in `docs/assets/widgets.js`.
+
 ## Layout
 
 ```
@@ -52,4 +73,6 @@ TikZ figures can't be compiled here, so each `tikzpicture` is matched by positio
 
 ## Publishing with GitHub Pages
 
-Settings → Pages → *Deploy from a branch* → pick the branch and the `/docs` folder. The site is fully static.
+Settings → Pages → *Build and deployment* → Source: *Deploy from a branch* → pick the branch and the `/docs` folder → Save. The site is fully static and appears at `https://<user>.github.io/scibowl/` a minute later.
+
+`tools/figures.py` re-crops the handout figures from the PDFs (needs `pip install pymupdf pillow`); the crops are already committed in `docs/fig/`.

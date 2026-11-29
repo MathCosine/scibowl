@@ -47,7 +47,7 @@
       return d;
     };
     const axes = (xl, yl) => `<path class="ax" d="M${l},${t - 4}V${h - b}H${w - r + 4}"/>` +
-      (xl ? `<text x="${w - r}" y="${h - b + 26}" text-anchor="end">${xl}</text>` : '') +
+      (xl ? `<text x="${w - r}" y="${h - b + 30}" text-anchor="end">${xl}</text>` : '') +
       (yl ? `<text x="${l - 8}" y="${t - 10}" text-anchor="start">${yl}</text>` : '');
     return { sx, sy, path, axes, w, h, l, r, t, b };
   }
@@ -327,6 +327,227 @@
     $('[data-a=reset]').addEventListener('click', reset);
     $('#hlT').addEventListener('input', () => { $('#hlT-o').textContent = (+$('#hlT').value).toFixed(1) + ' s'; reset(); });
     $('#hlT-o').textContent = '2.0 s'; reset();
+  };
+
+  // ---------------------------------------------------------------- blackbody spectrum
+  function tempColor(T) { // approximate color of a blackbody (Tanner Helland's fit)
+    const t = T / 100; let r, g, b;
+    if (t <= 66) { r = 255; g = 99.47 * Math.log(t) - 161.1; b = t <= 19 ? 0 : 138.5 * Math.log(t - 10) - 305.0; }
+    else { r = 329.7 * Math.pow(t - 60, -0.1332); g = 288.1 * Math.pow(t - 60, -0.0755); b = 255; }
+    const c = (v) => Math.max(0, Math.min(255, Math.round(v)));
+    return `rgb(${c(r)},${c(g)},${c(b)})`;
+  }
+  W.blackbody = (root, { slider, fmt }) => {
+    root.innerHTML = `<div class="wg"><div class="wg-h"><b>Blackbody spectrum</b><span>dashed curve: the Sun, 5800 K</span></div><div class="plot"></div>
+      <div class="ctl">${slider('bbT', 'temperature', 2000, 12000, 50, 4000)}</div><div class="readout"></div></div>`;
+    const $ = (q) => root.querySelector(q);
+    const planck = (lum, T) => { const l = lum * 1e-6; return 1 / (Math.pow(l, 5) * (Math.exp(0.014388 / (l * T)) - 1)); };
+    const sunPeak = planck(2.898e-3 / 5800 * 1e6, 5800);
+    function draw() {
+      const T = +$('#bbT').value, peak = planck(2.898e-3 / T * 1e6, T) / sunPeak;
+      const ymax = Math.max(1, peak) * 1.08;
+      const f = frame(400, 230, [16, 10, 14, 40], [0, 3], [0, ymax]);
+      let g = `<rect x="${f.sx(0.38)}" y="${f.sy(ymax)}" width="${f.sx(0.75) - f.sx(0.38)}" height="${f.sy(0) - f.sy(ymax)}" fill="url(#vis)" opacity=".35"/>`;
+      g += `<defs><linearGradient id="vis" x1="0" x2="1">${[380, 450, 500, 550, 600, 650, 700, 750].map((nm, i, a) => `<stop offset="${i / (a.length - 1)}" stop-color="${nmColor(nm) || '#000'}"/>`).join('')}</linearGradient></defs>`;
+      for (let x = 0.5; x < 3; x += 0.5) g += `<text x="${f.sx(x)}" y="${f.h - f.b + 15}" text-anchor="middle">${x}</text>`;
+      g += `<path d="${f.path((l) => planck(l, 5800) / sunPeak, 0.08, 3, 220)}" fill="none" stroke="var(--ink-3)" stroke-dasharray="4 3" stroke-width="1.3"/>`;
+      g += `<path d="${f.path((l) => planck(l, T) / sunPeak, 0.06, 3, 260)}" class="curve" style="stroke-width:2.2"/>`;
+      const lm = 2.898e-3 / T * 1e6;
+      g += `<line x1="${f.sx(lm)}" x2="${f.sx(lm)}" y1="${f.sy(0)}" y2="${f.sy(peak)}" stroke="var(--accent)" stroke-dasharray="3 3"/>`;
+      g += f.axes('wavelength (μm)', '');
+      $('.plot').innerHTML = `<svg viewBox="0 0 400 230">${g}</svg>`;
+      $('#bbT-o').textContent = `${T} K`;
+      $('.readout').innerHTML = `<span><i style="display:inline-block;width:12px;height:12px;border-radius:50%;background:${tempColor(T)};vertical-align:-2px;border:1px solid var(--rule-2)"></i> color</span><span>peak λ = b/T = <b>${fmt(lm * 1000, 3)} nm</b></span><span>power vs. Sun (same size) = (T/5800)⁴ = <b>${fmt(Math.pow(T / 5800, 4), 3)}×</b></span>`;
+    }
+    $('#bbT').addEventListener('input', draw); draw();
+  };
+
+  // ---------------------------------------------------------------- photoelectric effect
+  W.photoelectric = (root, { slider, fmt }) => {
+    const METALS = { Cs: 2.1, Na: 2.3, Zn: 4.3, Cu: 4.7, Pt: 5.6 };
+    let metal = 'Na';
+    root.innerHTML = `<div class="wg"><div class="wg-h"><b>Photoelectric effect</b><span>pick a metal, then change the light</span></div>
+      <div class="seg">${Object.keys(METALS).map((m) => `<button data-m="${m}" class="${m === metal ? 'on' : ''}">${m}</button>`).join('')}</div>
+      <div class="plot" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center"><svg class="tube" viewBox="0 0 200 160"></svg><svg class="kf" viewBox="0 0 200 160"></svg></div>
+      <div class="ctl">${slider('peL', 'wavelength', 150, 700, 1, 400)}${slider('peI', 'brightness', 0, 1, 0.01, 0.5)}</div><div class="readout"></div></div>`;
+    const $ = (q) => root.querySelector(q);
+    let electrons = [], last = performance.now(), acc = 0;
+    function state() { const lam = +$('#peL').value, E = 1240 / lam, phi = METALS[metal], K = E - phi; return { lam, E, phi, K, I: +$('#peI').value }; }
+    function graph() {
+      const s = state(); const f = frame(200, 160, [26, 8, 12, 28], [0, 2.1], [-6, 4.5]);
+      const fr = (E) => E / 4.1357; // frequency in 10^15 Hz from E in eV
+      let g = `<line class="grid" x1="${f.sx(0)}" x2="${f.sx(2.1)}" y1="${f.sy(0)}" y2="${f.sy(0)}"/>`;
+      for (const [m, p] of Object.entries(METALS)) { const on = m === metal; g += `<path d="${f.path((x) => 4.1357 * x - p, 0, 2.1)}" fill="none" stroke="${on ? 'var(--accent)' : 'var(--rule-2)'}" stroke-width="${on ? 2 : 1}"/>`; }
+      const x = fr(s.E), y = Math.max(0, s.K);
+      g += `<circle cx="${f.sx(x)}" cy="${f.sy(y)}" r="4.5" fill="${nmColor(s.lam) || 'var(--ink-2)'}" stroke="var(--ink)" stroke-width="1"/>`;
+      g += `<text x="${f.l + 2}" y="${f.t + 4}">K<tspan baseline-shift="sub" font-size="9">max</tspan> (eV)</text><text x="${f.w - 8}" y="${f.h - 10}" text-anchor="end">f (10¹⁵ Hz)</text>`;
+      g += `<text x="${f.sx(2.1) - 2}" y="${f.sy(-4.8)}" text-anchor="end" style="fill:var(--accent)">slope = h</text>`;
+      g += f.axes('', '');
+      $('.kf').innerHTML = g;
+      $('#peL-o').textContent = `${s.lam} nm`; $('#peI-o').textContent = `${Math.round(s.I * 100)}%`;
+      $('.readout').innerHTML = `<span>photon <b>${s.E.toFixed(2)} eV</b></span><span>work function <b>${s.phi} eV</b></span>` + (s.K > 0 ? `<span>K<sub>max</sub> = <b>${s.K.toFixed(2)} eV</b></span><span>stopping potential <b>${s.K.toFixed(2)} V</b></span>` : `<span><b>no electrons</b>: below threshold (λ₀ = ${Math.round(1240 / s.phi)} nm), however bright</span>`);
+    }
+    function frameAnim(now) {
+      if (!root.isConnected) return;
+      const dt = Math.min(0.05, (now - last) / 1000); last = now; const s = state();
+      if (s.K > 0) { acc += dt * s.I * 40; while (acc > 1) { acc--; electrons.push({ x: 36, y: 40 + Math.random() * 80, v: 40 + 70 * Math.sqrt(s.K) * (0.6 + 0.4 * Math.random()) }); } }
+      electrons.forEach((e) => { e.x += e.v * dt; }); electrons = electrons.filter((e) => e.x < 176);
+      const col = nmColor(s.lam) || 'var(--ink-3)';
+      let g = `<rect x="22" y="30" width="12" height="100" fill="var(--rule-2)"/><rect x="176" y="30" width="8" height="100" fill="var(--rule-2)"/>`;
+      const n = Math.round(2 + s.I * 6);
+      for (let i = 0; i < n; i++) { const y0 = 6 + i * 6; g += `<line x1="${110 + i * 8}" y1="${y0 - 6}" x2="38" y2="${44 + i * 11}" stroke="${col}" stroke-width="1.6" opacity="${s.lam < 380 ? 0.5 : 0.85}" stroke-dasharray="${s.lam < 380 ? '3 2' : '0'}"/>`; }
+      electrons.forEach((e) => { g += `<circle cx="${e.x}" cy="${e.y}" r="2.6" fill="var(--accent)"/>`; });
+      g += `<text x="28" y="148" text-anchor="middle">metal</text><text x="180" y="148" text-anchor="middle">collector</text>`;
+      $('.tube').innerHTML = g;
+      requestAnimationFrame(frameAnim);
+    }
+    root.querySelectorAll('input').forEach((n) => n.addEventListener('input', graph));
+    root.querySelectorAll('[data-m]').forEach((b) => b.addEventListener('click', () => { metal = b.dataset.m; root.querySelectorAll('[data-m]').forEach((x) => x.classList.toggle('on', x === b)); graph(); }));
+    graph(); requestAnimationFrame(frameAnim);
+  };
+
+  // ---------------------------------------------------------------- Snell's law and total internal reflection
+  W.snell = (root, { slider }) => {
+    const MED = { air: 1.0, water: 1.33, glass: 1.5, diamond: 2.42 };
+    let m1 = 'air', m2 = 'glass';
+    const seg = (k, cur) => `<div class="seg" data-k="${k}">${Object.keys(MED).map((m) => `<button data-v="${m}" class="${m === cur ? 'on' : ''}">${m}</button>`).join('')}</div>`;
+    root.innerHTML = `<div class="wg"><div class="wg-h"><b>Refraction</b><span>light goes from the top medium into the bottom one</span></div>
+      <div class="ctl" style="grid-template-columns:auto 1fr"><label>top</label>${seg('a', m1)}<label>bottom</label>${seg('b', m2)}</div>
+      <div class="plot"></div><div class="ctl">${slider('snA', 'angle θ₁', 0, 89, 0.5, 40)}</div><div class="readout"></div></div>`;
+    const $ = (q) => root.querySelector(q);
+    function draw() {
+      const n1 = MED[m1], n2 = MED[m2], a = (+$('#snA').value * Math.PI) / 180;
+      const s2 = (n1 * Math.sin(a)) / n2, tir = s2 > 1, b = tir ? null : Math.asin(s2);
+      const W0 = 360, H0 = 240, cx = 180, cy = 120, R = 110;
+      let g = `<rect x="0" y="${cy}" width="${W0}" height="${H0 - cy}" fill="var(--accent-tint)"/><line x1="0" x2="${W0}" y1="${cy}" y2="${cy}" stroke="var(--ink-3)"/>`;
+      g += `<line x1="${cx}" x2="${cx}" y1="6" y2="${H0 - 6}" stroke="var(--ink-3)" stroke-dasharray="4 4"/>`;
+      g += `<text x="10" y="20">${m1}, n = ${n1}</text><text x="10" y="${H0 - 10}">${m2}, n = ${n2}</text>`;
+      const ix = cx - R * Math.sin(a), iy = cy - R * Math.cos(a);
+      g += `<line x1="${ix}" y1="${iy}" x2="${cx}" y2="${cy}" stroke="var(--tip)" stroke-width="2.4"/>`;
+      // reflected ray: faint unless TIR
+      g += `<line x1="${cx}" y1="${cy}" x2="${cx + R * Math.sin(a)}" y2="${cy - R * Math.cos(a)}" stroke="var(--tip)" stroke-width="${tir ? 2.4 : 1}" opacity="${tir ? 1 : 0.45}"/>`;
+      if (!tir) g += `<line x1="${cx}" y1="${cy}" x2="${cx + R * Math.sin(b)}" y2="${cy + R * Math.cos(b)}" stroke="var(--tip)" stroke-width="2.4"/>`;
+      g += `<path d="M${cx},${cy - 34} A34,34 0 0 0 ${cx - 34 * Math.sin(a)},${cy - 34 * Math.cos(a)}" fill="none" stroke="var(--ink-2)"/><text x="${cx - 12 - 40 * Math.sin(a / 2)}" y="${cy - 42 * Math.cos(a / 2)}">θ₁</text>`;
+      if (!tir) g += `<path d="M${cx},${cy + 34} A34,34 0 0 0 ${cx + 34 * Math.sin(b)},${cy + 34 * Math.cos(b)}" fill="none" stroke="var(--ink-2)"/><text x="${cx + 6 + 40 * Math.sin(b / 2)}" y="${cy + 50 * Math.cos(b / 2)}">θ₂</text>`;
+      $('.plot').innerHTML = `<svg viewBox="0 0 ${W0} ${H0}">${g}</svg>`;
+      $('#snA-o').textContent = `${(+$('#snA').value).toFixed(1)}°`;
+      const crit = n1 > n2 ? (Math.asin(n2 / n1) * 180) / Math.PI : null;
+      $('.readout').innerHTML = (tir ? `<span><b>total internal reflection</b></span>` : `<span>θ₂ = <b>${((b * 180) / Math.PI).toFixed(1)}°</b></span><span>${n2 > n1 ? 'bends toward the normal' : n2 < n1 ? 'bends away from the normal' : 'no bending'}</span>`) +
+        `<span>critical angle: <b>${crit ? crit.toFixed(1) + '°' : 'none (n₁ ≤ n₂)'}</b></span>`;
+    }
+    root.querySelectorAll('[data-k] button').forEach((btn) => btn.addEventListener('click', () => { const k = btn.closest('[data-k]').dataset.k; if (k === 'a') m1 = btn.dataset.v; else m2 = btn.dataset.v; btn.closest('[data-k]').querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === btn)); draw(); }));
+    $('#snA').addEventListener('input', draw); draw();
+  };
+
+  // ---------------------------------------------------------------- lenses and mirrors (ray tracer)
+  function opticsWidget(root, kind, { slider, fmt }) {
+    const isMirror = kind === 'mirror';
+    const opts = isMirror ? [['concave', 1], ['convex', -1]] : [['converging', 1], ['diverging', -1]];
+    let sign = 1;
+    root.innerHTML = `<div class="wg"><div class="wg-h"><b>${isMirror ? 'Curved mirror' : 'Thin lens'}</b><span>drag the object distance</span></div>
+      <div class="seg">${opts.map(([n, sg], i) => `<button data-s="${sg}" class="${i ? '' : 'on'}">${n}</button>`).join('')}</div>
+      <div class="plot"></div><div class="ctl">${slider('opD', 'object distance', 0.3, 4, 0.01, 2.5)}</div><div class="readout"></div></div>`;
+    const $ = (q) => root.querySelector(q);
+    function draw() {
+      const fA = 60, f = sign * fA, dO = +$('#opD').value * fA, hO = 40;
+      const W0 = 420, H0 = 220, ox = isMirror ? 330 : 210, oy = 115;
+      const X = (x) => ox + x, Y = (y) => oy - y;
+      let dI = Math.abs(dO - f) < 0.5 ? Infinity : (dO * f) / (dO - f);
+      const m = -dI / dO, hI = m * hO, real = dI > 0 && Number.isFinite(dI);
+      // image x-position: lens -> +dI (right); mirror -> -dI (left)
+      const ix = isMirror ? -dI : dI;
+      let g = `<line x1="4" x2="${W0 - 4}" y1="${oy}" y2="${oy}" stroke="var(--ink-3)"/>`;
+      if (isMirror) {
+        const k = sign > 0 ? 1 : -1;
+        g += `<path d="M${X(10 * k)},${Y(80)} Q${X(-10 * k)},${oy} ${X(10 * k)},${Y(-80)}" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`;
+      } else {
+        g += sign > 0 ? `<path d="M${X(0)},${Y(80)} Q${X(14)},${oy} ${X(0)},${Y(-80)} Q${X(-14)},${oy} ${X(0)},${Y(80)}Z" fill="var(--accent-tint)" stroke="var(--ink)" stroke-width="1.4"/>`
+          : `<path d="M${X(-9)},${Y(80)} L${X(9)},${Y(80)} Q${X(1)},${oy} ${X(9)},${Y(-80)} L${X(-9)},${Y(-80)} Q${X(-1)},${oy} ${X(-9)},${Y(80)}Z" fill="var(--accent-tint)" stroke="var(--ink)" stroke-width="1.4"/>`;
+      }
+      const fpts = isMirror ? [-f, -2 * f] : [-f, f, -2 * f, 2 * f];
+      const labels = isMirror ? ['F', 'C'] : ['F', 'F', '2F', '2F'];
+      fpts.forEach((x, i) => { if (Math.abs(x) < 400) g += `<circle cx="${X(x)}" cy="${oy}" r="2.6" fill="var(--ink)"/><text x="${X(x)}" y="${oy + 16}" text-anchor="middle">${labels[i]}</text>`; });
+      // object
+      g += `<line x1="${X(-dO)}" y1="${oy}" x2="${X(-dO)}" y2="${Y(hO) + 7}" stroke="var(--bad)" stroke-width="2.6"/><path d="M${X(-dO) - 5},${Y(hO) + 8}L${X(-dO)},${Y(hO)}L${X(-dO) + 5},${Y(hO) + 8}Z" fill="var(--bad)"/>`;
+      // rays: hit points on the optic at y = hO (parallel ray) and y = 0 (central/vertex ray)
+      if (Number.isFinite(dI)) {
+        const I = [ix, hI];
+        for (const yh of [hO, 0]) {
+          const H = [0, yh]; const P = [-dO, hO];
+          g += `<line x1="${X(P[0])}" y1="${Y(P[1])}" x2="${X(H[0])}" y2="${Y(H[1])}" stroke="var(--accent)" stroke-width="1.5"/>`;
+          let dx = I[0] - H[0], dy = I[1] - H[1]; if (!real) { dx = -dx; dy = -dy; }
+          const L = Math.hypot(dx, dy) || 1, len = 600; const E = [H[0] + (dx / L) * len, H[1] + (dy / L) * len];
+          g += `<line x1="${X(H[0])}" y1="${Y(H[1])}" x2="${X(E[0])}" y2="${Y(E[1])}" stroke="var(--accent)" stroke-width="1.5"/>`;
+          if (!real) g += `<line x1="${X(H[0])}" y1="${Y(H[1])}" x2="${X(I[0])}" y2="${Y(I[1])}" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="4 3" opacity=".8"/>`;
+        }
+        if (Math.abs(ix) < 420 && Math.abs(hI) < 110) {
+          const up = hI > 0 ? 1 : -1;
+          g += `<line x1="${X(ix)}" y1="${oy}" x2="${X(ix)}" y2="${Y(hI) + 7 * up}" stroke="var(--ok)" stroke-width="2.6" ${real ? '' : 'stroke-dasharray="5 3"'}/><path d="M${X(ix) - 5},${Y(hI) + 8 * up}L${X(ix)},${Y(hI)}L${X(ix) + 5},${Y(hI) + 8 * up}Z" fill="var(--ok)"/>`;
+        }
+      }
+      $('.plot').innerHTML = `<svg viewBox="0 0 ${W0} ${H0}"><defs><clipPath id="opc"><rect width="${W0}" height="${H0}"/></clipPath></defs><g clip-path="url(#opc)">${g}</g></svg>`;
+      $('#opD-o').textContent = `${(+$('#opD').value).toFixed(2)} f`;
+      if (!Number.isFinite(dI)) { $('.readout').innerHTML = `<span><b>object at F</b>: rays leave parallel, no image</span>`; return; }
+      const desc = [real ? 'real' : 'virtual', m < 0 ? 'inverted' : 'upright', Math.abs(m) > 1.01 ? 'enlarged' : Math.abs(m) < 0.99 ? 'reduced' : 'same size'];
+      $('.readout').innerHTML = `<span>d<sub>o</sub> = <b>${(dO / fA).toFixed(2)}|f|</b></span><span>d<sub>i</sub> = <b>${(dI / fA).toFixed(2)}|f|</b></span><span>m = <b>${m.toFixed(2)}</b></span><span><b>${desc.join(', ')}</b></span>`;
+    }
+    root.querySelectorAll('[data-s]').forEach((b) => b.addEventListener('click', () => { sign = +b.dataset.s; root.querySelectorAll('[data-s]').forEach((x) => x.classList.toggle('on', x === b)); draw(); }));
+    $('#opD').addEventListener('input', draw); draw();
+  }
+  W.mirror = (root, h) => opticsWidget(root, 'mirror', h);
+  W.lens = (root, h) => opticsWidget(root, 'lens', h);
+
+  // ---------------------------------------------------------------- double slit
+  W.doubleslit = (root, { slider, fmt }) => {
+    root.innerHTML = `<div class="wg"><div class="wg-h"><b>Double-slit pattern</b><span>screen 2.0 m away</span></div><div class="plot"></div>
+      <div class="ctl">${slider('dsL', 'wavelength', 400, 700, 1, 550)}${slider('dsD', 'slit spacing', 0.05, 0.5, 0.005, 0.15)}</div><div class="readout"></div></div>`;
+    const $ = (q) => root.querySelector(q);
+    function draw() {
+      const lam = +$('#dsL').value * 1e-9, d = +$('#dsD').value * 1e-3, a = d / 4, L = 2.0, span = 0.04; // ±2 cm on screen
+      const col = nmColor(+$('#dsL').value);
+      const f = frame(400, 170, [10, 10, 10, 30], [-span, span], [0, 1.05]);
+      const I = (y) => { const th = y / L; const b = (Math.PI * d * th) / lam, al = (Math.PI * a * th) / lam; const env = al === 0 ? 1 : (Math.sin(al) / al) ** 2; return Math.cos(b) ** 2 * env; };
+      let bars = '';
+      for (let i = 0; i < 200; i++) { const y = -span + (2 * span * i) / 200; bars += `<rect x="${f.sx(y)}" y="0" width="${(f.sx(span) - f.sx(-span)) / 200 + 0.6}" height="34" fill="${col}" opacity="${I(y).toFixed(3)}"/>`; }
+      let g = `<rect x="${f.sx(-span)}" y="0" width="${f.sx(span) - f.sx(-span)}" height="34" fill="#000"/>${bars}`;
+      g += `<g transform="translate(0,6)"><path d="${f.path(I, -span, span, 500)}" class="curve" transform="translate(0,34)" style="stroke:${col}"/></g>`;
+      for (const y of [-0.04, -0.02, 0, 0.02, 0.04]) g += `<text x="${f.sx(y)}" y="${f.h - 6}" text-anchor="middle">${Math.round(y * 100)} cm</text>`;
+      $('.plot').innerHTML = `<svg viewBox="0 0 400 210">${g}</svg>`;
+      $('#dsL-o').textContent = `${$('#dsL').value} nm`; $('#dsD-o').textContent = `${(+$('#dsD').value).toFixed(3)} mm`;
+      $('.readout').innerHTML = `<span>fringe spacing Δy = λL/d = <b>${fmt((lam * L / d) * 1000, 3)} mm</b></span><span class="muted">Longer λ or closer slits spread the fringes out.</span>`;
+    }
+    root.querySelectorAll('input').forEach((n) => n.addEventListener('input', draw)); draw();
+  };
+
+  // ---------------------------------------------------------------- Kepler orbit with equal areas
+  W.kepler = (root, { slider }) => {
+    root.innerHTML = `<div class="wg"><div class="wg-h"><b>Kepler's second law</b><span>each wedge takes the same time</span></div><div class="plot"></div>
+      <div class="ctl">${slider('kpE', 'eccentricity', 0, 0.85, 0.01, 0.6)}</div><div class="readout"></div></div>`;
+    const $ = (q) => root.querySelector(q);
+    let t0 = performance.now();
+    const solveE = (M, e) => { let E = M; for (let i = 0; i < 12; i++) E -= (E - e * Math.sin(E) - M) / (1 - e * Math.cos(E)); return E; };
+    function pos(M, e, a, b) { const E = solveE(M, e); return [a * (Math.cos(E) - e), b * Math.sin(E)]; } // focus at origin
+    function draw(now) {
+      if (!root.isConnected) return;
+      const e = +$('#kpE').value, a = 150, b = a * Math.sqrt(1 - e * e);
+      const sx = (x) => 200 + a * e + x, sy = (y) => 160 - y; // Sun (focus) at origin; ellipse centered on screen
+      const S = [sx(0), sy(0)];
+      let g = `<ellipse cx="${sx(-a * e)}" cy="${sy(0)}" rx="${a}" ry="${b}" fill="none" stroke="var(--ink-3)"/>`;
+      // two equal-time wedges: around perihelion (M from -0.25 to 0.25) and aphelion
+      for (const Mc of [0, Math.PI]) {
+        let d = `M${S[0]},${S[1]}`;
+        for (let k = 0; k <= 24; k++) { const M = Mc - 0.3 + (0.6 * k) / 24; const p = pos(M, e, a, b); d += `L${sx(p[0]).toFixed(1)},${sy(p[1]).toFixed(1)}`; }
+        g += `<path d="${d}Z" fill="var(--tip)" opacity=".25"/>`;
+      }
+      g += `<circle cx="${S[0]}" cy="${S[1]}" r="7" fill="#e8a33a"/>`;
+      const M = (((now - t0) / 1000) * 0.9) % (2 * Math.PI); const p = pos(M, e, a, b);
+      g += `<circle cx="${sx(p[0])}" cy="${sy(p[1])}" r="5" fill="var(--accent)"/>`;
+      g += `<text x="${sx(a * (1 - e)) - 4}" y="${sy(0) + 20}" text-anchor="end">perihelion</text><text x="${sx(-a * (1 + e)) + 4}" y="${sy(0) + 20}">aphelion</text>`;
+      $('.plot').innerHTML = `<svg viewBox="0 0 400 320">${g}</svg>`;
+      requestAnimationFrame(draw);
+    }
+    function readout() { const e = +$('#kpE').value; $('#kpE-o').textContent = e.toFixed(2); $('.readout').innerHTML = `<span>r<sub>a</sub>/r<sub>p</sub> = (1+e)/(1−e) = <b>${((1 + e) / (1 - e)).toFixed(2)}</b></span><span>so v<sub>p</sub>/v<sub>a</sub> = <b>${((1 + e) / (1 - e)).toFixed(2)}</b></span><span class="muted">Earth e = 0.017; Halley e = 0.97</span>`; }
+    $('#kpE').addEventListener('input', readout); readout(); requestAnimationFrame(draw);
   };
 
   // ---------------------------------------------------------------- mount

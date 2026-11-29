@@ -19,7 +19,12 @@
       "file": "gravity.tex",
       "unit": "physics",
       "short": "Gravitation & Orbits",
-      "pdf": "BSB_Gravitation_Orbits.pdf"
+      "pdf": "BSB_Gravitation_Orbits.pdf",
+      "figures": {
+        "gravity-3": {
+          "widget": "kepler"
+        }
+      }
     },
     {
       "id": "estat",
@@ -47,14 +52,41 @@
       "file": "optics.tex",
       "unit": "physics",
       "short": "Optics",
-      "pdf": "BSB_Optics.pdf"
+      "pdf": "BSB_Optics.pdf",
+      "figures": {
+        "optics-2": {
+          "widget": "mirror",
+          "replace": true
+        },
+        "optics-3": {
+          "widget": "snell",
+          "replace": true
+        },
+        "optics-4": {
+          "widget": "lens",
+          "replace": true
+        },
+        "optics-5": {
+          "widget": "doubleslit"
+        }
+      }
     },
     {
       "id": "photons",
       "file": "day01.tex",
       "unit": "physics",
       "short": "Photons & Quantum Light",
-      "pdf": "BSB_Day01_Photons.pdf"
+      "pdf": "BSB_Day01_Photons.pdf",
+      "figures": {
+        "photons-3": {
+          "widget": "blackbody",
+          "replace": true
+        },
+        "photons-6": {
+          "widget": "photoelectric",
+          "replace": true
+        }
+      }
     },
     {
       "id": "atoms",
