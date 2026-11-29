@@ -85,3 +85,15 @@
 \newcommand{\accept}[1]{}
 \newcommand{\sitefig}[1]{}
 \newcommand{\widget}[1]{}
+% Auto-graded checks after a recall prompt (site only):
+%   \ck{question} then one of: \cmc{W}{X}{Y}{Z}\key{letter}{why} | \csa\key{answer}{why}\accept{..}
+%   \corder{first; second; third}\key{}{why} | \cmatch{left :: right; ...}\key{}{why}
+%   \numans[label]{value}{unit}\key{}{why} | \cblank{text with [[answer|alternative]] blanks}\key{}{why}
+% In a problem: \choice[label]{option; option; option}{correct option}
+\newcommand{\ck}[1]{}
+\newcommand{\cmc}[4]{}
+\newcommand{\csa}{}
+\newcommand{\corder}[1]{}
+\newcommand{\cmatch}[1]{}
+\newcommand{\cblank}[1]{}
+\newcommand{\choice}[3][]{}

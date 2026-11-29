@@ -54,14 +54,12 @@
   // ------------------------------------------------------------------ item helpers
   const isQ = (id) => id in Q;
   const isP = (id) => id in P;
-  const resultOf = (id) => (isQ(id) ? S.q[id]?.r : isP(id) ? S.p[id]?.r : S.recall[id] === 0 ? 0 : S.recall[id] === 1 ? 1 : undefined);
+  const resultOf = (id) => (isQ(id) ? S.q[id]?.r : isP(id) ? S.p[id]?.r : undefined);
   const starred = (id) => !!S.star[id];
   const setStar = (id, on) => { if (on) S.star[id] = Date.now(); else delete S.star[id]; save(); };
-  const recallId = (lid, sn, i) => `${lid}-r${sn}-${i}`;
-  const recallText = (rid) => { const m = rid.match(/^(.*)-r(\d+)-(\d+)$/); const L = LBY[m[1]]; return L?.sections[+m[2] - 1]?.recall[+m[3]]; };
-
-  const lessonItems = (L) => [...L.sections.flatMap((s) => [...s.quiz, ...s.examples]), ...L.final];
-  const sectionItems = (s) => [...s.quiz, ...s.examples];
+  const recallChecks = (s) => s.recall.flatMap((r) => r.checks);
+  const lessonItems = (L) => [...L.sections.flatMap((s) => [...recallChecks(s), ...s.quiz, ...s.examples]), ...L.final];
+  const sectionItems = (s) => [...recallChecks(s), ...s.quiz, ...s.examples];
   const attempted = (ids) => ids.filter((id) => resultOf(id) !== undefined).length;
   const correctN = (ids) => ids.filter((id) => resultOf(id) === 1).length;
   const lessonProgress = (L) => {
@@ -71,9 +69,10 @@
   };
   const shortKicker = (k) => k.split(' · ').filter((x) => !/^DAY\s|^(MON|TUE|WED|THU|FRI|SAT|SUN)\s/.test(x)).join(' · ');
   const unitName = (u) => D.units.find((x) => x.id === u)?.name || u;
-  const typeLabel = (id) => { if (isQ(id)) return Q[id].type === 'mc' ? 'Multiple choice' : 'Short answer'; const p = P[id]; return p.kindLabel; };
+  const QTYPE = { mc: 'Multiple choice', sa: 'Short answer', order: 'Put in order', match: 'Matching', blank: 'Fill in the blanks', num: 'Numeric' };
+  const typeLabel = (id) => { if (isQ(id)) return QTYPE[Q[id].type]; const p = P[id]; return p.kindLabel; };
   const itemLabel = (id) => {
-    if (isQ(id)) { const q = Q[id]; return q.final ? `Final quiz · ${q.num}` : `§${q.sec} · Q${q.num}`; }
+    if (isQ(id)) { const q = Q[id]; return q.final ? `Final quiz · ${q.num}` : q.recall ? `§${q.sec} · Recall ${q.num}` : `§${q.sec} · Q${q.num}`; }
     const p = P[id]; return `§${p.sec} · Example ${p.num}`;
   };
   const LEVEL = { 1: 'Toss-up', 2: 'Bonus', 3: 'AP C' };
@@ -205,12 +204,26 @@
   const fresh = new Set(); // cards the user chose to retry
   const starBtn = (id) => `<button class="starbtn ${starred(id) ? 'on' : ''}" data-act="star" data-id="${id}" aria-label="${starred(id) ? 'Unstar' : 'Star'}" title="Star for review">${icon('star')}</button>`;
 
+  // deterministic shuffle so a card looks the same every time it re-renders
+  const hashStr = (t) => { let h = 2166136261; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
+  function shuffled(n, seed) {
+    let a = Array.from({ length: n }, (_, i) => i), x = hashStr(seed) || 1;
+    const rnd = () => { x ^= x << 13; x ^= x >>> 17; x ^= x << 5; return (x >>> 0) / 4294967296; };
+    for (let k = 0; k < 4; k++) {
+      for (let i = n - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+      if (n < 2 || a.some((v, i) => v !== i)) break;
+    }
+    return a;
+  }
+  const drafts = {}; // in-progress answers for order / match / blank / num cards
+
   function qCard(id, opts = {}) {
     const q = Q[id]; const st = fresh.has(id) ? null : S.q[id];
-    const label = opts.label || (q.final ? `Final quiz · ${q.num}` : `Q${q.num}`) + ` · ${q.type === 'mc' ? 'Multiple choice' : 'Short answer'}`;
-    let h = `<div class="card qcard" id="c-${id}"><div class="qhead"><div class="eyebrow">${label}</div>${starBtn(id)}</div><div class="qstem">${q.stem}</div>`;
+    const done = !!(st && st.a != null);
+    const label = opts.label || `${q.final ? `Final quiz · ${q.num}` : q.recall ? 'Check' : `Q${q.num}`} · ${QTYPE[q.type]}`;
+    let h = `<div class="card qcard ${q.recall ? 'rcard' : ''}" id="c-${id}"><div class="qhead"><div class="eyebrow">${label}</div>${starBtn(id)}</div>`;
+    if (q.type !== 'blank' && q.stem) h += `<div class="qstem">${q.stem}</div>`;
     if (q.type === 'mc') {
-      const done = st && st.a != null;
       const long = q.choices.some((c) => textOf(c).length > 28);
       h += `<div class="choices ${long ? '' : 'two'}">` + q.choices.map((c, i) => {
         const L = LET[i]; let cls = '';
@@ -218,25 +231,97 @@
         const mk = done && (L === q.answer || L === st.a) ? icon(L === q.answer ? 'check' : 'x') : '';
         return `<button class="choice ${cls}" data-act="choose" data-q="${id}" data-l="${L}" ${done ? 'disabled' : ''}><span class="L">${L}</span><span>${c}</span><span class="mk">${mk}</span></button>`;
       }).join('') + '</div>';
-      if (done) h += feedback(q, st);
-    } else {
-      const done = st && st.a != null;
-      if (!done) {
-        h += `<div class="sa"><input class="input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Your answer" data-sa="${id}" enterkeyhint="done"><button class="btn primary" data-act="sa-check" data-q="${id}">Check</button></div><button class="linkbtn" data-act="sa-show" data-q="${id}">Show answer</button>`;
-      } else h += feedback(q, st);
-    }
+    } else if (q.type === 'sa') {
+      if (!done) h += `<div class="sa"><input class="input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Your answer" data-sa="${id}" enterkeyhint="done"><button class="btn primary" data-act="sa-check" data-q="${id}">Check</button></div><button class="linkbtn" data-act="sa-show" data-q="${id}">Show answer</button>`;
+    } else if (q.type === 'order') h += orderBody(q, done ? st : null);
+    else if (q.type === 'match') h += matchBody(q, done ? st : null);
+    else if (q.type === 'blank') h += blankBody(q, done ? st : null);
+    else if (q.type === 'num') h += numBody(q, done ? st : null);
+    if (done) h += feedback(q, st);
     return h + '</div>';
+  }
+
+  function orderBody(q, st) {
+    const n = q.items.length, perm = shuffled(n, q.id);
+    if (st) {
+      return `<ol class="olist">${st.a.map((ix, k) => `<li class="${ix === k ? 'ok' : 'bad'}"><span class="n">${k + 1}</span><span>${q.items[ix]}</span>${icon(ix === k ? 'check' : 'x')}</li>`).join('')}</ol>`;
+    }
+    const d = drafts[q.id] || [];
+    let h = `<div class="ohint">Tap the items in order.</div><ol class="olist slots">`;
+    for (let k = 0; k < n; k++) h += d[k] != null ? `<li><button class="ochip on" data-act="ord-del" data-q="${q.id}" data-k="${k}"><span class="n">${k + 1}</span><span>${q.items[d[k]]}</span></button></li>` : `<li class="empty"><span class="n">${k + 1}</span></li>`;
+    h += `</ol><div class="opool">${perm.filter((ix) => !d.includes(ix)).map((ix) => `<button class="ochip" data-act="ord-add" data-q="${q.id}" data-i="${ix}">${q.items[ix]}</button>`).join('')}</div>`;
+    h += `<div class="pbtns"><button class="btn primary sm" data-act="qcheck" data-q="${q.id}" ${d.length === n ? '' : 'disabled'}>Check</button>${d.length ? `<button class="btn ghost sm" data-act="ord-reset" data-q="${q.id}">Start over</button>` : ''}</div>`;
+    return h;
+  }
+
+  function matchBody(q, st) {
+    const n = q.pairs.length, perm = shuffled(n, q.id + 'm');
+    const d = st ? st.a : (drafts[q.id] || {});
+    let h = '<div class="mlist">';
+    q.pairs.forEach(([l], i) => {
+      const v = d[i];
+      const res = st ? (+v === i ? 'ok' : 'bad') : '';
+      h += `<div class="mrow ${res}"><div class="ml">${l}</div><div class="mr">`;
+      if (st) h += `<span class="mpick">${v != null && v !== '' ? q.pairs[+v][1] : '—'}</span>${res === 'bad' ? `<span class="mfix">${q.pairs[i][1]}</span>` : ''}`;
+      else h += `<div class="mopts">${perm.map((j) => `<button class="mchip ${String(v) === String(j) ? 'on' : ''}" data-act="m-pick" data-q="${q.id}" data-i="${i}" data-v="${j}">${q.pairs[j][1]}</button>`).join('')}</div>`;
+      h += '</div></div>';
+    });
+    h += '</div>';
+    if (!st) { const filled = Object.keys(d).filter((k) => d[k] !== '' && d[k] != null).length; h += `<div class="pbtns"><button class="btn primary sm" data-act="qcheck" data-q="${q.id}" ${filled === n ? '' : 'disabled'}>Check</button></div>`; }
+    return h;
+  }
+
+  function blankBody(q, st) {
+    let bi = 0; const d = drafts[q.id] || [];
+    let h = '<div class="qstem cloze">';
+    for (const p of q.parts) {
+      if (p.t === 'text') { h += p.html; continue; }
+      const i = bi++;
+      if (st) { const ok = st.res?.[i]; h += `<span class="bfill ${ok ? 'ok' : 'bad'}">${escHtml(st.a[i] || '—')}</span>${ok ? '' : ` <span class="bkey">${p.html}</span>`}`; }
+      else h += `<input class="blank" data-blank="${q.id}" data-i="${i}" value="${escHtml(d[i] || '')}" size="${Math.max(4, Math.min(18, textOf(p.html).length + 2))}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="blank ${i + 1}">`;
+    }
+    h += '</div>';
+    if (!st) h += `<div class="pbtns"><button class="btn primary sm" data-act="qcheck" data-q="${q.id}">Check</button><button class="linkbtn" data-act="q-show" data-q="${q.id}">Show answer</button></div>`;
+    return h;
+  }
+
+  function numBody(q, st) {
+    if (st) return `<div class="part ${st.r ? 'ok' : 'bad'}"><span class="pl">${q.label || 'Your answer'}</span><input class="input" value="${escHtml(st.a)}" disabled><span class="unit">${q.unit || ''}</span></div>`;
+    return `<div class="part"><span class="pl">${q.label || 'Your answer'}</span><input class="input" data-num="${q.id}" value="${escHtml(drafts[q.id] || '')}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. 2.3e8" enterkeyhint="done"><span class="unit">${q.unit || ''}</span></div><div class="pbtns"><button class="btn primary sm" data-act="qcheck" data-q="${q.id}">Check</button><button class="linkbtn" data-act="q-show" data-q="${q.id}">Show answer</button></div>`;
+  }
+
+  // grade an order / match / blank / num card from its draft
+  function gradeCheck(q) {
+    if (q.type === 'order') { const a = drafts[q.id] || []; return { a, r: a.every((ix, k) => ix === k) ? 1 : 0 }; }
+    if (q.type === 'match') { const d = drafts[q.id] || {}; const a = q.pairs.map((_, i) => d[i]); return { a, r: a.every((v, i) => +v === i) ? 1 : 0 }; }
+    if (q.type === 'blank') {
+      const blanks = q.parts.filter((p) => p.t === 'blank');
+      const a = blanks.map((_, i) => ($(`[data-blank="${q.id}"][data-i="${i}"]`)?.value ?? (drafts[q.id] || [])[i] ?? '').trim());
+      const res = blanks.map((b, i) => gradeShort(a[i], { answer: b.alts[0], accept: b.alts.slice(1) }));
+      return { a, res, r: res.every(Boolean) ? 1 : 0 };
+    }
+    if (q.type === 'num') {
+      const v = ($(`[data-num="${q.id}"]`)?.value ?? '').trim(); const u = parseExpr(v);
+      const fb = u === null ? { ok: false, why: 'Could not read that number.' } : numFeedback(u, q.value, q.tol);
+      return { a: v, r: fb.ok ? 1 : 0, why: fb.why };
+    }
+    return null;
   }
 
   function feedback(q, st) {
     const ok = st.r === 1;
-    let h = `<div class="fb ${ok ? 'ok' : 'bad'}"><div class="fh">${icon(ok ? 'check' : 'x')}${ok ? 'Correct' : st.a === '' ? 'Answer' : 'Not quite'}</div>`;
+    const gaveUp = st.a === '' || (Array.isArray(st.a) && st.a.every((x) => x === '')) || st.shown;
+    let h = `<div class="fb ${ok ? 'ok' : 'bad'}"><div class="fh">${icon(ok ? 'check' : 'x')}${ok ? 'Correct' : gaveUp ? 'Answer' : 'Not quite'}</div>`;
     if (q.type === 'sa') {
       if (st.a) h += `<div class="muted" style="font-size:14px">You wrote: ${escHtml(st.a)}</div>`;
       h += `<div><b>${q.answer}</b>${q.explain ? (/^\(/.test(textOf(q.explain)) ? ' ' : '. ') + q.explain : ''}</div>`;
-    } else if (q.explain) h += `<div>${q.answer}. ${q.explain}</div>`;
+    } else if (q.type === 'mc') { if (q.explain) h += `<div>${q.answer}. ${q.explain}</div>`; }
+    else if (q.type === 'order') { if (!ok) h += `<div><b>Correct order:</b> ${q.items.join(' → ')}</div>`; if (q.explain) h += `<div>${q.explain}</div>`; }
+    else if (q.type === 'num') { if (!ok) h += `<div>${st.why ? escHtml(st.why) + ' ' : ''}<b>${fmtNum(q.value)}${q.unit ? ' ' + q.unit : ''}</b></div>`; if (q.explain) h += `<div>${q.explain}</div>`; }
+    else if (q.explain) h += `<div>${q.explain}</div>`;
     h += `<div class="fa">`;
     if (q.type === 'sa' && st.a) h += ok ? `<button data-act="override" data-q="${q.id}" data-v="0">Count it wrong</button>` : `<button data-act="override" data-q="${q.id}" data-v="1">I was right</button>`;
+    if (q.type === 'blank' && !ok && !gaveUp) h += `<button data-act="override" data-q="${q.id}" data-v="1">I was right</button>`;
     h += `<button data-act="retry" data-q="${q.id}">Try again</button></div></div>`;
     return h;
   }
@@ -269,7 +354,9 @@
         const v = st.vals?.[i] ?? ''; const res = st.res?.[i];
         const cls = res ? (res.ok ? 'ok' : 'bad') : '';
         const why = res ? (res.ok ? 'Correct' : res.why || 'Not quite') : '';
-        return `<div class="part ${cls}"><span class="pl">${c.label || (p.checks.length > 1 ? `Part ${i + 1}` : 'Answer')}</span><input class="input" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-pin="${id}" data-i="${i}" value="${escHtml(v)}" placeholder="e.g. 2.3e8" enterkeyhint="done"><span class="unit">${c.unit || ''}</span>${res ? `<span class="why">${why}</span>` : ''}</div>`;
+        const lab = c.label || (p.checks.length > 1 ? `Part ${i + 1}` : 'Answer');
+        if (c.type === 'choice') return `<div class="part pchoice ${cls}"><span class="pl">${lab}</span><div class="mopts">${c.options.map((o, j) => `<button class="mchip ${String(v) === String(j) ? 'on' : ''}" data-act="pick" data-p="${id}" data-i="${i}" data-v="${j}">${o}</button>`).join('')}</div>${res ? `<span class="why">${res.ok ? 'Correct' : `Answer: ${c.options[c.answer]}`}</span>` : ''}</div>`;
+        return `<div class="part ${cls}"><span class="pl">${lab}</span><input class="input" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-pin="${id}" data-i="${i}" value="${escHtml(v)}" placeholder="e.g. 2.3e8" enterkeyhint="done"><span class="unit">${c.unit || ''}</span>${res ? `<span class="why">${why}</span>` : ''}</div>`;
       }).join('') + '</div>';
     }
     const nh = st.hints || 0;
@@ -462,13 +549,9 @@
     h += `<div class="reading" id="reading">${s.html}</div>`;
     h += `<div class="hidden-reading" id="reading-hidden" hidden>The reading is hidden while you recall.<button class="btn sm" data-act="recall-show">Show reading</button></div>`;
     if (s.recall.length) {
-      const rated = s.recall.filter((_, i) => S.recall[recallId(L.id, n, i)] != null).length;
-      h += `<div class="secthead" id="recall"><h2>Close and recall</h2><span class="r" id="recall-count">${rated}/${s.recall.length}</span></div>`;
-      h += `<div class="recall"><div class="recall-intro"><p>Hide the reading, answer each prompt out loud, then check the text. Shaky ones get starred.</p><button class="btn sm" data-act="recall-hide" id="recall-toggle">Hide reading</button></div>`;
-      h += s.recall.map((t, i) => {
-        const rid = recallId(L.id, n, i); const v = S.recall[rid];
-        return `<div class="rp"><span class="rn">${i + 1}</span><span class="rt">${t}</span><div class="ra"><button class="y ${v === 1 ? 'on' : ''}" data-act="rate" data-id="${rid}" data-v="1">Got it</button><button class="n ${v === 0 ? 'on' : ''}" data-act="rate" data-id="${rid}" data-v="0">Shaky</button></div></div>`;
-      }).join('') + '</div>';
+      h += `<div class="secthead" id="recall"><h2>Close and recall</h2><span class="r" data-count="recall"></span></div>`;
+      h += `<div class="recall"><div class="recall-intro"><p>Hide the reading. Say each answer out loud, then answer the check under it.</p><button class="btn sm" data-act="recall-hide" id="recall-toggle">Hide reading</button></div>`;
+      h += s.recall.map((r, i) => `<div class="rp"><span class="rn">${i + 1}</span><span class="rt">${r.html}</span></div>${r.checks.map((cid) => qCard(cid)).join('')}`).join('') + '</div>';
     }
     if (s.quiz.length) {
       h += `<div class="secthead" id="quiz"><h2>Check yourself</h2><span class="r" data-count="quiz"></span></div>`;
@@ -490,6 +573,7 @@
   function updateSectionCounters() {
     const s = current.sec; if (!s) return;
     const q = $('[data-count="quiz"]'); if (q) q.textContent = `${correctN(s.quiz)}/${s.quiz.length} correct`;
+    const rc = recallChecks(s); const rcel = $('[data-count="recall"]'); if (rcel) rcel.textContent = rc.length ? `${correctN(rc)}/${rc.length} correct` : '';
     const p = $('[data-count="problems"]'); if (p) p.textContent = `${correctN(s.examples)}/${s.examples.length} solved`;
   }
 
@@ -512,19 +596,17 @@
       sec = itemLabel(id);
       const d = res === 1 ? 'ok' : res === 0 ? 'bad' : '';
       const lvl = isP(id) && it.level ? ` · ${LEVEL[it.level]}` : '';
-      const tl = { 'Multiple choice': 'MC', 'Short answer': 'Short', Calculation: 'Calc' }[typeLabel(id)] || typeLabel(id);
-      return `<a class="bi" href="#/item/${id}"><span class="bm">${lesson.short} · ${sec.replace('Example ', 'Ex ')} · ${tl}${lvl}${starred(id) ? ` <span class="s">${icon('star')}</span>` : ''}</span><span class="bt">${stripFigures(text)}</span><span class="dot ${d}"></span></a>`;
+      const tl = { 'Multiple choice': 'MC', 'Short answer': 'Short', Calculation: 'Calc', 'Put in order': 'Order', Matching: 'Match', 'Fill in the blanks': 'Fill-in', Numeric: 'Numeric' }[typeLabel(id)] || typeLabel(id);
+      return `<a class="bi" href="#/item/${id}"><span class="bm">${lesson.short} · ${sec.replace('Example ', 'Ex ')} · ${tl}${lvl}${starred(id) ? ` <span class="s">${icon('star')}</span>` : ''}</span><span class="bt">${stripFigures(text) || (isQ(id) && Q[id].type === 'order' ? 'Put in order: ' + Q[id].items.slice().sort().join(', ') : isQ(id) && Q[id].type === 'match' ? 'Match: ' + Q[id].pairs.map((x) => x[0]).join(', ') : '')}</span><span class="dot ${d}"></span></a>`;
     }
-    const m = id.match(/^(.*)-r(\d+)-(\d+)$/); if (!m) return '';
-    lesson = LBY[m[1]]; text = recallText(id) || '';
-    return `<a class="bi" href="#/l/${m[1]}/s/${m[2]}"><span class="bm">${lesson?.short || ''} · §${m[2]} · Recall prompt <span class="s">${icon('star')}</span></span><span class="bt">${text}</span><span class="dot ${S.recall[id] === 0 ? 'part' : ''}"></span></a>`;
+    return '';
   }
   const stripFigures = (html) => html.replace(/<figure[\s\S]*?<\/figure>/g, '').replace(/<\/?p>/g, ' ');
 
   function allItems() {
     const out = [];
     for (const L of LESSONS) {
-      for (const s of L.sections) { out.push(...s.quiz, ...s.examples); }
+      for (const s of L.sections) { out.push(...recallChecks(s), ...s.quiz, ...s.examples); }
       out.push(...L.final);
     }
     return out;
@@ -536,13 +618,17 @@
       const it = Q[id] || P[id];
       if (lessons && !lessons.has(it.lesson)) return false;
       const kind = isQ(id) ? it.type : (it.kind === 'calc' ? 'calc' : it.kind);
-      if (f.type && f.type !== 'all') { if (f.type === 'calc' ? !(isP(id) && it.kind === 'calc') : kind !== f.type) return false; }
+      if (f.type && f.type !== 'all') {
+        if (f.type === 'calc') { if (!(isP(id) && it.kind === 'calc')) return false; }
+        else if (f.type === 'recall') { if (!(isQ(id) && it.recall)) return false; }
+        else if (kind !== f.type) return false;
+      }
       const r = resultOf(id);
       if (f.status === 'new' && r !== undefined) return false;
       if (f.status === 'missed' && r !== 0) return false;
       if (f.status === 'correct' && r !== 1) return false;
       if (f.status === 'starred' && !starred(id)) return false;
-      if (needle && !textOf(it.stem + ' ' + (it.choices || []).join(' ')).toLowerCase().includes(needle)) return false;
+      if (needle && !textOf(it.stem + ' ' + (it.choices || []).join(' ') + (it.items || []).join(' ') + (it.pairs || []).flat().join(' ')).toLowerCase().includes(needle)) return false;
       return true;
     });
   }
@@ -561,11 +647,11 @@
       const next = on ? selected.filter((x) => x !== L.id) : [...selected, L.id];
       return `<a class="chip ${on ? 'on' : ''}" href="${href({ lesson: next.length ? next.join(',') : 'all' })}">${L.short}</a>`;
     }).join('') + '</div>';
-    const types = [['all', 'All'], ['mc', 'Multiple choice'], ['sa', 'Short answer'], ['calc', 'Calculation']];
+    const types = [['all', 'All'], ['mc', 'Multiple choice'], ['sa', 'Short answer'], ['calc', 'Calculation'], ['recall', 'Recall checks']];
     h += `<div class="flabel">Type</div><div class="chips">` + types.map(([k, l]) => `<a class="chip ${f.type === k ? 'on' : ''}" href="${href({ type: k })}">${l}</a>`).join('') + '</div>';
     const sts = [['all', 'All'], ['new', 'New'], ['missed', 'Missed'], ['correct', 'Correct'], ['starred', 'Starred']];
     h += `<div class="flabel">Status</div><div class="chips">` + sts.map(([k, l]) => `<a class="chip ${f.status === k ? 'on' : ''}" href="${href({ status: k })}">${l}</a>`).join('') + '</div>';
-    h += `<div class="row" style="margin-top:14px"><span class="summary-line grow" style="margin:0"><b>${ids.length}</b> shown</span>${ids.some(isQ) ? `<button class="btn sm" data-act="practice-list">${icon('bolt')} Practice these</button>` : ''}</div>`;
+    h += `<div class="row" style="margin-top:14px"><span class="summary-line grow" style="margin:0"><b>${ids.length}</b> shown</span>${ids.some((x) => isQ(x) && ['mc', 'sa'].includes(Q[x].type)) ? `<button class="btn sm" data-act="practice-list">${icon('bolt')} Practice these</button>` : ''}</div>`;
     h += ids.length ? `<div class="bank">${ids.slice(0, bankLimit).map(bankRow).join('')}</div>` : `<div class="empty">No items match these filters.</div>`;
     if (ids.length > bankLimit) h += `<button class="btn more" data-act="more">Show ${Math.min(60, ids.length - bankLimit)} more</button>`;
     return { tab: 'problems', html: h, wide: false, keepScroll: !!query._keep };
@@ -589,17 +675,16 @@
   // -------- review
   function viewReview(query) {
     const tab = query.tab || 'starred';
-    const stars = Object.keys(S.star).filter((id) => isQ(id) || isP(id) || recallText(id)).sort((a, b) => S.star[b] - S.star[a]);
+    const stars = Object.keys(S.star).filter((id) => isQ(id) || isP(id)).sort((a, b) => S.star[b] - S.star[a]);
     const missed = allItems().filter((id) => resultOf(id) === 0);
-    const shaky = Object.keys(S.recall).filter((id) => S.recall[id] === 0 && recallText(id));
-    const lists = { starred: stars, missed, recall: shaky };
+    const lists = { starred: stars, missed };
     const ids = lists[tab] || stars;
     let h = `<div class="eyebrow">Review</div><h1>Starred and missed</h1><p class="lede">Before the competition, reread the summary sheets and work through this list.</p>`;
-    h += `<div class="chips" style="margin-top:14px">` + [['starred', 'Starred', stars.length], ['missed', 'Missed', missed.length], ['recall', 'Shaky recall', shaky.length]].map(([k, l, n]) => `<a class="chip ${tab === k ? 'on' : ''}" href="#/review?tab=${k}">${l} <span class="ct">${n}</span></a>`).join('') + '</div>';
-    const qids = ids.filter(isQ);
+    h += `<div class="chips" style="margin-top:14px">` + [['starred', 'Starred', stars.length], ['missed', 'Missed', missed.length]].map(([k, l, n]) => `<a class="chip ${tab === k ? 'on' : ''}" href="#/review?tab=${k}">${l} <span class="ct">${n}</span></a>`).join('') + '</div>';
+    const qids = ids.filter((id) => isQ(id) && ['mc', 'sa'].includes(Q[id].type));
     if (qids.length) h += `<div class="row" style="margin:10px 0 0"><span class="grow summary-line" style="margin:0"><b>${qids.length}</b> questions can be drilled as a quick round</span><button class="btn sm primary" data-act="practice-review" data-tab="${tab}">${icon('bolt')} Drill</button></div>`;
     sessionStorage.setItem('sb.list', JSON.stringify(ids.filter((id) => isQ(id) || isP(id))));
-    if (!ids.length) h += `<div class="empty">${tab === 'recall' ? 'Recall prompts you mark “Shaky” show up here.' : tab === 'missed' ? 'Nothing missed yet.' : 'Nothing starred yet. Misses are starred automatically, and you can star anything with the star button.'}</div>`;
+    if (!ids.length) h += `<div class="empty">${tab === 'missed' ? 'Nothing missed yet.' : 'Nothing starred yet. Misses are starred automatically, and you can star anything with the star button.'}</div>`;
     else h += `<div class="bank">${ids.map(bankRow).join('')}</div>`;
     if (tab === 'starred' && stars.length) h += `<p style="margin-top:16px"><button class="btn sm" data-act="clear-fixed">Unstar items you've since answered correctly</button></p>`;
     return { tab: 'review', html: h };
@@ -738,7 +823,7 @@
       case 'sa-check': { const inp = $(`[data-sa="${id}"]`); const v = inp.value.trim(); if (!v) { inp.focus(); return; } recordQ(id, v, gradeShort(v, Q[id]) ? 1 : 0); refresh(id); break; }
       case 'sa-show': recordQ(id, '', 0); refresh(id); break;
       case 'override': { const st = S.q[id]; st.r = +t.dataset.v; if (st.r) delete S.star[id]; else S.star[id] = Date.now(); save(); refresh(id); break; }
-      case 'retry': fresh.add(id); refresh(id); break;
+      case 'retry': fresh.add(id); drafts[id] = undefined; refresh(id); break;
       case 'star': setStar(id, !starred(id)); { const on = starred(id); t.classList.toggle('on', on); t.setAttribute('aria-label', on ? 'Unstar' : 'Star'); toast(on ? 'Starred for review' : 'Removed from review'); } break;
       case 'reveal': { const s = t.nextElementSibling; s.hidden = !s.hidden; t.textContent = s.hidden ? 'Show solution' : 'Hide solution'; break; }
       case 'zoom': { const img = t.querySelector('img'); const z = document.createElement('div'); z.className = 'zoom' + (innerWidth < 700 ? ' zoom-wide' : ''); z.innerHTML = `<div class="plate"><img src="${img.src}" alt=""></div>`; document.body.appendChild(z); break; }
@@ -748,12 +833,26 @@
       case 'sol': { if (openSol.has(id)) openSol.delete(id); else { openSol.add(id); const st = S.p[id] || {}; recordP(id, { sol: true }); if (P[id].checks.length && st.r == null) recordP(id, { r: 0 }); } refresh(id); break; }
       case 'grade': recordP(id, { r: +t.dataset.v }); if (+t.dataset.v === 1) { /* keep any manual star */ } refresh(id); break;
       case 'pcheck': checkProblem(id); break;
-      case 'rate': {
-        const v = +t.dataset.v; S.recall[id] = v; if (v === 0) S.star[id] = Date.now(); else delete S.star[id]; save();
-        const row = t.closest('.ra'); $$('button', row).forEach((b) => b.classList.toggle('on', b === t));
-        const sec = current.sec; if (sec) { const { parts } = parseHash(); const c = sec.recall.filter((_, i) => S.recall[recallId(parts[1], sec.num, i)] != null).length; const el = $('#recall-count'); if (el) el.textContent = `${c}/${sec.recall.length}`; }
-        break;
+      case 'ord-add': { const d = drafts[id] = drafts[id] || []; d.push(+t.dataset.i); refresh(id); break; }
+      case 'ord-del': { const d = drafts[id] || []; d.splice(+t.dataset.k, 1); refresh(id); break; }
+      case 'ord-reset': drafts[id] = []; refresh(id); break;
+      case 'm-pick': { const d = drafts[id] = drafts[id] || {}; d[t.dataset.i] = t.dataset.v; refresh(id); break; }
+      case 'qcheck': {
+        const q = Q[id];
+        if (q.type === 'blank') drafts[id] = $$(`[data-blank="${id}"]`).map((i) => i.value);
+        const g = gradeCheck(q); if (!g) break;
+        recordQ(id, g.a, g.r);
+        if (g.res) S.q[id].res = g.res;
+        if (g.why) S.q[id].why = g.why;
+        save(); drafts[id] = undefined; refresh(id); break;
       }
+      case 'q-show': {
+        const q = Q[id]; const n = q.type === 'blank' ? q.parts.filter((x) => x.t === 'blank').length : 0;
+        recordQ(id, q.type === 'blank' ? Array(n).fill('') : '', 0); S.q[id].shown = true;
+        if (q.type === 'blank') S.q[id].res = Array(n).fill(false);
+        save(); refresh(id); break;
+      }
+      case 'pick': { const st = S.p[id] || {}; st.vals = st.vals || []; st.vals[+t.dataset.i] = t.dataset.v; S.p[id] = st; save(); refresh(id); break; }
       case 'recall-hide': {
         readingHidden = !readingHidden;
         $('#reading').hidden = readingHidden; $('#reading-hidden').hidden = !readingHidden; t.textContent = readingHidden ? 'Show reading' : 'Hide reading';
@@ -763,8 +862,8 @@
       }
       case 'recall-show': { readingHidden = false; $('#reading').hidden = false; $('#reading-hidden').hidden = true; const tg = $('#recall-toggle'); if (tg) tg.textContent = 'Hide reading'; break; }
       case 'more': bankLimit += 60; { const y = scrollY; render(); scrollTo(0, y); } break;
-      case 'practice-list': { let list = []; try { list = JSON.parse(sessionStorage.getItem('sb.list')); } catch (er) { /* none */ } const qs = list.filter(isQ); startRunner({ mode: 'drill', ids: weightedPick(qs, Math.min(30, qs.length)), timer: 0 }); break; }
-      case 'practice-review': { const tab = t.dataset.tab; const ids = tab === 'missed' ? allItems().filter((x) => resultOf(x) === 0) : Object.keys(S.star); const qs = ids.filter(isQ); startRunner({ mode: 'drill', ids: weightedPick(qs, Math.min(30, qs.length)), timer: 0 }); break; }
+      case 'practice-list': { let list = []; try { list = JSON.parse(sessionStorage.getItem('sb.list')); } catch (er) { /* none */ } const qs = list.filter((x) => isQ(x) && ['mc', 'sa'].includes(Q[x].type)); startRunner({ mode: 'drill', ids: weightedPick(qs, Math.min(30, qs.length)), timer: 0 }); break; }
+      case 'practice-review': { const tab = t.dataset.tab; const ids = tab === 'missed' ? allItems().filter((x) => resultOf(x) === 0) : Object.keys(S.star); const qs = ids.filter((x) => isQ(x) && ['mc', 'sa'].includes(Q[x].type)); startRunner({ mode: 'drill', ids: weightedPick(qs, Math.min(30, qs.length)), timer: 0 }); break; }
       case 'clear-fixed': { let n = 0; for (const k of Object.keys(S.star)) if (resultOf(k) === 1) { delete S.star[k]; n++; } save(); toast(`Unstarred ${n} item${n === 1 ? '' : 's'}`); render(); break; }
       case 'final-start': { const L = LBY[t.dataset.l]; startRunner({ mode: 'final', ids: [...L.final], timer: 0, minutes: L.finalMinutes, lesson: L.id }); break; }
       case 'r-choose': runnerAnswer(t.dataset.l); break;
@@ -792,8 +891,10 @@
   }
 
   function checkProblem(id) {
-    const p = P[id]; const vals = $$(`[data-pin="${id}"]`).map((i) => i.value.trim());
+    const p = P[id]; const st0 = S.p[id] || {};
+    const vals = p.checks.map((c, i) => (c.type === 'choice' ? (st0.vals?.[i] ?? '') : ($(`[data-pin="${id}"][data-i="${i}"]`)?.value ?? '').trim()));
     const res = p.checks.map((c, i) => {
+      if (c.type === 'choice') return vals[i] === '' ? { ok: false, why: 'Pick one.' } : { ok: +vals[i] === c.answer, why: '' };
       const u = parseExpr(vals[i]);
       if (u === null) return { ok: false, why: vals[i] ? 'Could not read that number. Try 2.3e8 or 2.3*10^8.' : 'Enter a value.' };
       return numFeedback(u, c.value, c.tol);
@@ -809,6 +910,9 @@
     inp.files[0].text().then((txt) => { const s = JSON.parse(txt); if (s.v !== 1) throw new Error('bad'); S = { ...blank(), ...s }; save(); applyTheme(); toast('Progress restored'); render(); }).catch(() => toast('That file could not be read'));
   });
   document.addEventListener('input', (e) => {
+    const bl = e.target.closest('[data-blank]');
+    if (bl) { const d = drafts[bl.dataset.blank] = drafts[bl.dataset.blank] || []; d[+bl.dataset.i] = bl.value; }
+    const nm = e.target.closest('[data-num]'); if (nm) drafts[nm.dataset.num] = nm.value;
     const pin = e.target.closest('[data-pin]');
     if (pin) { const st = S.p[pin.dataset.pin] || {}; st.vals = st.vals || []; st.vals[+pin.dataset.i] = pin.value; S.p[pin.dataset.pin] = st; save(); }
     const se = e.target.closest('[data-search]');
@@ -827,6 +931,7 @@
     if (e.key === 'Enter' && typing) {
       if (e.target.dataset.sa) { e.preventDefault(); $(`[data-act="sa-check"][data-q="${e.target.dataset.sa}"]`)?.click(); return; }
       if (e.target.dataset.pin) { e.preventDefault(); checkProblem(e.target.dataset.pin); return; }
+      if (e.target.dataset.blank || e.target.dataset.num) { e.preventDefault(); $(`[data-act="qcheck"][data-q="${e.target.dataset.blank || e.target.dataset.num}"]`)?.click(); return; }
       if (e.target.id === 'rsa') { e.preventDefault(); if (runner?.answered) runnerNext(); else $('[data-act="r-sa"]')?.click(); return; }
     }
     if (!runner || parseHash().parts[0] !== 'round') return;

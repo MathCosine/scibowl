@@ -112,6 +112,7 @@ const BLOCK_CMDS = {
   section: 'sg', subsection: 'sg', probpage: 'g', solpage: 'g',
   q: 'g', mc: 'gggg', sa: '', accept: 'g', key: 'gg', hint: 'g', numans: 'ogg', level: 'g',
   ans: 'g', setcounter: 'gg', sitefig: 'g', widget: 'g', figcaption: 'g',
+  ck: 'g', cmc: 'gggg', csa: '', corder: 'g', cmatch: 'g', cblank: 'g', choice: 'ogg',
   newpage: '', vfill: '', medskip: '', smallskip: '', bigskip: '', columnbreak: '', clearpage: '',
 };
 const IGNORE_BLOCK = new Set(['newpage', 'vfill', 'medskip', 'smallskip', 'bigskip', 'columnbreak', 'clearpage', 'setcounter']);
@@ -373,4 +374,5 @@ export function preambleMacros(pre) {
 }
 
 export { readGroup, readOpt, splitTop, findEnd };
+export { splitItems as splitListItems };
 export function setContext(c) { CTX = c; }

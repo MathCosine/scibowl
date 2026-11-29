@@ -101,12 +101,33 @@ So $g$ grows \textbf{linearly} from zero at the center to $g_0$ at the surface, 
 \begin{recallbox}
 \begin{enumerate}[nosep]
 \item Write Newton's law of gravitation. Who measured $G$, how, and why is it called ``weighing the Earth''?
+\ck{Cavendish's 1798 torsion-balance experiment is called ``weighing the Earth'' because measuring $G$ let him calculate:}\cmc{The value of $g$}{Earth's radius}{Earth's mass}{The Moon's density}\key{Y}{With $G$ known, $g = GM/R^2$ gives $M$.}
 \item Explain the Moon test with the factor $1/3600$.
+\ck{The Moon is about 60 Earth radii away. Earth's gravitational field there is what fraction of $g$?}\cmc{$1/60$}{$1/360$}{$1/3600$}{$1/216{,}000$}\key{Y}{$g \propto 1/r^2$: $1/60^2 = 1/3600$, which matches the Moon's centripetal acceleration.}
 \item Write $g$ at height $h$, and $g$ in terms of density and radius.
+\ck{At the ISS's height (400 km), $g$ is closest to what percentage of its surface value?}\cmc{11\%}{50\%}{89\%}{100\%}\key{Y}{$(6370/6770)^2 = 0.89$. Astronauts float because they are falling, not because gravity is gone.}
 \item State both parts of the shell theorem. Derive $g(r)$ inside a uniform sphere and sketch $g$ vs.\ $r$.
+\ck{Inside a uniform solid sphere, the gravitational field at distance $r$ from the center is proportional to:}\cmc{$r$}{$1/r$}{$1/r^2$}{It is constant}\key{W}{Only the mass inside $r$ pulls: $M_{\text{enc}} \propto r^3$, so $g \propto r^3/r^2 = r$.}
 \item Why is motion through a tunnel through Earth simple harmonic, and what is its period?
+\ck{A ball dropped into a tunnel through a uniform Earth oscillates. What is the period of one full round trip?}\numans[period@4]{84.4}{min}\key{}{$T = 2\pi\sqrt{R/g} \approx 84$ min, the same as a surface-skimming orbit.}
 \end{enumerate}
 \end{recallbox}
+
+\begin{quizbox}
+\q{If the distance between two masses is tripled, the gravitational force between them becomes:}
+\mc{1/3 as large}{1/9 as large}{3 times larger}{9 times larger}
+\key{X}{Inverse square: $1/3^2$.}
+\q{Who measured the gravitational constant $G$ in 1798?}\sa
+\key{Henry Cavendish}{With a torsion balance and lead spheres.}
+\accept{Cavendish}
+\q{A planet has the same density as Earth but twice its radius. Its surface gravity is:}
+\mc{$g/2$}{$g$}{$2g$}{$4g$}
+\key{Y}{$g = \tfrac43\pi G\rho R$, so $g \propto R$ at fixed density.}
+\q{Inside a uniform spherical shell of mass, the net gravitational force on an object is:}
+\mc{Zero}{Constant and nonzero}{Proportional to $r$}{Proportional to $1/r^2$}
+\key{W}{Shell theorem, part two.}
+\end{quizbox}
+
 
 \probpage{Examples 1--2: Gravitational force and field}
 
@@ -216,11 +237,31 @@ For Earth, $v_{\text{esc}} = 11.2$ km/s. For the Moon, 2.4 km/s; Jupiter, 60 km/
 \begin{recallbox}
 \begin{enumerate}[nosep]
 \item Derive $U = -GMm/r$ from the force by integration. Where is $U = 0$?
+\cblank{Gravitational potential energy $U = -GMm/r$ is chosen to be zero at [[infinity|infinite distance|r = infinity|infinitely far]].}\key{}{Then $U$ is negative everywhere else.}
 \item Why is $U$ negative? Show that it reduces to $mgh$ near the surface.
+\ck{Gravitational potential energy is negative because:}\cmc{Gravity points downward}{Energy must be added to pull the masses apart to infinity, where $U = 0$}{Mass can be negative}{Kinetic energy is always positive}\key{X}{A bound system has less energy than the separated masses.}
 \item Derive the escape speed. What doesn't it depend on? Give Earth's value.
+\ck{What is the escape speed from Earth's surface?}\numans[escape speed]{11.2}{km/s}\key{}{$v = \sqrt{2gR} = \sqrt{2(9.8)(6.37\times10^6)} = 11.2$ km/s.}
 \item How does the sign of $E$ tell you whether an object escapes?
+\ck{Match each total energy to what happens to the object.}\cmatch{$E < 0$ :: bound: it comes back; $E = 0$ :: just escapes, ending at rest; $E > 0$ :: escapes with speed to spare}\key{}{$E = K + U$ with $U = 0$ at infinity.}
 \end{enumerate}
 \end{recallbox}
+
+\begin{quizbox}
+\q{What is Earth's escape speed, in kilometers per second?}\sa
+\key{11.2 km/s}{$\sqrt{2gR}$.}
+\accept{11.2; 11}
+\q{The escape speed from a planet's surface depends on:}
+\mc{The escaping object's mass}{The direction of launch}{The planet's mass and radius}{All of these}
+\key{Y}{$v = \sqrt{2GM/R}$: $m$ cancels, and energy is a scalar.}
+\q{Gravitational potential energy between two masses varies with their separation $r$ as:}
+\mc{$1/r$}{$1/r^2$}{$r$}{$1/r^3$}
+\key{W}{$U = -GMm/r$; the force goes as $1/r^2$.}
+\q{A planet has Earth's radius and four times Earth's mass. Its escape speed is:}
+\mc{The same as Earth's}{Twice Earth's}{Four times Earth's}{Sixteen times Earth's}
+\key{X}{$v \propto \sqrt{M}$ at fixed $R$.}
+\end{quizbox}
+
 
 \probpage{Examples 5--7: Potential energy and escape}
 
@@ -322,11 +363,31 @@ From $mv^2 = GMm/r$:
 \begin{recallbox}
 \begin{enumerate}[nosep]
 \item Derive $v$ and $T$ for a circular orbit. What don't they depend on?
+\ck{Two satellites share the same circular orbit, but one is 10 times as massive. Compared with the lighter one, the heavier one moves:}\cmc{10 times faster}{$\sqrt{10}$ times faster}{At the same speed}{10 times slower}\key{Y}{$v = \sqrt{GM/r}$: the satellite's mass cancels.}
 \item Give the speed and period for a surface-skimming orbit and the altitude of geostationary orbit.
+\ck{What is the altitude of a geostationary orbit above Earth's surface?}\numans[altitude]{35800}{km}\key{}{Radius 42,200 km minus Earth's radius 6,400 km.}
 \item Derive $K$, $U$, and $E$ for a circular orbit and the relations between them.
+\ck{A satellite in a circular orbit has total energy $E$. Its kinetic energy is:}\cmc{$E$}{$-E$}{$2E$}{$-E/2$}\key{X}{$K = GMm/2r = -E$, and $U = 2E$.}
 \item Explain the drag paradox in terms of energy.
+\ck{As atmospheric drag lowers a satellite's circular orbit, its potential energy decreases by:}\cmc{The same amount its kinetic energy increases}{Twice as much as its kinetic energy increases}{Half as much as its kinetic energy increases}{Nothing; only $K$ changes}\key{X}{$\Delta U = 2\Delta E$ and $\Delta K = -\Delta E$: gravity does more positive work than drag does negative work, so the satellite speeds up.}
 \end{enumerate}
 \end{recallbox}
+
+\begin{quizbox}
+\q{Compared with a satellite in a lower circular orbit, one in a higher circular orbit has:}
+\mc{Higher speed and longer period}{Lower speed and longer period}{Lower speed and shorter period}{Higher speed and shorter period}
+\key{X}{$v \propto r^{-1/2}$, $T \propto r^{3/2}$.}
+\q{The period of a geostationary satellite is:}
+\mc{12 hours}{23 hours 56 minutes}{24 hours 50 minutes}{27.3 days}
+\key{X}{One sidereal day.}
+\q{At any given radius, the escape speed is how many times the circular orbital speed?}\sa
+\key{$\sqrt2$}{$\sqrt{2GM/r}$ versus $\sqrt{GM/r}$.}
+\accept{1.414; 1.41; sqrt 2; sqrt(2); root 2; square root of 2}
+\q{The total mechanical energy of a satellite in a circular orbit is:}
+\mc{Positive}{Zero}{Negative}{Infinite}
+\key{Y}{$E = -GMm/2r$: bound.}
+\end{quizbox}
+
 
 \probpage{Examples 8--9: Circular orbits}
 
@@ -456,12 +517,33 @@ The \term{vis-viva equation} comes from $E = \frac12mv^2 - \frac{GMm}{r} = -\fra
 \begin{recallbox}
 \begin{enumerate}[nosep]
 \item State Kepler's three laws. Who supplied the data?
+\ck{Match each of Kepler's laws to its statement.}\cmatch{First law :: orbits are ellipses with the Sun at one focus; Second law :: a planet sweeps out equal areas in equal times; Third law :: $T^2 \propto a^3$}\key{}{Published 1609 (first two) and 1619 (third), from Tycho Brahe's data.}
 \item Define $a$, $e$, $r_p$, $r_a$. Express $r_p$ and $r_a$ in terms of $a$ and $e$.
+\ck{An orbit has semi-major axis 2.0 AU and eccentricity 0.50. How far is perihelion from the Sun?}\numans[perihelion distance]{1.0}{AU}\key{}{$r_p = a(1 - e) = 2.0(0.50) = 1.0$ AU. Aphelion is $a(1 + e) = 3.0$ AU.}
 \item Derive the second law from angular momentum conservation. Why is there no torque?
+\ck{Kepler's second law follows from conservation of:}\cmc{Energy}{Angular momentum}{Linear momentum}{Mass}\key{X}{Gravity points at the Sun, so it exerts no torque about it.}
 \item Write the third law in SI and in AU--year form. How is it used to find masses?
+\ck{A body orbits the Sun with a semi-major axis of 9.0 AU. What is its period?}\numans[period]{27}{years}\key{}{$T = a^{3/2} = 9^{1.5} = 27$ years.}
 \item Write the energy of an elliptical orbit and the vis-viva equation; check both limits.
+\ck{In the vis-viva equation $v^2 = GM(2/r - 1/a)$, letting $a \to \infty$ gives:}\cmc{The escape speed}{The circular orbital speed}{Zero}{The speed of light}\key{W}{$v^2 = 2GM/r$, a parabolic (just-escaping) orbit.}
 \end{enumerate}
 \end{recallbox}
+
+\begin{quizbox}
+\q{Kepler derived his laws from the planetary observations of:}
+\mc{Copernicus}{Galileo}{Tycho Brahe}{Newton}
+\key{Y}{The most precise naked-eye data ever taken.}
+\q{An asteroid orbits the Sun with a semi-major axis of 4 AU. Its period is:}
+\mc{4 years}{8 years}{16 years}{64 years}
+\key{X}{$T = 4^{3/2} = 8$.}
+\q{At what point in its orbit does a planet move fastest?}\sa
+\key{Perihelion}{Closest to the Sun, by Kepler's second law.}
+\accept{perigee; closest approach; closest point}
+\q{The total energy of an elliptical orbit depends only on its:}
+\mc{Eccentricity}{Semi-major axis}{Perihelion distance}{Orbital speed at aphelion}
+\key{X}{$E = -GMm/2a$.}
+\end{quizbox}
+
 
 \probpage{Examples 12--13: Kepler's laws}
 
@@ -590,12 +672,33 @@ In a system like Sun--Earth, there are five points where a small object can stay
 \begin{recallbox}
 \begin{enumerate}[nosep]
 \item Match $E < 0$, $E = 0$, $E > 0$ to orbit shapes and eccentricities.
+\ck{Match each orbit shape to its eccentricity.}\cmatch{Circle :: $e = 0$; Ellipse :: $0 < e < 1$; Parabola :: $e = 1$; Hyperbola :: $e > 1$}\key{}{Circles and ellipses are bound ($E < 0$); parabolas have $E = 0$; hyperbolas $E > 0$.}
 \item Describe the two burns of a Hohmann transfer. Why does the satellite end up slower?
+\ck{In a Hohmann transfer from a lower to a higher circular orbit, the two engine burns are:}\cmc{Both forward}{Both backward}{Forward, then backward}{Backward, then forward}\key{W}{Both speed the craft up, yet it ends slower than it started because climbing converts kinetic energy to potential energy.}
 \item Why are there two tidal bulges? Why does the Moon beat the Sun for tides?
+\ck{The Moon raises bigger tides on Earth than the Sun does, even though the Sun pulls harder, because the tidal (stretching) force depends on distance as:}\cmc{$1/d$}{$1/d^2$}{$1/d^3$}{It doesn't depend on distance}\key{Y}{The difference in pull across Earth falls off as $1/d^3$; the Moon is so much closer that it wins by a factor of about 2.2.}
 \item When do spring and neap tides happen?
+\ck{Tides with the smallest range, which happen at first and third quarter moon, are called:}\csa\key{Neap tides}{Spring tides (biggest range) happen at new and full moon.}\accept{neap; neap tide}
 \item Name the five Lagrange points, which are stable, and a spacecraft at L2.
+\ck{Match each Lagrange point to what is found there.}\cmatch{Sun--Earth L1 :: the SOHO solar observatory; Sun--Earth L2 :: the James Webb Space Telescope; Sun--Jupiter L4 and L5 :: Trojan asteroids}\key{}{L4 and L5 are the only stable points.}
 \end{enumerate}
 \end{recallbox}
+
+\begin{quizbox}
+\q{An object with positive total energy relative to the Sun follows what kind of path?}\sa
+\key{Hyperbola}{Interstellar visitors like `Oumuamua do this.}
+\accept{hyperbolic; hyperbolic orbit; hyperbolic path}
+\q{Spring tides occur when the Sun, Earth, and Moon are:}
+\mc{In a straight line}{At right angles}{At $45^\circ$}{Arranged in any way during summer}
+\key{W}{New or full moon: the bulges add.}
+\q{The James Webb Space Telescope orbits near which Sun--Earth Lagrange point?}
+\mc{L1}{L2}{L3}{L4}
+\key{X}{About 1.5 million km beyond Earth.}
+\q{A moon that comes closer to its planet than what distance is torn apart by tidal forces?}\sa
+\key{Roche limit}{Saturn's rings lie mostly inside it.}
+\accept{Roche; the Roche limit}
+\end{quizbox}
+
 
 \probpage{Examples 16--18: Orbit types, tides, and transfers}
 
@@ -651,6 +754,19 @@ Transfer ellipse: $a = (1.0 + 1.52)/2 = 1.26$ AU. Period: $T = a^{3/2} = 1.26^{1
 \end{itemize}
 \end{tipbox}
 
+\begin{quizbox}
+\q{Who computed Neptune's position from irregularities in the orbit of Uranus?}
+\mc{Johann Galle}{Urbain Le Verrier}{William Herschel}{Edmond Halley}
+\key{X}{Galle then found it at the telescope (1846).}
+\q{The extra 43 arcseconds per century of precession of Mercury's orbit was explained by what theory?}\sa
+\key{General relativity}{Einstein, 1915.}
+\accept{Einstein's general relativity; GR; general theory of relativity}
+\q{What is the approximate period of Halley's Comet, in years?}\sa
+\key{76 years}{Next return in 2061.}
+\accept{75; 76; 77}
+\end{quizbox}
+
+
 %==========================================================
 \newpage
 \section{Summary sheet}
@@ -691,5 +807,59 @@ This page is your notes. Star or circle anything you missed; reread only those l
 \end{itemize}
 \textbf{People}: Copernicus, Tycho, Kepler, Galileo, Newton (1687), Cavendish (1798), Le Verrier/Galle (Neptune 1846), Halley (76 yr), Einstein (Mercury's 43$''$/century).
 \end{summarybox}
+
+
+\newpage
+\section{Final quiz}
+Mixed and timed: aim for 6 minutes. Short-answer questions need an exact term or number.
+
+\begin{quizbox}[Final quiz]
+\setcounter{qn}{0}
+\q{What is the value of the universal gravitational constant $G$, in N$\cdot$m$^2$/kg$^2$?}\sa
+\key{$6.67\times10^{-11}$}{Measured by Cavendish.}
+\accept{6.67e-11; 6.674e-11; 6.67x10^-11}
+\q{If the distance between two masses is doubled, the gravitational force is multiplied by:}
+\mc{1/4}{1/2}{2}{4}
+\key{W}{Inverse square.}
+\q{A satellite's circular orbital speed does NOT depend on:}
+\mc{The planet's mass}{The orbit's radius}{The satellite's own mass}{The gravitational constant}
+\key{Y}{$v = \sqrt{GM/r}$.}
+\q{What is the name of an orbit that keeps a satellite above one fixed point on the equator?}\sa
+\key{Geostationary orbit}{Altitude 35,800 km, period one sidereal day.}
+\accept{geostationary; geostationary orbit; Clarke orbit}
+\q{An object with exactly zero total energy relative to a planet follows what path?}
+\mc{Circle}{Ellipse}{Parabola}{Hyperbola}
+\key{Y}{It just escapes, $e = 1$.}
+\q{Who published the \emph{Principia} in 1687?}\sa
+\key{Isaac Newton}{It contains the law of universal gravitation.}
+\accept{Newton}
+\q{Treating Earth as uniform, the gravitational field at its center is:}
+\mc{Zero}{$g/2$}{$g$}{Infinite}
+\key{W}{$g \propto r$ inside, so $g = 0$ at $r = 0$.}
+\q{The ratio of escape speed to circular orbital speed at Earth's surface is:}
+\mc{1}{$\sqrt2$}{2}{4}
+\key{X}{11.2 km/s versus 7.9 km/s.}
+\q{Kepler's second law is equivalent to conservation of:}
+\mc{Energy}{Linear momentum}{Angular momentum}{Mass}
+\key{Y}{No torque from a central force.}
+\q{The tidal force produced by a body at distance $d$ varies as:}
+\mc{$1/d$}{$1/d^2$}{$1/d^3$}{$1/d^4$}
+\key{Y}{The difference in pull across Earth.}
+\q{Which Lagrange points are stable?}
+\mc{L1 and L2}{L2 and L3}{L4 and L5}{All five}
+\key{Y}{Trojan asteroids collect there.}
+\q{Who discovered the four largest moons of Jupiter in 1610?}\sa
+\key{Galileo Galilei}{Io, Europa, Ganymede, Callisto.}
+\accept{Galileo}
+\q{A satellite in low orbit loses energy to atmospheric drag. Over time its speed:}
+\mc{Decreases}{Stays constant}{Increases}{Drops to zero immediately}
+\key{Y}{It falls to a lower, faster orbit.}
+\q{What is the eccentricity of a circular orbit?}\sa
+\key{0}{Zero.}
+\accept{zero}
+\q{Halving Earth's radius while keeping its mass the same would multiply surface gravity by:}
+\mc{1/4}{1/2}{2}{4}
+\key{Z}{$g = GM/R^2$.}
+\end{quizbox}
 
 \end{document}

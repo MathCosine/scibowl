@@ -8,7 +8,7 @@ import crypto from 'node:crypto';
 import katex from 'katex';
 import {
   stripComments, parseBlocks, blocksHtml, inline, listItemsHtml, esc, preambleMacros,
-  setFigureHook, setContext, warnings, termsFound, readGroup,
+  setFigureHook, setContext, warnings, termsFound, readGroup, splitItems,
 } from './tex.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
@@ -116,6 +116,66 @@ for (const entry of manifest.lessons) {
     }
   }
 
+  // A recall prompt, optionally followed by auto-graded checks (\ck, \cmc, \csa, \corder, \cmatch, \cblank, \numans, \key, \accept)
+  function parseRecallItem(itemTex) {
+    const idx = sec.recall.length;
+    const prompt = []; const checks = []; let cur = null;
+    const newCheck = (stem) => {
+      const k = checks.length;
+      const cid = `${id}-r${sec.num}-${idx + 1}${k ? String.fromCharCode(97 + k) : ''}`;
+      cur = { id: cid, lesson: id, sec: sec.num, recall: true, prompt: idx, num: idx + 1, type: null, stem: stem || '', choices: null, answer: null, accept: [], explain: '' };
+      if (questions[cid]) err(`duplicate ${cid}`);
+      questions[cid] = cur; checks.push(cid);
+    };
+    for (const x of parseBlocks(itemTex)) {
+      if (x.t !== 'cmd') { if (checks.length) err(`${entry.file} §${sec.num}: text after a recall check`); else prompt.push(x); continue; }
+      const a = x.args;
+      switch (x.name) {
+        case 'ck': newCheck(inline(a[0])); break;
+        case 'cmc': if (!cur) newCheck(''); cur.type = 'mc'; cur.choices = a.map(inline); break;
+        case 'csa': if (!cur) newCheck(''); cur.type = 'sa'; break;
+        case 'corder': if (!cur) newCheck(''); cur.type = 'order'; cur.items = a[0].split(';').map((t) => inline(t.trim())).filter(Boolean); cur.answer = 'order'; break;
+        case 'cmatch': if (!cur) newCheck(''); cur.type = 'match'; cur.pairs = a[0].split(';').map((t) => t.trim()).filter(Boolean).map((t) => { const [l, r] = t.split('::'); if (r == null) err(`${cur.id}: match pair "${t}" needs ::`); return [inline(l.trim()), inline((r || '').trim())]; }); cur.answer = 'match'; break;
+        case 'cblank': {
+          if (!cur || cur.type) newCheck('');
+          cur.type = 'blank'; cur.parts = []; let last = 0; const re = /\[\[([\s\S]+?)\]\]/g; let m;
+          while ((m = re.exec(a[0]))) {
+            if (m.index > last) cur.parts.push({ t: 'text', html: inline(a[0].slice(last, m.index)) });
+            const alts = m[1].split('|').map((t) => t.trim());
+            cur.parts.push({ t: 'blank', html: inline(alts[0]), alts: alts.map((t) => cleanText(inline(t))) });
+            last = re.lastIndex;
+          }
+          if (last < a[0].length) cur.parts.push({ t: 'text', html: inline(a[0].slice(last)) });
+          if (!cur.parts.some((p) => p.t === 'blank')) err(`${cur.id}: \\cblank has no [[blank]]`);
+          cur.stem = cur.stem || cur.parts.map((p) => (p.t === 'text' ? p.html : '_____')).join(' ');
+          cur.answer = 'blank'; break;
+        }
+        case 'numans': {
+          if (!cur) newCheck('');
+          const [label, tol] = (x.opt || '').split('@');
+          cur.type = 'num'; cur.value = Number(a[0].trim()); cur.unit = a[1].trim() ? inline(a[1].trim()) : ''; cur.tol = tol ? +tol : 2; cur.label = label ? inline(label) : '';
+          if (!Number.isFinite(cur.value)) err(`${cur.id}: bad number ${a[0]}`);
+          cur.answer = String(cur.value); break;
+        }
+        case 'key': {
+          if (!cur) { err(`${entry.file} §${sec.num}: \\key before \\ck`); break; }
+          const k0 = a[0].trim();
+          if (cur.type === 'mc') cur.answer = k0.toUpperCase(); else if (cur.type === 'sa') cur.answer = inline(k0);
+          cur.explain = inline(a[1]); break;
+        }
+        case 'accept': if (cur) cur.accept.push(...a[0].split(';').map((t) => t.trim()).filter(Boolean)); break;
+        default: err(`${entry.file} §${sec.num}: unexpected \\${x.name} in recall item`);
+      }
+    }
+    for (const cid of checks) {
+      const q = questions[cid];
+      if (!q.type) err(`${cid}: check has no type`);
+      if (q.type === 'mc' && !['W', 'X', 'Y', 'Z'].includes(q.answer)) err(`${cid}: needs \\key{W|X|Y|Z}`);
+      if (q.type === 'sa' && !q.answer) err(`${cid}: short answer needs \\key{answer}{why}`);
+    }
+    sec.recall.push({ html: blocksHtml(prompt).replace(/^<p>([\s\S]*)<\/p>$/, '$1'), checks });
+  }
+
   function parseExample(title, ebody) {
     const tt = cleanText(inline(title));
     const m = tt.match(/Example\s+(\d+)\s*(?:·\s*(.*))?$/);
@@ -133,6 +193,11 @@ for (const entry of manifest.lessons) {
           const value = Number(n.args[0].trim());
           if (!Number.isFinite(value)) err(`${pid}: bad numans value ${n.args[0]}`);
           p.checks.push({ label: label ? inline(label.trim()) : '', value, unit: n.args[1].trim() ? inline(n.args[1].trim()) : '', tol: tol ? +tol : 2 });
+        } else if (n.name === 'choice') {
+          const options = n.args[0].split(';').map((t) => t.trim()).filter(Boolean);
+          const answer = options.findIndex((o) => o === n.args[1].trim());
+          if (answer < 0) err(`${pid}: \\choice answer "${n.args[1]}" is not one of the options`);
+          p.checks.push({ type: 'choice', label: n.opt ? inline(n.opt.trim()) : '', options: options.map(inline), answer });
         } else if (n.name === 'level') p.level = +n.args[0];
         else if (n.name === 'sitefig' || n.name === 'widget') p.stem += blocksHtml([n]);
         else err(`${pid}: unexpected \\${n.name}`);
@@ -193,8 +258,11 @@ for (const entry of manifest.lessons) {
     if (n.t === 'env') {
       if (n.name === 'readfor' && sec) { sec.readfor = parseBlocks(n.body).filter((b) => b.t === 'env').flatMap((b) => listItemsHtml(b.body)); continue; }
       if (n.name === 'recallbox' && sec) {
-        const items = parseBlocks(n.body).filter((b) => b.t === 'env').flatMap((b) => listItemsHtml(b.body));
-        sec.recall.push(...items); continue;
+        for (const lb of parseBlocks(n.body)) {
+          if (lb.t !== 'env' || !['enumerate', 'itemize'].includes(lb.name)) continue;
+          for (const itemTex of splitItems(lb.body)) parseRecallItem(itemTex);
+        }
+        continue;
       }
       if (n.name === 'quizbox') { parseQuiz(n.body, mode === 'final' ? 'final' : 'sec'); continue; }
       if (n.name === 'example') { parseExample(n.args[0], n.body); continue; }
@@ -259,10 +327,10 @@ const checkMath = (html, where, macros) => {
 };
 for (const L of lessons) {
   checkMath(L.intro + (L.summary?.html || ''), L.id, L.macros);
-  for (const s of L.sections) checkMath(s.html + s.readfor.join('') + s.recall.join('') + s.title, `${L.id} §${s.num}`, L.macros);
+  for (const s of L.sections) checkMath(s.html + s.readfor.join('') + s.recall.map((r) => r.html).join('') + s.title, `${L.id} §${s.num}`, L.macros);
 }
-for (const q of Object.values(questions)) checkMath(q.stem + (q.choices || []).join('') + q.explain + q.answer, q.id, lessons.find((l) => l.id === q.lesson).macros);
-for (const p of Object.values(problems)) checkMath(p.stem + (p.choices || []).join('') + p.solution + p.final + p.hints.join('') + p.checks.map((c) => c.label + c.unit).join(''), p.id, lessons.find((l) => l.id === p.lesson).macros);
+for (const q of Object.values(questions)) checkMath(q.stem + (q.choices || []).join('') + q.explain + (q.answer || '') + (q.items || []).join('') + (q.pairs || []).flat().join('') + (q.parts || []).map((p) => p.html).join('') + (q.unit || ''), q.id, lessons.find((l) => l.id === q.lesson).macros);
+for (const p of Object.values(problems)) checkMath(p.stem + (p.choices || []).join('') + p.solution + p.final + p.hints.join('') + p.checks.map((c) => (c.label || '') + (c.unit || '') + (c.options || []).join('')).join(''), p.id, lessons.find((l) => l.id === p.lesson).macros);
 
 // ---------------------------------------------------------------- write output
 const data = { built: new Date().toISOString(), units: manifest.units, event: manifest.event, lessons, questions, problems };
@@ -285,7 +353,8 @@ const nq = Object.keys(questions).length, np = Object.keys(problems).length;
 console.log(`lessons ${lessons.length} · questions ${nq} · problems ${np} · math ${mathCount} · ${(js.length / 1024).toFixed(0)} KB · sw ${version}`);
 for (const L of lessons) {
   const qs = L.sections.reduce((a, s) => a + s.quiz.length, 0), ex = L.sections.reduce((a, s) => a + s.examples.length, 0);
-  console.log(`  ${L.id.padEnd(10)} §${L.sections.length}  quiz ${qs}  final ${L.final.length}  problems ${ex}  terms ${L.terms.length}`);
+  const rc = L.sections.reduce((a, s) => a + s.recall.length, 0), rk = L.sections.reduce((a, s) => a + s.recall.filter((r) => r.checks.length).length, 0);
+  console.log(`  ${L.id.padEnd(11)} §${L.sections.length}  recall ${rk}/${rc}  quiz ${qs}  final ${L.final.length}  problems ${ex}`);
 }
 if (warnings.length) { console.log('\nwarnings:'); for (const w of warnings) console.log('  ' + w); }
 if (errors.length) { console.log('\nerrors:'); for (const e of errors) console.log('  ' + e); process.exitCode = 1; }
